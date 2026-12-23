@@ -3,10 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Clos du Vallon — domaine viticole en terrasses, Lavaux. Démonstration réalisée par Wahl BI Consulting.">
-<link rel="icon" href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'><text%20y='.9em'%20font-size='90'>🍇</text></svg>">
+<meta name="description" content="Clos du Vallon, domaine viticole fictif en terrasses à Lavaux. Site de démonstration réalisé par Wahl BI Consulting.">
+<link rel="icon" href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'><path%20d='M32%2016%20q8%20-9%2018%20-6'%20fill='none'%20stroke='%2346603E'%20stroke-width='4'%20stroke-linecap='round'/><g%20fill='%234A0F20'><circle%20cx='32'%20cy='22'%20r='8'/><circle%20cx='21'%20cy='32'%20r='8'/><circle%20cx='43'%20cy='32'%20r='8'/><circle%20cx='26'%20cy='44'%20r='8'/><circle%20cx='38'%20cy='44'%20r='8'/><circle%20cx='32'%20cy='55'%20r='8'/></g></svg>">
 <title>Clos du Vallon — Domaine viticole en terrasses, Lavaux</title>
 <link rel="canonical" href="https://vigneron.wahl-bi-consulting.ch/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:site_name" content="Clos du Vallon (démonstration)">
+<meta property="og:title" content="Clos du Vallon — Domaine viticole en terrasses, Lavaux">
+<meta property="og:description" content="Clos du Vallon, domaine viticole fictif en terrasses à Lavaux. Site de démonstration réalisé par Wahl BI Consulting.">
+<meta property="og:url" content="https://vigneron.wahl-bi-consulting.ch/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Clos du Vallon — Domaine viticole en terrasses, Lavaux">
+<meta name="twitter:description" content="Clos du Vallon, domaine viticole fictif en terrasses à Lavaux. Site de démonstration réalisé par Wahl BI Consulting.">
 <style>
   /* ============================================================
      CLOS DU VALLON — site de démonstration (fictif)
@@ -76,6 +85,8 @@
     outline-offset:3px;
     border-radius:3px;
   }
+  .manifesto :focus-visible, .cave :focus-visible, .contact-info :focus-visible,
+  .visite-card.feature :focus-visible, .site-footer :focus-visible{ outline-color:var(--gold-soft); }
 
   .skip{
     position:absolute; left:8px; top:-60px; z-index:200;
@@ -197,6 +208,9 @@
   }
   .hero-fact .n{ font-family:var(--serif); font-size:1.9rem; color:var(--wine); line-height:1; }
   .hero-fact .l{ font-family:var(--mono); font-size:.64rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft); margin-top:.45rem; }
+  @media (max-width:720px){
+    .hero-scrim{ background:linear-gradient(180deg, rgba(236,227,209,.9) 0%, rgba(236,227,209,.72) 45%, rgba(236,227,209,.86) 100%); }
+  }
 
   /* sun pulse */
   @keyframes sunbreath{ 0%,100%{ opacity:.92; } 50%{ opacity:1; } }
@@ -327,12 +341,13 @@
   .contact .eyebrow{ color:var(--gold-soft); } .contact .eyebrow::before{ background:var(--gold-soft); }
   .contact h2{ color:var(--cream); }
   .contact .wrap{ display:grid; grid-template-columns:1fr 1.1fr; gap:clamp(2rem,5vw,4rem); align-items:start; }
+  .contact .wrap > *{ min-width:0; }
   .contact-info p{ color:rgba(247,241,228,.82); }
   .contact-lines{ list-style:none; margin:2rem 0 0; padding:0; display:flex; flex-direction:column; gap:1.3rem; }
   .contact-lines li{ display:flex; gap:1rem; align-items:flex-start; }
   .contact-lines .ci{ flex:none; color:var(--gold-soft); margin-top:.15rem; }
   .contact-lines .ck{ font-family:var(--mono); font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(247,241,228,.55); }
-  .contact-lines .cv{ color:var(--cream); }
+  .contact-lines .cv{ color:var(--cream); overflow-wrap:anywhere; }
   .contact-lines a{ color:var(--gold-soft); }
   .plan-fig{ margin-top:2.2rem; border:1px solid rgba(216,190,131,.3); border-radius:8px; overflow:hidden; }
 
@@ -344,11 +359,11 @@
   .field label{ font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:.45rem; font-weight:600; }
   .field input, .field select, .field textarea{
     font-family:var(--sans); font-size:.95rem; color:var(--ink);
-    background:#fff; border:1px solid rgba(184,150,79,.5); border-radius:5px; padding:.8rem .9rem;
+    background:#fff; border:1px solid #94773A; border-radius:5px; padding:.8rem .9rem;
     transition:border-color .2s ease, box-shadow .2s ease;
   }
   .field input:focus, .field select:focus, .field textarea:focus{
-    border-color:var(--wine-mid); box-shadow:0 0 0 3px rgba(110,28,49,.12); outline:none;
+    border-color:var(--wine-mid); box-shadow:0 0 0 3px rgba(110,28,49,.12); outline:2px solid var(--wine-mid); outline-offset:1px;
   }
   .field textarea{ resize:vertical; min-height:110px; }
   .form-consent{ display:flex; gap:.7rem; align-items:flex-start; font-size:.82rem; color:var(--ink-soft); margin-bottom:1.4rem; }
@@ -363,7 +378,7 @@
   .legal{ background:var(--stone-deep); font-size:.86rem; color:var(--ink-soft); }
   .legal h2{ font-size:1.6rem; color:var(--ink); }
   .disclaimer{
-    background:var(--parchment); border:1px solid var(--gold); border-left:4px solid var(--wine);
+    background:var(--parchment); border:1px solid var(--gold);
     border-radius:6px; padding:1.1rem 1.3rem; margin:1.6rem 0 2.4rem;
     color:var(--ink); font-size:.9rem;
   }
@@ -557,7 +572,7 @@
       <h1>Clos du Vallon
         <span class="em">Le vin de nos terrasses, tel que la lumière l'a écrit.</span>
       </h1>
-      <p class="hero-lead">Sur les coteaux de Lavaux, entre le lac et la pierre, nous cultivons neuf hectares de vignes en terrasses où le soleil se réfléchit trois fois — du ciel, du Léman et des murs de calcaire.</p>
+      <p class="hero-lead">Sur les coteaux de Lavaux, entre le lac et la pierre, nous cultivons neuf hectares de vignes en terrasses où le soleil se réfléchit trois fois&nbsp;: du ciel, du Léman et des murs de calcaire.</p>
       <div class="hero-actions">
         <a class="btn" href="#vins">Découvrir nos vins <span class="arw" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#visites">Réserver une dégustation</a>
@@ -565,7 +580,7 @@
       <div class="hero-facts">
         <div class="hero-fact"><div class="n">9 ha</div><div class="l">en terrasses</div></div>
         <div class="hero-fact"><div class="n">1934</div><div class="l">3ᵉ génération</div></div>
-        <div class="hero-fact"><div class="n">380&nbsp;m</div><div class="l">exposition plein sud</div></div>
+        <div class="hero-fact"><div class="n">380&nbsp;m</div><div class="l">d'altitude, plein sud</div></div>
       </div>
     </div>
   </div>
@@ -576,9 +591,9 @@
   <div class="wrap">
     <div class="manifesto-text reveal">
       <p class="eyebrow light">Notre parti pris</p>
-      <h2>Nous ne domestiquons pas le terroir. Nous l'écoutons.</h2>
-      <p>Chaque parcelle a son heure de lumière, sa fraîcheur du soir, sa main de calcaire sous trente centimètres de terre. Nous vendangeons parcelle par parcelle, à la cadence du raisin et non du calendrier. En cave, l'intervention se fait discrète : lever tôt, décider juste, laisser le temps faire le reste.</p>
-      <p class="signature">« Un grand chasselas ne se fabrique pas. Il se mérite, une saison à la fois. »</p>
+      <h2>Le terroir donne le rythme.</h2>
+      <p>Chaque parcelle a son heure de lumière et sa main de calcaire sous trente centimètres de terre. Nous vendangeons parcelle par parcelle, à la cadence du raisin. En cave, l'intervention reste discrète et le temps fait le reste.</p>
+      <p class="signature">«&nbsp;Un grand chasselas se mérite, une saison à la fois.&nbsp;»</p>
       <p class="sig-role">Le vigneron-encaveur, Clos du Vallon</p>
     </div>
     <figure class="manifesto-figure reveal" aria-hidden="true">
@@ -613,7 +628,7 @@
         <p class="eyebrow">Millésimes en cave</p>
         <h2>Nos cuvées</h2>
       </div>
-      <p class="lead">Cinq vins, cinq expressions d'un même coteau. Élaborés en petites quantités, disponibles au caveau et sur commande.</p>
+      <p class="lead">Cinq vins d'un même coteau, élaborés en petites quantités, disponibles au caveau et sur commande.</p>
     </div>
 
     <div class="cuvee-grid">
@@ -638,7 +653,7 @@
         <p class="cepage">Chasselas</p>
         <p class="note">Fleur de vigne, amande fraîche et une pointe saline. La signature minérale du coteau, sur une finale tendue.</p>
         <div class="cuvee-foot">
-          <span class="price">CHF 19.–<small>75 cl</small></span>
+          <span class="price">CHF&nbsp;19.–<small>75&nbsp;cl</small></span>
           <span class="millesime">2023</span>
         </div>
       </article>
@@ -662,7 +677,7 @@
         <p class="cepage">Œil-de-Perdrix · Pinot Noir</p>
         <p class="note">Pêche de vigne et groseille, bouche gourmande et vive. Le rosé des soirées d'été au bord du lac.</p>
         <div class="cuvee-foot">
-          <span class="price">CHF 21.–<small>75 cl</small></span>
+          <span class="price">CHF&nbsp;21.–<small>75&nbsp;cl</small></span>
           <span class="millesime">2023</span>
         </div>
       </article>
@@ -686,7 +701,7 @@
         <p class="cepage">Pinot Noir</p>
         <p class="note">Cerise noire, sous-bois et épice fine. Douze mois de barrique pour un tanin de velours et une longueur soyeuse.</p>
         <div class="cuvee-foot">
-          <span class="price">CHF 28.–<small>75 cl</small></span>
+          <span class="price">CHF&nbsp;28.–<small>75&nbsp;cl</small></span>
           <span class="millesime">2022</span>
         </div>
       </article>
@@ -711,7 +726,7 @@
         <p class="cepage">Plant Robert</p>
         <p class="note">Le cépage historique de Lavaux, sur des ceps de plus de cinquante ans. Poivre, mûre et réglisse, structure profonde à garder.</p>
         <div class="cuvee-foot">
-          <span class="price">CHF 34.–<small>75 cl</small></span>
+          <span class="price">CHF&nbsp;34.–<small>75&nbsp;cl</small></span>
           <span class="millesime">2021</span>
         </div>
       </article>
@@ -736,13 +751,13 @@
         <p class="cepage">Sauvignon flétri sur souche</p>
         <p class="note">Abricot confit, miel de châtaignier et safran. Une gorgée d'arrière-saison, à servir bien frais sur un fromage affiné.</p>
         <div class="cuvee-foot">
-          <span class="price">CHF 38.–<small>37,5 cl</small></span>
+          <span class="price">CHF&nbsp;38.–<small>37,5&nbsp;cl</small></span>
           <span class="millesime">2022</span>
         </div>
       </article>
 
     </div>
-    <p class="vins-note">Prix indicatifs au caveau (TVA comprise) — vitrine de démonstration, aucune vente en ligne. Disponibilités selon les millésimes.</p>
+    <p class="vins-note">Prix indicatifs au caveau, TVA comprise. Vitrine de démonstration&nbsp;: aucune vente en ligne. Disponibilités selon les millésimes.</p>
   </div>
 </section>
 
@@ -753,9 +768,9 @@
       <p class="eyebrow">Le domaine &amp; le terroir</p>
       <h2>Un amphithéâtre de pierre tourné vers le sud</h2>
       <p class="lead">Nos parcelles s'étagent sur les terrasses de Lavaux, entre 375 et 420 mètres d'altitude. Les murs de calcaire, montés à la main au fil des générations, emmagasinent la chaleur du jour et la restituent à la vigne durant la nuit.</p>
-      <p>Sous une terre légère affleure la molasse et le calcaire actif : c'est lui qui donne à nos chasselas cette tension saline reconnaissable. La proximité du Léman tempère les gelées et prolonge les arrière-saisons — les fameux « trois soleils » de Lavaux : le ciel, le lac et la pierre.</p>
+      <p>Sous une terre légère affleure la molasse et le calcaire actif&nbsp;: c'est lui qui donne à nos chasselas cette tension saline reconnaissable. La proximité du Léman tempère les gelées et prolonge les arrière-saisons. Ce sont les fameux «&nbsp;trois soleils&nbsp;» de Lavaux&nbsp;: le ciel, le lac et la pierre.</p>
       <div class="terroir-stats">
-        <div class="tstat"><div class="n">9 ha</div><div class="l">dont 6 ha de chasselas</div></div>
+        <div class="tstat"><div class="n">9 ha</div><div class="l">dont 6&nbsp;ha de chasselas</div></div>
         <div class="tstat"><div class="n">Sud</div><div class="l">exposition plein coteau</div></div>
         <div class="tstat"><div class="n">Calcaire</div><div class="l">molasse &amp; marnes</div></div>
         <div class="tstat"><div class="n">Manuelle</div><div class="l">vendange en caissettes</div></div>
@@ -804,7 +819,7 @@
           <text x="8" y="348">Léman · 372 m</text>
         </g>
       </svg>
-      <figcaption>Coupe schématique du coteau — du plateau au lac</figcaption>
+      <figcaption>Coupe schématique du coteau, du plateau au lac</figcaption>
     </figure>
   </div>
 </section>
@@ -815,7 +830,7 @@
     <div class="section-head reveal">
       <p class="eyebrow">La cave &amp; la vinification</p>
       <h2>Sous la maison, le temps travaille</h2>
-      <p class="lead">Une cave voûtée creusée dans la molasse, à température constante, où pressoir pneumatique et vieux foudres de chêne cohabitent. Ici, le geste juste prime toujours sur la technologie.</p>
+      <p class="lead">Une cave voûtée creusée dans la molasse, à température constante, où pressoir pneumatique et vieux foudres de chêne cohabitent.</p>
     </div>
 
     <figure class="cave-figure reveal" aria-hidden="true">
@@ -862,9 +877,9 @@
 
     <div class="steps">
       <div class="step reveal"><div class="num">01 · Vendange</div><h3>À la caissette</h3><p>Cueillette manuelle parcelle par parcelle, tri sur pied, transport en petites caisses pour préserver le raisin intact.</p></div>
-      <div class="step reveal"><div class="num">02 · Pressurage</div><h3>Doux et fractionné</h3><p>Pressoir pneumatique, jus de goutte séparés. On ne cherche jamais le dernier gramme, seulement le meilleur.</p></div>
+      <div class="step reveal"><div class="num">02 · Pressurage</div><h3>Doux et fractionné</h3><p>Pressoir pneumatique, jus de goutte séparés. Le pressurage s'arrête avant les derniers jus, plus durs.</p></div>
       <div class="step reveal"><div class="num">03 · Fermentation</div><h3>Levures indigènes</h3><p>Départ lent en cuve inox thermorégulée, sur les levures du domaine, pour respecter l'empreinte de chaque parcelle.</p></div>
-      <div class="step reveal"><div class="num">04 · Élevage</div><h3>Sur lies, en foudre</h3><p>Repos sur lies fines tout l'hiver ; les rouges patientent en foudres de chêne avant une mise en bouteille au domaine.</p></div>
+      <div class="step reveal"><div class="num">04 · Élevage</div><h3>Sur lies, en foudre</h3><p>Repos sur lies fines tout l'hiver&nbsp;; les rouges patientent en foudres de chêne avant une mise en bouteille au domaine.</p></div>
     </div>
   </div>
 </section>
@@ -907,17 +922,17 @@
     <div class="section-head reveal" style="margin-bottom:2.6rem">
       <p class="eyebrow">Visites &amp; dégustation</p>
       <h2>Venez goûter le coteau</h2>
-      <p class="lead">Le caveau vous accueille sur réservation, du jeudi au samedi. Deux formules pour découvrir nos vins au fil des saisons — accompagnées d'une planche de spécialités vaudoises.</p>
+      <p class="lead">Le caveau vous accueille sur réservation, du jeudi au samedi. Deux formules pour découvrir nos vins au fil des saisons, avec une planche de spécialités vaudoises.</p>
     </div>
 
     <div class="wrap" style="padding:0">
       <div class="visite-card reveal">
         <span class="visite-tag">Formule découverte</span>
         <h3>Dégustation au caveau</h3>
-        <p class="price-line">CHF 20.– <small>/ personne · 45 min</small></p>
+        <p class="price-line">CHF&nbsp;20.– <small>/ personne · 45&nbsp;min</small></p>
         <ul class="visite-list">
           <li><span class="tick" aria-hidden="true">✦</span> Cinq vins commentés par le vigneron</li>
-          <li><span class="tick" aria-hidden="true">✦</span> Planche de fromages &amp; charcuterie du pays</li>
+          <li><span class="tick" aria-hidden="true">✦</span> Planche de fromages et charcuterie du pays</li>
           <li><span class="tick" aria-hidden="true">✦</span> Montant déduit dès 6 bouteilles emportées</li>
         </ul>
         <a class="btn" href="#contact">Réserver <span class="arw" aria-hidden="true">→</span></a>
@@ -926,18 +941,18 @@
       <div class="visite-card feature reveal">
         <span class="visite-tag">Formule signature</span>
         <h3>Balade dans les vignes</h3>
-        <p class="price-line">CHF 45.– <small>/ personne · 2 h</small></p>
+        <p class="price-line">CHF&nbsp;45.– <small>/ personne · 2&nbsp;h</small></p>
         <ul class="visite-list">
-          <li><span class="tick" aria-hidden="true">✦</span> Promenade guidée sur les terrasses &amp; le panorama du Léman</li>
+          <li><span class="tick" aria-hidden="true">✦</span> Promenade guidée sur les terrasses et le panorama du Léman</li>
           <li><span class="tick" aria-hidden="true">✦</span> Visite de la cave voûtée et des foudres</li>
-          <li><span class="tick" aria-hidden="true">✦</span> Dégustation de six vins avec accords gourmands</li>
+          <li><span class="tick" aria-hidden="true">✦</span> Dégustation des cinq cuvées avec accords gourmands</li>
           <li><span class="tick" aria-hidden="true">✦</span> Groupes de 4 à 12 personnes, sur rendez-vous</li>
         </ul>
         <a class="btn btn-light" href="#contact">Demander une date <span class="arw" aria-hidden="true">→</span></a>
       </div>
     </div>
 
-    <p class="visites-hours reveal">Caveau ouvert <strong>jeudi &amp; vendredi 16 h – 19 h</strong>, <strong>samedi 10 h – 17 h</strong> — uniquement sur réservation. Autres créneaux possibles pour les groupes.</p>
+    <p class="visites-hours reveal">Caveau ouvert <strong>jeudi et vendredi de 16&nbsp;h à 19&nbsp;h</strong>, <strong>samedi de 10&nbsp;h à 17&nbsp;h</strong>, uniquement sur réservation. Autres créneaux possibles pour les groupes.</p>
   </div>
 </section>
 
@@ -1001,7 +1016,7 @@
         </li>
         <li>
           <svg class="ci" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <span><span class="ck">Caveau</span><br><span class="cv">Jeu &amp; ven 16 h–19 h · Sam 10 h–17 h · sur réservation</span></span>
+          <span><span class="ck">Caveau</span><br><span class="cv">Jeu &amp; ven 16&nbsp;h–19&nbsp;h · Sam 10&nbsp;h–17&nbsp;h · sur réservation</span></span>
         </li>
       </ul>
 
@@ -1088,7 +1103,7 @@
     <h2>Mentions légales</h2>
 
     <div class="disclaimer" role="note">
-      <strong>Site de démonstration fictif réalisé par Wahl BI Consulting</strong> — ne correspond à aucune entreprise réelle. Le domaine « Clos du Vallon », ses coordonnées, ses vins, ses tarifs et ses témoignages sont entièrement imaginaires et servent uniquement à illustrer un savoir-faire web. Aucune vente n'est possible depuis ce site.
+      <strong>Site de démonstration fictif réalisé par Wahl BI Consulting.</strong> Il ne correspond à aucune entreprise réelle. Le domaine «&nbsp;Clos du Vallon&nbsp;», ses coordonnées, ses vins, ses tarifs et ses témoignages sont entièrement imaginaires et servent uniquement à illustrer un savoir-faire web. Aucune vente n'est possible depuis ce site.
     </div>
 
     <div class="legal-grid">
@@ -1101,12 +1116,12 @@
         <p>Téléphone&nbsp;: +41 21 555 18 40<br>Courriel&nbsp;: caveau@clos-du-vallon.example<br>Représentant&nbsp;: la direction du domaine</p>
       </div>
       <div>
-        <h3>Hébergement</h3>
+        <h3>Hébergement (fictif)</h3>
         <p>Hébergeur web générique<br>Centre de données situé en Suisse<br>Coordonnées disponibles sur demande (exemple).</p>
       </div>
       <div>
         <h3>Propriété &amp; données</h3>
-        <p>Tous les visuels de ce site sont dessinés en CSS/SVG&nbsp;: aucune photographie n'est utilisée. Les données transmises via le formulaire ne sont pas collectées — le formulaire est non fonctionnel.</p>
+        <p>Tous les visuels de ce site sont dessinés en CSS/SVG&nbsp;: aucune photographie n'est utilisée. Le formulaire est une démonstration&nbsp;: aucune donnée saisie n'est transmise ni conservée.</p>
       </div>
     </div>
   </div>
@@ -1127,7 +1142,7 @@
           <path d="M32 26 q6 -6 12 -4" fill="none" stroke="#D8BE83" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
         <p class="fname">Clos du Vallon</p>
-        <p>Domaine viticole en terrasses, Lavaux — Vaud, Suisse. Vitrine de démonstration.</p>
+        <p>Domaine viticole en terrasses à Lavaux (Vaud, Suisse). Vitrine de démonstration.</p>
       </div>
       <div class="footer-col">
         <h4>Le domaine</h4>
@@ -1149,8 +1164,8 @@
     </div>
 
     <div class="footer-bottom">
-      <p class="credit">Démonstration réalisée par <a href="https://wahl-bi-consulting.ch" target="_blank" rel="noopener noreferrer">Wahl BI Consulting</a> — agence web suisse.</p>
-      <p class="abus">L'abus d'alcool est dangereux pour la santé — à consommer avec modération.</p>
+      <p class="credit">Démonstration réalisée par <a href="https://wahl-bi-consulting.ch" target="_blank" rel="noopener noreferrer">Wahl BI Consulting</a>, conseil en informatique décisionnelle et sites web.</p>
+      <p class="abus">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
     </div>
   </div>
 </footer>
@@ -1172,6 +1187,7 @@
         a.addEventListener('click', function(){
           menu.classList.remove('open');
           toggle.setAttribute('aria-expanded','false');
+          toggle.setAttribute('aria-label','Ouvrir le menu');
         });
       });
     }
@@ -1202,7 +1218,7 @@
           return;
         }
         status.style.color = '#46603E';
-        status.textContent = 'Démonstration : ce formulaire n’envoie aucune donnée. Merci de votre visite !';
+        status.textContent = 'Démonstration : ce formulaire n\'envoie aucune donnée. Merci de votre visite !';
         form.reset();
       });
     }
