@@ -105,7 +105,7 @@ void main(){
 }`;
 {
   const toile = $("#coteau"), scene = $("#haut"), bouton = $("#figer"), gl = toile.getContext("webgl", { antialias: false, alpha: false, preserveDrawingBuffer: false });
-  let u, visible = true, fige = CALME, attente = 0, dernier = 0, t0 = 0;
+  let u, visible = true, fige = CALME, attente = 0, dernier = 0, t0 = 0, finesse = 1, lentes = 0, dire = () => {};
   const preparer = () => {
     if (!gl) return false; const pr = gl.createProgram();
     for (const [type, code] of [[gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"], [gl.FRAGMENT_SHADER, NUANCEUR]]) { const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) console.error(gl.getShaderInfoLog(s)); gl.attachShader(pr, s); }
@@ -113,15 +113,15 @@ void main(){
     u = Object.fromEntries(["R", "S", "A", "T", "D", "V"].map((n) => [n, gl.getUniformLocation(pr, n)])); return true;
   };
   const peindre = (t) => {
-    if (!u || !etat.soleil) return; const k = Math.min(devicePixelRatio || 1, innerWidth < 600 ? 1.75 : 1.25), l = Math.round(toile.clientWidth * k), h = Math.round(toile.clientHeight * k); if (toile.width !== l || toile.height !== h) { toile.width = l; toile.height = h; }
+    if (!u || !etat.soleil) return; const k = Math.min(devicePixelRatio || 1, innerWidth < 600 ? 1.75 : 1.25) * finesse, l = Math.round(toile.clientWidth * k), h = Math.round(toile.clientHeight * k); if (toile.width !== l || toile.height !== h) { toile.width = l; toile.height = h; }
     const { haut, azimut } = etat.soleil; gl.viewport(0, 0, l, h); gl.uniform2f(u.R, l, h); gl.uniform2f(u.S, 0.5 + (azimut - 180) / 168, 0.42 + haut / (92 + haut * 0.95)); gl.uniform1f(u.A, haut); gl.uniform1f(u.T, t); gl.uniform1f(u.D, 0); gl.uniform4f(u.V, ...FEUILLE); gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
-  const tourner = (ms) => { attente = 0; if (ms - dernier > 32) { t0 += Math.min(0.1, (ms - dernier) / 1000); dernier = ms; peindre(t0); } if (visible && !fige && !document.hidden) attente = requestAnimationFrame(tourner); };
+  const tourner = (ms) => { attente = 0; const pas = ms - dernier; if (pas > 32) { if (pas > 75 && pas < 900) lentes++; else if (lentes) lentes--; if (lentes > 5) { lentes = 0; if (finesse > 0.5) finesse *= 0.7; else { fige = true; dire(); } } t0 += Math.min(0.1, (ms - dernier) / 1000); dernier = ms; peindre(t0); } if (visible && !fige && !document.hidden) attente = requestAnimationFrame(tourner); };
   const lancer = () => { if (!attente) attente = requestAnimationFrame(tourner); };
   if (preparer()) {
     abonnes.push(lancer); new ResizeObserver(lancer).observe(toile); new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) lancer(); }).observe(toile); document.addEventListener("visibilitychange", lancer);
     toile.addEventListener("webglcontextlost", (e) => { e.preventDefault(); u = null; }); toile.addEventListener("webglcontextrestored", () => { if (preparer()) lancer(); });
-    const dire = () => { bouton.textContent = fige ? "Animer l’eau" : "Figer l’eau"; }; bouton.removeAttribute("aria-pressed"); dire(); bouton.addEventListener("click", () => { fige = !fige; dire(); lancer(); });
+    dire = () => { bouton.textContent = fige ? "Animer l’eau" : "Figer l’eau"; }; bouton.removeAttribute("aria-pressed"); dire(); bouton.addEventListener("click", () => { fige = !fige; dire(); lancer(); });
   } else { toile.remove(); bouton.remove(); }
   abonnes.push(({ soleil: s }) => { scene.dataset.ciel = s.haut > -2.4 ? "clair" : "sombre"; });
 }
