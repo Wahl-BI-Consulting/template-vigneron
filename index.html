@@ -1,1231 +1,218 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="fr-CH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Clos du Vallon, domaine viticole fictif en terrasses à Lavaux. Site de démonstration réalisé par Wahl BI Consulting.">
-<link rel="icon" href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'><rect%20width='64'%20height='64'%20rx='12'%20fill='%23F3ECDD'/><path%20d='M32%2016%20q8%20-9%2018%20-6'%20fill='none'%20stroke='%2346603E'%20stroke-width='4'%20stroke-linecap='round'/><g%20fill='%234A0F20'><circle%20cx='32'%20cy='22'%20r='8'/><circle%20cx='21'%20cy='32'%20r='8'/><circle%20cx='43'%20cy='32'%20r='8'/><circle%20cx='26'%20cy='44'%20r='8'/><circle%20cx='38'%20cy='44'%20r='8'/><circle%20cx='32'%20cy='55'%20r='8'/></g></svg>">
-<title>Clos du Vallon — Domaine viticole en terrasses, Lavaux</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Clos du Vallon, vigneron à Lavaux</title>
+<meta name="description" content="Domaine viticole en terrasses à Lavaux : cinq vins au caveau, un carton de six à composer en ligne, dégustations et balades du jeudi au samedi.">
 <link rel="canonical" href="https://vigneron.wahl-bi-consulting.ch/">
+<meta name="theme-color" content="#F1F3EE">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CH">
-<meta property="og:site_name" content="Clos du Vallon (démonstration)">
-<meta property="og:title" content="Clos du Vallon — Domaine viticole en terrasses, Lavaux">
-<meta property="og:description" content="Clos du Vallon, domaine viticole fictif en terrasses à Lavaux. Site de démonstration réalisé par Wahl BI Consulting.">
+<meta property="og:title" content="Clos du Vallon, vigneron à Lavaux">
+<meta property="og:description" content="Un coteau éclairé par la position réelle du soleil, un carton à composer, une dégustation à réserver. Site de démonstration.">
 <meta property="og:url" content="https://vigneron.wahl-bi-consulting.ch/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Clos du Vallon — Domaine viticole en terrasses, Lavaux">
-<meta name="twitter:description" content="Clos du Vallon, domaine viticole fictif en terrasses à Lavaux. Site de démonstration réalisé par Wahl BI Consulting.">
-<style>
-  /* ============================================================
-     CLOS DU VALLON — site de démonstration (fictif)
-     Réalisé par Wahl BI Consulting
-     Palette : calcaire clair · lie-de-vin profond · vert vigne · or fin
-     ============================================================ */
-
-  :root{
-    /* --- Pierre / calcaire --- */
-    --stone:      #ECE3D1;   /* fond calcaire chaud */
-    --stone-deep: #E1D5BE;   /* pierre plus dense */
-    --parchment:  #F7F1E4;   /* parchemin clair (cartes) */
-    /* --- Lie-de-vin / bordeaux --- */
-    --wine:       #4A0F20;   /* lie-de-vin profond */
-    --wine-mid:   #6E1C31;   /* bordeaux */
-    --wine-bright:#8E2A3E;   /* bordeaux vif (accents) */
-    --rose:       #C98B86;   /* œil-de-perdrix */
-    /* --- Vert vigne --- */
-    --vine:       #46603E;   /* vert vigne */
-    --vine-deep:  #2F4429;   /* feuillage profond */
-    /* --- Or fin --- */
-    --gold:       #B8964F;   /* or fin (traits) */
-    --gold-soft:  #D8BE83;   /* or clair (lueur) */
-    /* --- Encre --- */
-    --ink:        #281E17;   /* texte principal */
-    --ink-soft:   #574a3d;   /* texte secondaire */
-    --cream:      #F7F1E4;   /* texte sur fond sombre */
-
-    --serif: ui-serif, Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
-    --sans:  ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --mono:  ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-
-    --maxw: 1180px;
-    --shadow: 0 26px 60px -34px rgba(40,30,23,.55);
-    --shadow-soft: 0 14px 34px -22px rgba(40,30,23,.4);
-    --hair: rgba(184,150,79,.42);
-  }
-
-  *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-  html:focus-within{ scroll-behavior:smooth; }
-
-  body{
-    margin:0;
-    font-family:var(--sans);
-    color:var(--ink);
-    line-height:1.65;
-    background-color:var(--stone);
-    background-image:
-      radial-gradient(120% 80% at 85% -8%, rgba(216,190,131,.30), transparent 55%),
-      radial-gradient(90% 70% at 0% 100%, rgba(70,96,62,.10), transparent 60%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-    overflow-x:hidden;
-  }
-
-  a{ color:var(--wine-mid); text-underline-offset:3px; }
-  img,svg{ max-width:100%; }
-  h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; line-height:1.06; margin:0; letter-spacing:-.01em; }
-  p{ margin:0 0 1rem; }
-
-  ::selection{ background:var(--wine); color:var(--cream); }
-
-  :where(a,button,input,textarea,select,[tabindex]):focus-visible{
-    outline:2.5px solid var(--wine-mid);
-    outline-offset:3px;
-    border-radius:3px;
-  }
-  .manifesto :focus-visible, .cave :focus-visible, .contact-info :focus-visible,
-  .visite-card.feature :focus-visible, .site-footer :focus-visible{ outline-color:var(--gold-soft); }
-
-  .skip{
-    position:absolute; left:8px; top:-60px; z-index:200;
-    background:var(--wine); color:var(--cream);
-    padding:.7rem 1.1rem; border-radius:6px; font-family:var(--mono);
-    font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; text-decoration:none;
-    transition:top .2s ease;
-  }
-  .skip:focus{ top:8px; }
-
-  .wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:clamp(1.15rem,4vw,2.5rem); }
-
-  .eyebrow{
-    font-family:var(--mono); font-size:.7rem; letter-spacing:.32em; text-transform:uppercase;
-    color:var(--wine-mid); display:inline-flex; align-items:center; gap:.75rem; margin:0 0 1.1rem;
-    font-weight:600;
-  }
-  .eyebrow::before{ content:""; width:34px; height:1px; background:var(--gold); display:inline-block; }
-  .eyebrow.center{ justify-content:center; }
-  .eyebrow.light{ color:var(--gold-soft); }
-  .eyebrow.light::before{ background:var(--gold-soft); }
-
-  .section{ padding-block:clamp(4.5rem,9vw,8rem); position:relative; }
-  .section-head{ max-width:62ch; }
-  .section-head h2{ font-size:clamp(2rem,4.6vw,3.35rem); }
-  .lead{ font-size:clamp(1.05rem,1.6vw,1.32rem); color:var(--ink-soft); max-width:60ch; }
-
-  /* ---------- Boutons ---------- */
-  .btn{
-    display:inline-flex; align-items:center; gap:.6rem;
-    font-family:var(--mono); font-size:.76rem; letter-spacing:.16em; text-transform:uppercase; font-weight:600;
-    padding:.95rem 1.6rem; border-radius:2px; border:1px solid transparent;
-    text-decoration:none; cursor:pointer; transition:transform .18s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
-    background:var(--wine); color:var(--cream);
-  }
-  .btn:hover{ background:var(--wine-mid); transform:translateY(-2px); box-shadow:var(--shadow-soft); }
-  .btn .arw{ transition:transform .25s ease; }
-  .btn:hover .arw{ transform:translateX(4px); }
-  .btn-ghost{
-    background:transparent; color:var(--ink); border:1px solid var(--gold);
-  }
-  .btn-ghost:hover{ background:rgba(184,150,79,.14); color:var(--wine); transform:translateY(-2px); }
-  .btn-light{ background:var(--gold-soft); color:var(--wine); }
-  .btn-light:hover{ background:var(--gold); color:var(--wine); }
-
-  /* ============================================================
-     HEADER / NAV
-     ============================================================ */
-  .site-header{
-    position:sticky; top:0; z-index:100;
-    background:linear-gradient(to bottom, rgba(236,227,209,.94), rgba(236,227,209,.82));
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--hair);
-  }
-  .nav{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:.85rem; }
-  .brand{ display:flex; align-items:center; gap:.7rem; text-decoration:none; color:var(--ink); }
-  .brand .mark{ width:40px; height:40px; flex:none; }
-  .brand .wordmark{ display:flex; flex-direction:column; line-height:1; }
-  .brand .wm-name{ font-family:var(--serif); font-size:1.22rem; font-weight:600; letter-spacing:.01em; }
-  .brand .wm-sub{ font-family:var(--mono); font-size:.58rem; letter-spacing:.34em; text-transform:uppercase; color:var(--wine-mid); margin-top:.28rem; }
-
-  .nav-menu{ display:flex; align-items:center; }
-  .nav-links{ display:flex; align-items:center; gap:.35rem; list-style:none; margin:0; padding:0; }
-  .nav-links a{
-    text-decoration:none; color:var(--ink); font-size:.82rem; font-weight:500;
-    padding:.5rem .8rem; border-radius:3px; position:relative; letter-spacing:.01em;
-  }
-  .nav-links a::after{
-    content:""; position:absolute; left:.8rem; right:.8rem; bottom:.3rem; height:1.5px;
-    background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .25s ease;
-  }
-  .nav-links a:hover{ color:var(--wine); }
-  .nav-links a:hover::after{ transform:scaleX(1); }
-  .nav-cta{ margin-left:.5rem; }
-  .nav-cta .btn{ padding:.68rem 1.15rem; }
-
-  .nav-toggle{
-    display:none; background:transparent; border:1px solid var(--hair); border-radius:4px;
-    width:44px; height:42px; cursor:pointer; align-items:center; justify-content:center; color:var(--ink);
-  }
-  .nav-toggle svg{ width:22px; height:22px; }
-
-  @media (max-width:980px){
-    .nav-toggle{ display:inline-flex; }
-    .nav-menu{
-      position:absolute; top:100%; left:0; right:0;
-      background:var(--stone); border-bottom:1px solid var(--hair);
-      display:none; flex-direction:column; padding:1rem clamp(1.15rem,4vw,2.5rem) 1.6rem;
-      box-shadow:var(--shadow-soft);
-    }
-    .nav-menu.open{ display:flex; }
-    .nav-links{ flex-direction:column; align-items:stretch; gap:0; }
-    .nav-links a{ padding:.85rem .4rem; border-bottom:1px solid rgba(184,150,79,.2); font-size:.95rem; }
-    .nav-links a::after{ display:none; }
-    .nav-cta{ margin:1rem 0 0; }
-    .nav-cta .btn{ width:100%; justify-content:center; }
-  }
-
-  /* ============================================================
-     HERO
-     ============================================================ */
-  .hero{ position:relative; overflow:hidden; isolation:isolate; min-height:min(92vh,860px); display:flex; align-items:flex-end; }
-  .hero-scene{ position:absolute; inset:0; width:100%; height:100%; z-index:-2; }
-  .hero-scrim{
-    position:absolute; inset:0; z-index:-1;
-    background:linear-gradient(105deg, rgba(236,227,209,.94) 0%, rgba(236,227,209,.7) 32%, rgba(236,227,209,.12) 58%, rgba(47,68,41,.35) 100%);
-  }
-  .hero .wrap{ padding-block:clamp(3rem,8vw,6rem); }
-  .hero-inner{ max-width:640px; }
-  .hero h1{
-    font-size:clamp(2.9rem,7.5vw,5.6rem);
-    color:var(--wine); margin:0 0 1.4rem; letter-spacing:-.02em;
-  }
-  .hero h1 .em{ display:block; font-style:italic; color:var(--wine-mid); font-size:.44em; font-weight:500; letter-spacing:.02em; margin-top:.5rem; }
-  .hero-lead{ font-size:clamp(1.08rem,1.8vw,1.34rem); color:var(--ink); max-width:46ch; margin-bottom:2rem; }
-  .hero-actions{ display:flex; flex-wrap:wrap; gap:.9rem; }
-  .hero-actions .btn-ghost{ background:rgba(243,236,221,.82); }
-  .hero-facts{
-    display:flex; flex-wrap:wrap; gap:2.2rem; margin-top:2.6rem; padding-top:1.6rem;
-    border-top:1px solid var(--hair);
-  }
-  .hero-fact .n{ font-family:var(--serif); font-size:1.9rem; color:var(--wine); line-height:1; }
-  .hero-fact .l{ font-family:var(--mono); font-size:.64rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft); margin-top:.45rem; }
-  @media (max-width:720px){
-    .hero-scrim{ background:linear-gradient(180deg, rgba(236,227,209,.9) 0%, rgba(236,227,209,.72) 45%, rgba(236,227,209,.86) 100%); }
-  }
-
-  /* sun pulse */
-  @keyframes sunbreath{ 0%,100%{ opacity:.92; } 50%{ opacity:1; } }
-  .sun-glow{ animation:sunbreath 9s ease-in-out infinite; transform-origin:center; }
-  @keyframes shimmer{ 0%{ transform:translateX(-14px);} 100%{ transform:translateX(14px);} }
-  .lake-shimmer{ animation:shimmer 11s ease-in-out infinite alternate; }
-
-  /* ============================================================
-     MANIFESTE
-     ============================================================ */
-  .manifesto{ background:var(--wine); color:var(--cream); }
-  .manifesto .wrap{ display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(2rem,5vw,4.5rem); align-items:center; }
-  .manifesto h2{ font-size:clamp(1.7rem,3.2vw,2.6rem); color:var(--cream); }
-  .manifesto p{ color:rgba(247,241,228,.82); }
-  .manifesto .signature{ font-family:var(--serif); font-style:italic; font-size:1.25rem; color:var(--gold-soft); margin-top:1.6rem; }
-  .manifesto .sig-role{ font-family:var(--mono); font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(247,241,228,.6); margin-top:.35rem; }
-  .manifesto-figure{ display:flex; justify-content:center; }
-  @media (max-width:820px){ .manifesto .wrap{ grid-template-columns:1fr; } .manifesto-figure{ order:-1; } }
-
-  /* ============================================================
-     LES VINS
-     ============================================================ */
-  #vins{ background:linear-gradient(180deg, var(--stone) 0%, var(--stone-deep) 100%); }
-  .vins-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap; margin-bottom:3rem; }
-  .cuvee-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:1.5rem; }
-  .cuvee{
-    background:var(--parchment); border:1px solid rgba(184,150,79,.35); border-radius:8px;
-    padding:1.6rem 1.6rem 1.7rem; display:flex; flex-direction:column;
-    box-shadow:var(--shadow-soft); position:relative; overflow:hidden;
-    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
-  }
-  .cuvee::before{
-    content:""; position:absolute; inset:0; pointer-events:none;
-    background:radial-gradient(120% 60% at 50% -10%, var(--tint,rgba(184,150,79,.12)), transparent 60%);
-  }
-  .cuvee:hover{ transform:translateY(-6px); box-shadow:var(--shadow); border-color:var(--gold); }
-  .cuvee-bottle{ align-self:center; height:230px; margin-bottom:1.1rem; position:relative; z-index:1; }
-  .cuvee-type{
-    font-family:var(--mono); font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; font-weight:600;
-    display:inline-flex; align-items:center; gap:.45rem; color:var(--ink-soft); z-index:1;
-  }
-  .cuvee-type .dot{ width:9px; height:9px; border-radius:50%; background:var(--wine); }
-  .cuvee h3{ font-size:1.5rem; margin:.5rem 0 .15rem; color:var(--ink); z-index:1; }
-  .cuvee .cepage{ font-family:var(--serif); font-style:italic; color:var(--wine-mid); font-size:1rem; z-index:1; }
-  .cuvee .note{ font-size:.9rem; color:var(--ink-soft); margin:.85rem 0 1.2rem; z-index:1; }
-  .cuvee-foot{ margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-top:1rem; border-top:1px solid rgba(184,150,79,.3); z-index:1; }
-  .cuvee .price{ font-family:var(--serif); font-size:1.35rem; color:var(--wine); }
-  .cuvee .price small{ font-family:var(--mono); font-size:.6rem; letter-spacing:.12em; color:var(--ink-soft); display:block; text-transform:uppercase; margin-top:.1rem; }
-  .cuvee .millesime{ font-family:var(--mono); font-size:.78rem; letter-spacing:.14em; color:var(--ink); border:1px solid var(--hair); border-radius:2px; padding:.3rem .55rem; }
-  .vins-note{ margin-top:2.4rem; font-size:.85rem; color:var(--ink-soft); font-style:italic; text-align:center; }
-
-  /* ============================================================
-     TERROIR
-     ============================================================ */
-  .terroir .wrap{ display:grid; grid-template-columns:1fr 1.05fr; gap:clamp(2.5rem,6vw,5rem); align-items:center; }
-  .terroir-figure{ background:var(--parchment); border:1px solid var(--hair); border-radius:10px; padding:1.6rem; box-shadow:var(--shadow-soft); }
-  .terroir-figure figcaption{ font-family:var(--mono); font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-soft); margin-top:1rem; text-align:center; }
-  .terroir-stats{ display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem 2rem; margin-top:2rem; }
-  .tstat{ border-left:2px solid var(--gold); padding-left:1rem; }
-  .tstat .n{ font-family:var(--serif); font-size:1.7rem; color:var(--wine); line-height:1; }
-  .tstat .l{ font-size:.86rem; color:var(--ink-soft); margin-top:.3rem; }
-  @media (max-width:820px){ .terroir .wrap{ grid-template-columns:1fr; } }
-
-  /* ============================================================
-     CAVE / VINIFICATION
-     ============================================================ */
-  .cave{ background:var(--vine-deep); color:var(--cream); position:relative; overflow:hidden; }
-  .cave .eyebrow{ color:var(--gold-soft); } .cave .eyebrow::before{ background:var(--gold-soft); }
-  .cave h2{ color:var(--cream); }
-  .cave .lead{ color:rgba(247,241,228,.82); }
-  .cave-figure{ margin:2.6rem 0 3rem; display:flex; justify-content:center; }
-  .steps{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; }
-  .step{ padding:1.5rem; border:1px solid rgba(216,190,131,.28); border-radius:8px; background:rgba(247,241,228,.04); }
-  .step .num{ font-family:var(--mono); font-size:.72rem; letter-spacing:.2em; color:var(--gold-soft); }
-  .step h3{ color:var(--cream); font-size:1.2rem; margin:.6rem 0 .5rem; }
-  .step p{ color:rgba(247,241,228,.74); font-size:.9rem; margin:0; }
-
-  /* ---------- Cépages picto row ---------- */
-  .cepages{ background:var(--stone-deep); }
-  .cepage-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1.5rem; margin-top:2.5rem; }
-  .cepage-card{ text-align:center; padding:1.6rem 1rem; background:var(--parchment); border:1px solid var(--hair); border-radius:8px; transition:transform .25s ease, box-shadow .25s ease; }
-  .cepage-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-soft); }
-  .cepage-card svg{ height:56px; margin-bottom:.9rem; }
-  .cepage-card .cn{ font-family:var(--serif); font-size:1.12rem; color:var(--ink); }
-  .cepage-card .cc{ font-family:var(--mono); font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-top:.35rem; }
-
-  /* ============================================================
-     VISITES & DÉGUSTATION
-     ============================================================ */
-  .visites .wrap{ display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
-  .visite-card{
-    background:var(--parchment); border:1px solid var(--hair); border-radius:10px; padding:2rem 1.9rem;
-    display:flex; flex-direction:column; box-shadow:var(--shadow-soft); position:relative;
-  }
-  .visite-card.feature{ background:var(--wine); color:var(--cream); border-color:var(--wine); }
-  .visite-card.feature h3, .visite-card.feature .price-line{ color:var(--cream); }
-  .visite-card.feature p{ color:rgba(247,241,228,.8); }
-  .visite-card.feature .tick{ color:var(--gold-soft); }
-  .visite-tag{ font-family:var(--mono); font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--wine-mid); }
-  .visite-card.feature .visite-tag{ color:var(--gold-soft); }
-  .visite-card h3{ font-size:1.6rem; margin:.6rem 0 .3rem; }
-  .price-line{ font-family:var(--serif); font-size:1.5rem; color:var(--wine); margin:.4rem 0 1rem; }
-  .price-line small{ font-family:var(--mono); font-size:.66rem; letter-spacing:.1em; color:inherit; opacity:.7; }
-  .visite-list{ list-style:none; margin:0 0 1.6rem; padding:0; display:flex; flex-direction:column; gap:.6rem; }
-  .visite-list li{ display:flex; gap:.7rem; align-items:flex-start; font-size:.92rem; }
-  .tick{ color:var(--vine); flex:none; margin-top:.15rem; }
-  .visite-card .btn{ align-self:flex-start; margin-top:auto; }
-  .visites-hours{ margin-top:2rem; text-align:center; font-size:.9rem; color:var(--ink-soft); }
-  @media (max-width:720px){ .visites .wrap{ grid-template-columns:1fr; } }
-
-  /* ============================================================
-     TÉMOIGNAGES
-     ============================================================ */
-  .avis{ background:linear-gradient(180deg, var(--stone) 0%, var(--stone-deep) 100%); }
-  .avis-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; margin-top:2.8rem; }
-  .avis-card{ background:var(--parchment); border:1px solid var(--hair); border-radius:10px; padding:2rem 1.9rem; position:relative; box-shadow:var(--shadow-soft); }
-  .avis-card .quote-mark{ font-family:var(--serif); font-size:4rem; line-height:.5; color:var(--gold); opacity:.55; display:block; height:1.6rem; }
-  .avis-card blockquote{ margin:0; font-family:var(--serif); font-size:1.12rem; color:var(--ink); font-style:italic; }
-  .avis-author{ display:flex; align-items:center; gap:.85rem; margin-top:1.5rem; padding-top:1.2rem; border-top:1px solid rgba(184,150,79,.3); }
-  .avis-avatar{ width:44px; height:44px; border-radius:50%; flex:none; display:grid; place-items:center; background:var(--wine); color:var(--gold-soft); font-family:var(--serif); font-size:1.05rem; }
-  .avis-author .an{ font-weight:600; font-size:.92rem; }
-  .avis-author .al{ font-family:var(--mono); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); }
-
-  /* ============================================================
-     CONTACT
-     ============================================================ */
-  .contact{ background:var(--wine); color:var(--cream); }
-  .contact .eyebrow{ color:var(--gold-soft); } .contact .eyebrow::before{ background:var(--gold-soft); }
-  .contact h2{ color:var(--cream); }
-  .contact .wrap{ display:grid; grid-template-columns:1fr 1.1fr; gap:clamp(2rem,5vw,4rem); align-items:start; }
-  .contact .wrap > *{ min-width:0; }
-  .contact-info p{ color:rgba(247,241,228,.82); }
-  .contact-lines{ list-style:none; margin:2rem 0 0; padding:0; display:flex; flex-direction:column; gap:1.3rem; }
-  .contact-lines li{ display:flex; gap:1rem; align-items:flex-start; }
-  .contact-lines .ci{ flex:none; color:var(--gold-soft); margin-top:.15rem; }
-  .contact-lines .ck{ font-family:var(--mono); font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(247,241,228,.55); }
-  .contact-lines .cv{ color:var(--cream); overflow-wrap:anywhere; }
-  .contact-lines a{ color:var(--gold-soft); }
-  .plan-fig{ margin-top:2.2rem; border:1px solid rgba(216,190,131,.3); border-radius:8px; overflow:hidden; }
-
-  .form-card{ background:var(--parchment); color:var(--ink); border-radius:12px; padding:clamp(1.6rem,3vw,2.4rem); box-shadow:var(--shadow); }
-  .form-card h3{ font-size:1.4rem; color:var(--wine); }
-  .form-card .fnote{ font-size:.86rem; color:var(--ink-soft); margin-bottom:1.6rem; }
-  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
-  .form-row > .field{ min-width:0; }
-  .field{ display:flex; flex-direction:column; margin-bottom:1.1rem; }
-  .field label{ font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:.45rem; font-weight:600; }
-  .field input, .field select, .field textarea{
-    font-family:var(--sans); font-size:.95rem; color:var(--ink);
-    background:#fff; border:1px solid #94773A; border-radius:5px; padding:.8rem .9rem;
-    transition:border-color .2s ease, box-shadow .2s ease;
-  }
-  .field input:focus, .field select:focus, .field textarea:focus{
-    border-color:var(--wine-mid); box-shadow:0 0 0 3px rgba(110,28,49,.12); outline:2px solid var(--wine-mid); outline-offset:1px;
-  }
-  .field textarea{ resize:vertical; min-height:110px; }
-  .form-consent{ display:flex; gap:.7rem; align-items:flex-start; font-size:.82rem; color:var(--ink-soft); margin-bottom:1.4rem; }
-  .form-consent input{ margin-top:.2rem; accent-color:var(--wine); }
-  .form-card .btn{ width:100%; justify-content:center; }
-  .form-status{ margin-top:1rem; font-size:.85rem; color:var(--vine); font-family:var(--mono); letter-spacing:.04em; min-height:1.2em; }
-  @media (max-width:820px){ .contact .wrap{ grid-template-columns:1fr; } .form-row{ grid-template-columns:1fr; } }
-
-  /* ============================================================
-     MENTIONS LÉGALES
-     ============================================================ */
-  .legal{ background:var(--stone-deep); font-size:.86rem; color:var(--ink-soft); }
-  .legal h2{ font-size:1.6rem; color:var(--ink); }
-  .disclaimer{
-    background:var(--parchment); border:1px solid var(--gold);
-    border-radius:6px; padding:1.1rem 1.3rem; margin:1.6rem 0 2.4rem;
-    color:var(--ink); font-size:.9rem;
-  }
-  .disclaimer strong{ color:var(--wine); }
-  .legal-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1.6rem 2.5rem; }
-  .legal-grid h3{ font-family:var(--mono); font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:var(--wine-mid); margin-bottom:.5rem; }
-  .legal-grid p{ margin:0; line-height:1.6; }
-
-  /* ============================================================
-     FOOTER
-     ============================================================ */
-  .site-footer{ background:var(--wine); color:rgba(247,241,228,.82); padding-block:clamp(3rem,6vw,4.5rem); }
-  .footer-top{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:2.5rem; padding-bottom:2.5rem; border-bottom:1px solid rgba(216,190,131,.24); }
-  .footer-brand .mark{ width:46px; height:46px; }
-  .footer-brand .fname{ font-family:var(--serif); font-size:1.4rem; color:var(--cream); margin:.9rem 0 .5rem; }
-  .footer-brand p{ font-size:.88rem; max-width:34ch; }
-  .footer-col h4{ font-family:var(--mono); font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-soft); margin-bottom:1rem; font-weight:600; }
-  .footer-col ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.6rem; }
-  .footer-col a{ color:rgba(247,241,228,.8); text-decoration:none; font-size:.9rem; }
-  .footer-col a:hover{ color:var(--gold-soft); }
-  .footer-bottom{ display:flex; flex-wrap:wrap; gap:1rem 2rem; justify-content:space-between; align-items:center; padding-top:2rem; font-size:.8rem; }
-  .footer-bottom .abus{ font-family:var(--mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(247,241,228,.6); border:1px solid rgba(216,190,131,.3); padding:.4rem .8rem; border-radius:3px; }
-  .credit{ color:rgba(247,241,228,.85); }
-  .credit a{ color:var(--gold-soft); font-weight:600; text-decoration:none; border-bottom:1px solid rgba(216,190,131,.5); }
-  .credit a:hover{ color:var(--cream); }
-  @media (max-width:760px){ .footer-top{ grid-template-columns:1fr; gap:1.8rem; } }
-
-  /* ============================================================
-     REVEAL (progressive enhancement)
-     ============================================================ */
-  .js .reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
-  .js .reveal.in{ opacity:1; transform:none; }
-
-  @media (prefers-reduced-motion:reduce){
-    html{ scroll-behavior:auto; }
-    *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
-    .js .reveal{ opacity:1 !important; transform:none !important; }
-  }
-</style>
+<meta property="og:image" content="https://vigneron.wahl-bi-consulting.ch/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236B1233'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23E9B83A'/%3E%3Cpath d='M0 20h32v3H0zM0 26h32v3H0z' fill='%23F1F3EE'/%3E%3C/svg%3E">
+<link rel="preload" href="polices/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" type="module"></script>
 </head>
 <body>
-
-<a class="skip" href="#contenu">Aller au contenu</a>
-
-<!-- ==================== HEADER ==================== -->
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="#accueil" aria-label="Clos du Vallon — accueil">
-      <svg class="mark" viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false">
-        <circle cx="32" cy="32" r="30" fill="none" stroke="#B8964F" stroke-width="1.4"/>
-        <circle cx="32" cy="32" r="25" fill="none" stroke="#B8964F" stroke-width=".7" opacity=".7"/>
-        <!-- soleil -->
-        <path d="M32 14 v-6 M43 17 l4 -4 M21 17 l-4 -4" stroke="#B8964F" stroke-width="1.2" stroke-linecap="round"/>
-        <!-- grappe -->
-        <g fill="#4A0F20">
-          <circle cx="32" cy="30" r="3.4"/><circle cx="26" cy="33" r="3.4"/><circle cx="38" cy="33" r="3.4"/>
-          <circle cx="29" cy="38" r="3.4"/><circle cx="35" cy="38" r="3.4"/><circle cx="32" cy="43" r="3.4"/>
-        </g>
-        <path d="M32 26 q6 -6 12 -4" fill="none" stroke="#46603E" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M44 22 q4 -1 5 3 q-4 1 -5 -3 Z" fill="#46603E"/>
-      </svg>
-      <span class="wordmark">
-        <span class="wm-name">Clos du Vallon</span>
-        <span class="wm-sub">Lavaux · Vaud</span>
-      </span>
-    </a>
-
-    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
-    </button>
-
-    <nav class="nav-menu" id="nav-menu" aria-label="Navigation principale">
-      <ul class="nav-links">
-        <li><a href="#vins">Nos vins</a></li>
-        <li><a href="#terroir">Le terroir</a></li>
-        <li><a href="#cave">La cave</a></li>
-        <li><a href="#visites">Dégustations</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <div class="nav-cta"><a class="btn" href="#visites">Réserver une visite</a></div>
-    </nav>
-  </div>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<aside class="demo" aria-label="Nature du site">Site de démonstration, domaine fictif, réalisé par <a href="https://wahl-bi-consulting.ch">Wahl BI Consulting</a></aside>
+<!--entete-->
+<header class="entete">
+  <a class="nom" href="#haut">Clos du Vallon</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <nav id="navigation" aria-label="Navigation principale">
+    <a href="#vins">Les vins</a>
+    <a href="#carton">Le carton</a>
+    <a href="#soleils">Les trois soleils</a>
+    <a href="#annee">L’année</a>
+    <a class="action" href="#visites">Réserver une visite</a>
+  </nav>
 </header>
-
+<!--/entete-->
+<svg class="reserve" aria-hidden="true" width="0" height="0"><defs><symbol id="b-echo" viewBox="0 0 120 400"><linearGradient id="v-echo"><stop offset="0" stop-color="#2c3512"/><stop offset=".22" stop-color="#a7a93d"/><stop offset=".42" stop-color="#4d5a1e"/><stop offset=".85" stop-color="#4d5a1e"/><stop offset="1" stop-color="#2c3512"/></linearGradient><path d="M46 14h28v74c0 40 27 50 27 100v190a14 14 0 0 1-14 14H33a14 14 0 0 1-14-14V188c0-50 27-60 27-100z" fill="url(#v-echo)"/><path d="M30 190c0-34 18-50 21-78" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".38"/><path d="M29 206v160" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".26"/><path d="M45 12a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v72H45z" fill="#C9A227"/><path d="M50 12v70" stroke="#fff" stroke-width="3" opacity=".35"/><path d="M45 24h30" stroke="#000" stroke-width="1.5" opacity=".3"/><path d="M19 224h82v118H19z" fill="#F8F6EF"/><path d="M92 224h9v118h-9z" fill="#000" opacity=".1"/><g fill="none" stroke="#5E6B2A" stroke-width="2.2"><path d="M26 292c18-2 26-14 40-14s16 8 28 7"/><path d="M26 282c18-3 24-16 40-16s18 9 28 7"/><path d="M26 272c16-4 22-18 40-18s20 9 28 6"/><path d="M26 262c14-5 22-19 40-19s20 8 28 4"/></g><circle cx="80" cy="238" r="5" fill="#D9A514"/><text x="60" y="311" text-anchor="middle" font-family="Source Serif,Georgia,serif" font-weight="600" font-size="11.5" fill="#17201B">L’Écho</text><text x="60" y="324" text-anchor="middle" font-family="Source Serif,Georgia,serif" font-weight="600" font-size="11.5" fill="#17201B">des Terrasses</text><text x="60" y="336" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="6.4" fill="#17201B">Clos du Vallon, Lavaux</text></symbol><symbol id="b-aube" viewBox="0 0 120 400"><linearGradient id="v-aube"><stop offset="0" stop-color="#b3564f"/><stop offset=".22" stop-color="#f6bdb0"/><stop offset=".42" stop-color="#d98379"/><stop offset=".85" stop-color="#d98379"/><stop offset="1" stop-color="#b3564f"/></linearGradient><path d="M46 14h28v74c0 40 27 50 27 100v190a14 14 0 0 1-14 14H33a14 14 0 0 1-14-14V188c0-50 27-60 27-100z" fill="url(#v-aube)"/><path d="M30 190c0-34 18-50 21-78" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".38"/><path d="M29 206v160" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".26"/><path d="M45 12a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v72H45z" fill="#C98A8A"/><path d="M50 12v70" stroke="#fff" stroke-width="3" opacity=".35"/><path d="M45 24h30" stroke="#000" stroke-width="1.5" opacity=".3"/><path d="M19 224h82v118H19z" fill="#F8F6EF"/><path d="M92 224h9v118h-9z" fill="#000" opacity=".1"/><path d="M36 284a24 24 0 0 1 48 0z" fill="#E58A86"/><path d="M26 285h68M26 291h68" stroke="#A63C4E" stroke-width="1.8"/><path d="M60 250v-9M42 257l-6-7M78 257l6-7" stroke="#E58A86" stroke-width="2.4"/><text x="60" y="311" text-anchor="middle" font-family="Source Serif,Georgia,serif" font-weight="600" font-size="11.5" fill="#17201B">Aube</text><text x="60" y="324" text-anchor="middle" font-family="Source Serif,Georgia,serif" font-weight="600" font-size="11.5" fill="#17201B">Claire</text><text x="60" y="336" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="6.4" fill="#17201B">Clos du Vallon, Lavaux</text></symbol><symbol id="b-vallon" viewBox="0 0 120 400"><linearGradient id="v-vallon"><stop offset="0" stop-color="#0b100a"/><stop offset=".22" stop-color="#46563a"/><stop offset=".42" stop-color="#1f2a1b"/><stop offset=".85" stop-color="#1f2a1b"/><stop offset="1" stop-color="#0b100a"/></linearGradient><path d="M46 14h28v74c0 40 27 50 27 100v190a14 14 0 0 1-14 14H33a14 14 0 0 1-14-14V188c0-50 27-60 27-100z" fill="url(#v-vallon)"/><path d="M30 190c0-34 18-50 21-78" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".38"/><path d="M29 206v160" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".26"/><path d="M45 12a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v72H45z" fill="#6B1233"/><path d="M50 12v70" stroke="#fff" stroke-width="3" opacity=".35"/><path d="M45 24h30" stroke="#000" stroke-width="1.5" opacity=".3"/><path d="M19 224h82v118H19z" fill="#F8F6EF"/><path d="M92 224h9v118h-9z" fill="#000" opacity=".1"/><g fill="none" stroke="#7A1230" stroke-width="3"><path d="M27 240l33 48 33-48"/><path d="M38 240l22 32 22-32"/><path d="M49 240l11 16 11-16"/></g><text x="60" y="311" text-anchor="middle" font-family="Source Serif,Georgia,serif" font-weight="600" font-size="11.5" fill="#17201B">Le</text><text x="60" y="324" text-anchor="middle" font-family="Source Serif,Georgia,serif" font-weight="600" font-size="11.5" fill="#17201B">Vallon</text><text x="60" y="336" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="6.4" fill="#17201B">Clos du Vallon, Lavaux</text></symbol><symbol id="b-vieilles" viewBox="0 0 120 400"><linearGradient id="v-vieilles"><stop offset="0" stop-color="#080a08"/><stop offset=".22" stop-color="#3c4538"/><stop offset=".42" stop-color="#1a1f19"/><stop offset=".85" stop-color="#1a1f19"/><stop offset="1" stop-color="#080a08"/></linearGradient><path d="M46 14h28v74c0 40 27 50 27 100v190a14 14 0 0 1-14 14H33a14 14 0 0 1-14-14V188c0-50 27-60 27-100z" fill="url(#v-vieilles)"/><path d="M30 190c0-34 18-50 21-78" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".38"/><path d="M29 206v160" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".26"/><path d="M45 12a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v72H45z" fill="#17201B"/><path d="M50 12v70" stroke="#fff" stroke-width="3" opacity=".35"/><path d="M45 24h30" stroke="#000" stroke-width="1.5" opacity=".3"/><path d="M19 224h82v118H19z" fill="#F8F6EF"/><path d="M92 224h9v118h-9z" fill="#000" opacity=".1"/><path d="M60 293c-3-14 7-18 3-29s-13-9-17-20M62 268c7-3 13-9 14-20M57 256c-7 1-13 5-19 3M70 258c6-1 11-4 18-3" fill="none" stroke="#2B2320" stroke-width="5" stroke-linecap="round"/><text x="60" y="311" text-anchor="middle" font-family="Source Serif,Georgia,serif" font-weight="600" font-size="11.5" fill="#17201B">Vieilles</text><text x="60" y="324" text-anchor="middle" font-family="Source Serif,Georgia,serif" font-weight="600" font-size="11.5" fill="#17201B">Vignes</text><text x="60" y="336" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="6.4" fill="#17201B">Clos du Vallon, Lavaux</text></symbol><symbol id="b-automne" viewBox="0 0 120 400"><linearGradient id="v-automne"><stop offset="0" stop-color="#8f560b"/><stop offset=".22" stop-color="#f7cf6b"/><stop offset=".42" stop-color="#d08a1c"/><stop offset=".85" stop-color="#d08a1c"/><stop offset="1" stop-color="#8f560b"/></linearGradient><path d="M46 14h28v74c0 40 27 50 27 100v190a14 14 0 0 1-14 14H33a14 14 0 0 1-14-14V188c0-50 27-60 27-100z" fill="url(#v-automne)"/><path d="M30 190c0-34 18-50 21-78" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".38"/><path d="M29 206v160" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".26"/><path d="M45 12a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v72H45z" fill="#B5590E"/><path d="M50 12v70" stroke="#fff" stroke-width="3" opacity=".35"/><path d="M45 24h30" stroke="#000" stroke-width="1.5" opacity=".3"/><path d="M19 224h82v118H19z" fill="#F8F6EF"/><path d="M92 224h9v118h-9z" fill="#000" opacity=".1"/><circle cx="60" cy="262" r="19" fill="#DE7A1C"/><path d="M27 268h66M27 276h66M27 284h66" stroke="#F8F6EF" stroke-width="3.4"/><path d="M27 290h66" stroke="#B5590E" stroke-width="2"/><text x="60" y="311" text-anchor="middle" font-family="Source Serif,Georgia,serif" font-weight="600" font-size="11.5" fill="#17201B">Soleil</text><text x="60" y="324" text-anchor="middle" font-family="Source Serif,Georgia,serif" font-weight="600" font-size="11.5" fill="#17201B">d’Automne</text><text x="60" y="336" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="6.4" fill="#17201B">Clos du Vallon, Lavaux</text></symbol></defs></svg>
 <main id="contenu">
 
-<!-- ==================== HERO ==================== -->
-<section class="hero" id="accueil">
-  <svg class="hero-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration : coteaux de vigne en terrasses descendant vers un lac, sous un soleil couchant.">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#e6dbc4"/>
-        <stop offset=".5" stop-color="#efe1c1"/>
-        <stop offset=".82" stop-color="#f6e6bf"/>
-        <stop offset="1" stop-color="#f7e9c1"/>
-      </linearGradient>
-      <radialGradient id="sun" cx="50%" cy="50%" r="50%">
-        <stop offset="0" stop-color="#fff7e2"/>
-        <stop offset=".38" stop-color="#f8dfa0" stop-opacity=".92"/>
-        <stop offset="1" stop-color="#f8dfa0" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#e2e6da"/>
-        <stop offset="1" stop-color="#cfd7cb"/>
-      </linearGradient>
-      <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#8b9a76"/><stop offset="1" stop-color="#77875f"/>
-      </linearGradient>
-      <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#647753"/><stop offset="1" stop-color="#516343"/>
-      </linearGradient>
-      <linearGradient id="hillC" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#465e37"/><stop offset="1" stop-color="#2f4429"/>
-      </linearGradient>
-      <pattern id="rows" width="26" height="200" patternUnits="userSpaceOnUse" patternTransform="rotate(6)">
-        <rect width="26" height="200" fill="none"/>
-        <line x1="4" y1="0" x2="4" y2="200" stroke="#2f4429" stroke-width="1.5" opacity=".5"/>
-      </pattern>
-      <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
-      <clipPath id="clipA"><path d="M0,548 C260,512 560,556 900,528 C1180,506 1420,540 1600,522 L1600,700 L0,700 Z"/></clipPath>
-      <clipPath id="clipB"><path d="M0,632 C300,600 640,648 980,616 C1240,592 1440,628 1600,614 L1600,820 L0,820 Z"/></clipPath>
-      <clipPath id="clipC"><path d="M0,742 C320,700 680,760 1010,720 C1280,688 1460,732 1600,714 L1600,1000 L0,1000 Z"/></clipPath>
-    </defs>
-
-    <!-- ciel -->
-    <rect x="0" y="0" width="1600" height="1000" fill="url(#sky)"/>
-    <!-- soleil -->
-    <circle class="sun-glow" cx="1210" cy="300" r="230" fill="url(#sun)" filter="url(#soft)"/>
-    <circle cx="1210" cy="300" r="46" fill="#fff3d4"/>
-    <circle cx="1210" cy="300" r="70" fill="none" stroke="#f6e2a6" stroke-width="1" opacity=".5"/>
-    <!-- alpes lointaines -->
-    <path d="M0,470 L150,430 L280,468 L420,418 L560,466 L720,432 L880,470 L1040,440 L1200,472 L1360,446 L1520,474 L1600,458 L1600,510 L0,510 Z" fill="#c9c6b4" opacity=".55"/>
-    <!-- lac -->
-    <rect x="0" y="500" width="1600" height="70" fill="url(#lake)"/>
-    <g class="lake-shimmer" opacity=".7">
-      <line x1="700" y1="522" x2="1120" y2="522" stroke="#e9d9a6" stroke-width="2" stroke-linecap="round"/>
-      <line x1="760" y1="538" x2="1040" y2="538" stroke="#e9d9a6" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
-      <line x1="820" y1="552" x2="980" y2="552" stroke="#e9d9a6" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-    </g>
-
-    <!-- coteau A (lointain) -->
-    <path d="M0,548 C260,512 560,556 900,528 C1180,506 1420,540 1600,522 L1600,700 L0,700 Z" fill="url(#hillA)"/>
-    <g clip-path="url(#clipA)"><rect x="0" y="500" width="1600" height="220" fill="url(#rows)" opacity=".4"/></g>
-    <g clip-path="url(#clipA)" stroke="#e7dcc0" stroke-width="1.1" opacity=".45" fill="none">
-      <path d="M-20,590 C300,558 620,596 940,570 C1200,548 1440,580 1620,566"/>
-      <path d="M-20,632 C300,604 620,640 940,614 C1200,594 1440,624 1620,612"/>
-    </g>
-
-    <!-- coteau B (médian) -->
-    <path d="M0,632 C300,600 640,648 980,616 C1240,592 1440,628 1600,614 L1600,820 L0,820 Z" fill="url(#hillB)"/>
-    <g clip-path="url(#clipB)"><rect x="0" y="600" width="1600" height="240" fill="url(#rows)" opacity=".5"/></g>
-    <g clip-path="url(#clipB)" stroke="#e7dcc0" stroke-width="1.3" opacity=".5" fill="none">
-      <path d="M-20,686 C320,652 660,694 1000,662 C1260,640 1460,672 1620,660"/>
-      <path d="M-20,738 C320,706 660,748 1000,716 C1260,694 1460,726 1620,714"/>
-      <path d="M-20,790 C320,760 660,800 1000,770 C1260,748 1460,780 1620,768"/>
-    </g>
-    <!-- petite tour de Lavaux -->
-    <g transform="translate(1090,596)" fill="#3a4d30">
-      <rect x="0" y="0" width="18" height="40" rx="2"/>
-      <path d="M-3,0 L21,0 L9,-12 Z"/>
-      <rect x="6" y="12" width="6" height="9" fill="#2a3a22"/>
-    </g>
-
-    <!-- coteau C (premier plan) -->
-    <path d="M0,742 C320,700 680,760 1010,720 C1280,688 1460,732 1600,714 L1600,1000 L0,1000 Z" fill="url(#hillC)"/>
-    <g clip-path="url(#clipC)"><rect x="0" y="700" width="1600" height="320" fill="url(#rows)" opacity=".55"/></g>
-    <g clip-path="url(#clipC)" stroke="#cdbf98" stroke-width="1.6" opacity=".5" fill="none">
-      <path d="M-20,806 C340,762 700,822 1030,782 C1290,752 1470,794 1620,780"/>
-      <path d="M-20,872 C340,828 700,888 1030,848 C1290,818 1470,860 1620,846"/>
-      <path d="M-20,940 C340,896 700,956 1030,916 C1290,886 1470,928 1620,914"/>
-    </g>
-    <!-- maison du domaine -->
-    <g transform="translate(1180,664)">
-      <rect x="0" y="8" width="70" height="46" fill="#f2e6c8"/>
-      <path d="M-6,8 L76,8 L35,-14 Z" fill="#6E1C31"/>
-      <rect x="10" y="24" width="12" height="16" fill="#3a4d30"/>
-      <rect x="30" y="24" width="12" height="16" fill="#3a4d30"/>
-      <rect x="50" y="24" width="12" height="16" fill="#3a4d30"/>
-    </g>
-    <!-- cyprès -->
-    <g fill="#28371f">
-      <path d="M1360,742 q10,-58 20,0 Z"/>
-      <path d="M1400,750 q8,-46 16,0 Z"/>
-    </g>
-  </svg>
-  <div class="hero-scrim" aria-hidden="true"></div>
-
-  <div class="wrap">
-    <div class="hero-inner">
-      <p class="eyebrow">Domaine familial · depuis 1934</p>
-      <h1>Clos du Vallon
-        <span class="em">Le vin de nos terrasses, tel que la lumière l'a écrit.</span>
-      </h1>
-      <p class="hero-lead">Sur les coteaux de Lavaux, entre le lac et la pierre, nous cultivons neuf hectares de vignes en terrasses où le soleil se réfléchit trois fois&nbsp;: du ciel, du Léman et des murs de calcaire.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#vins">Découvrir nos vins <span class="arw" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#visites">Réserver une dégustation</a>
-      </div>
-      <div class="hero-facts">
-        <div class="hero-fact"><div class="n">9 ha</div><div class="l">en terrasses</div></div>
-        <div class="hero-fact"><div class="n">1934</div><div class="l">3ᵉ génération</div></div>
-        <div class="hero-fact"><div class="n">380&nbsp;m</div><div class="l">d'altitude, plein sud</div></div>
-      </div>
-    </div>
+<section class="accueil" id="haut">
+  <canvas id="coteau" aria-hidden="true"></canvas>
+  <div class="accueil-texte">
+    <h1>À Lavaux, trois soleils pour un chasselas</h1>
+    <p>Le ciel, le lac et les murs de pierre chauffent neuf hectares en terrasses. Le caveau ouvre du jeudi au samedi, sur réservation.</p>
+  </div>
+  <div class="heure" id="reglage" hidden>
+    <label for="heure"><span id="heure-dite"></span></label>
+    <input type="range" id="heure" class="curseur" step="5">
+    <button type="button" id="figer" aria-pressed="false">Figer l’eau</button>
   </div>
 </section>
 
-<!-- ==================== MANIFESTE ==================== -->
-<section class="section manifesto">
-  <div class="wrap">
-    <div class="manifesto-text reveal">
-      <p class="eyebrow light">Notre parti pris</p>
-      <h2>Le terroir donne le rythme.</h2>
-      <p>Chaque parcelle a son heure de lumière et sa main de calcaire sous trente centimètres de terre. Nous vendangeons parcelle par parcelle, à la cadence du raisin. En cave, l'intervention reste discrète et le temps fait le reste.</p>
-      <p class="signature">«&nbsp;Un grand chasselas se mérite, une saison à la fois.&nbsp;»</p>
-      <p class="sig-role">Le vigneron-encaveur, Clos du Vallon</p>
-    </div>
-    <figure class="manifesto-figure reveal" aria-hidden="true">
-      <svg viewBox="0 0 320 300" width="320" role="img" aria-label="Verre de vin stylisé au trait doré">
-        <defs>
-          <linearGradient id="glassWine" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#8E2A3E"/><stop offset="1" stop-color="#4A0F20"/>
-          </linearGradient>
-        </defs>
-        <circle cx="160" cy="150" r="128" fill="none" stroke="#D8BE83" stroke-width="1" opacity=".5"/>
-        <circle cx="160" cy="150" r="100" fill="none" stroke="#D8BE83" stroke-width=".6" opacity=".35"/>
-        <!-- calice -->
-        <path d="M104,72 Q104,150 160,168 Q216,150 216,72 Z" fill="url(#glassWine)" opacity=".92"/>
-        <path d="M104,72 Q104,150 160,168 Q216,150 216,72 Z" fill="none" stroke="#D8BE83" stroke-width="1.4"/>
-        <path d="M110,96 Q160,110 210,96" fill="none" stroke="#D8BE83" stroke-width="1" opacity=".55"/>
-        <!-- reflet -->
-        <path d="M124,84 Q126,132 152,150" fill="none" stroke="#f3d9de" stroke-width="2.4" opacity=".5" stroke-linecap="round"/>
-        <!-- pied -->
-        <line x1="160" y1="168" x2="160" y2="232" stroke="#D8BE83" stroke-width="1.6"/>
-        <path d="M126,238 Q160,226 194,238" fill="none" stroke="#D8BE83" stroke-width="1.6" stroke-linecap="round"/>
-        <ellipse cx="160" cy="238" rx="34" ry="6" fill="none" stroke="#D8BE83" stroke-width="1"/>
-      </svg>
-    </figure>
-  </div>
-</section>
-
-<!-- ==================== LES VINS ==================== -->
-<section class="section" id="vins">
-  <div class="wrap">
-    <div class="vins-head reveal">
-      <div class="section-head">
-        <p class="eyebrow">Millésimes en cave</p>
-        <h2>Nos cuvées</h2>
+<section class="vins" id="vins">
+  <h2>Cinq vins du même coteau</h2>
+  <fieldset class="plats" id="plats" hidden>
+    <legend>Au menu</legend>
+    <label><input type="radio" name="plat" value="" checked><span>Tout voir</span></label>
+    <label><input type="radio" name="plat" value="fondue"><span>Une fondue</span></label>
+    <label><input type="radio" name="plat" value="perche"><span>Des filets de perche</span></label>
+    <label><input type="radio" name="plat" value="volaille"><span>Une volaille</span></label>
+    <label><input type="radio" name="plat" value="gibier"><span>Du gibier</span></label>
+    <label><input type="radio" name="plat" value="bleu"><span>Un bleu ou un dessert</span></label>
+  </fieldset>
+  <p class="conseil" id="conseil" aria-live="polite"></p>
+  <ul class="casier" id="casier">
+    <li class="vin" data-id="echo" data-nom="L’Écho des Terrasses" data-prix="1900" data-de="2024" data-a="2030" data-plats="fondue perche" data-service="10">
+      <svg class="bouteille" viewBox="0 0 120 400" aria-hidden="true"><use href="#b-echo"/></svg>
+      <div>
+        <h3>L’Écho des Terrasses</h3>
+        <p class="cepage">Chasselas, 2023</p>
+        <p>Fleur de tilleul, amande fraîche, finale saline. Élevé sur lies jusqu’au printemps. Servir à 10 °C.</p>
+        <p class="garde">À boire de 2024 à 2030</p>
+        <p class="prix">CHF 19.– <span>75 cl</span></p>
       </div>
-      <p class="lead">Cinq vins d'un même coteau, élaborés en petites quantités, disponibles au caveau et sur commande.</p>
-    </div>
-
-    <div class="cuvee-grid">
-
-      <!-- Cuvée 1 : Chasselas -->
-      <article class="cuvee reveal" style="--tint:rgba(184,150,79,.14)">
-        <svg class="cuvee-bottle" viewBox="0 0 120 320" role="img" aria-label="Bouteille de vin blanc, verre vert, étiquette L'Écho des Terrasses">
-          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f5a3a"/><stop offset=".45" stop-color="#6d8a63"/><stop offset=".55" stop-color="#7d9a72"/><stop offset="1" stop-color="#354d31"/></linearGradient></defs>
-          <path d="M45,24 h30 v18 q0,10 6,18 q10,12 10,34 v210 q0,12 -12,12 h-38 q-12,0 -12,-12 v-210 q0,-22 10,-34 q6,-8 6,-18 Z" fill="url(#g1)"/>
-          <rect x="45" y="18" width="30" height="10" rx="2" fill="#B8964F"/>
-          <path d="M45,24 h30 v18 q0,10 6,18 q10,12 10,34 v210 q0,12 -12,12 h-38 q-12,0 -12,-12 v-210 q0,-22 10,-34 q6,-8 6,-18 Z" fill="none" stroke="#2c4227" stroke-width="1"/>
-          <rect x="26" y="182" width="68" height="96" rx="3" fill="#F7F1E4" stroke="#B8964F" stroke-width="1"/>
-          <rect x="32" y="188" width="56" height="84" rx="2" fill="none" stroke="#B8964F" stroke-width=".6"/>
-          <text x="60" y="210" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#4A0F20" letter-spacing="1">CLOS DU VALLON</text>
-          <line x1="40" y1="216" x2="80" y2="216" stroke="#B8964F" stroke-width=".7"/>
-          <text x="60" y="238" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#281E17">L'Écho des</text>
-          <text x="60" y="252" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#281E17">Terrasses</text>
-          <text x="60" y="268" text-anchor="middle" font-family="monospace" font-size="7" fill="#574a3d" letter-spacing="2">CHASSELAS · 2023</text>
-        </svg>
-        <span class="cuvee-type"><span class="dot" style="background:#8ca878"></span>Blanc sec</span>
-        <h3>L'Écho des Terrasses</h3>
-        <p class="cepage">Chasselas</p>
-        <p class="note">Fleur de vigne, amande fraîche et une pointe saline. La signature minérale du coteau, sur une finale tendue.</p>
-        <div class="cuvee-foot">
-          <span class="price">CHF&nbsp;19.–<small>75&nbsp;cl</small></span>
-          <span class="millesime">2023</span>
-        </div>
-      </article>
-
-      <!-- Cuvée 2 : Œil-de-Perdrix -->
-      <article class="cuvee reveal" style="--tint:rgba(201,139,134,.2)">
-        <svg class="cuvee-bottle" viewBox="0 0 120 320" role="img" aria-label="Bouteille de rosé, verre clair rosé, étiquette Aube Claire">
-          <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98b86"/><stop offset=".45" stop-color="#e6c3bf"/><stop offset=".55" stop-color="#f0d2ce"/><stop offset="1" stop-color="#bf7f7a"/></linearGradient></defs>
-          <path d="M45,24 h30 v18 q0,10 6,18 q10,12 10,34 v210 q0,12 -12,12 h-38 q-12,0 -12,-12 v-210 q0,-22 10,-34 q6,-8 6,-18 Z" fill="url(#g2)"/>
-          <rect x="45" y="18" width="30" height="10" rx="2" fill="#8E2A3E"/>
-          <path d="M45,24 h30 v18 q0,10 6,18 q10,12 10,34 v210 q0,12 -12,12 h-38 q-12,0 -12,-12 v-210 q0,-22 10,-34 q6,-8 6,-18 Z" fill="none" stroke="#b57772" stroke-width="1"/>
-          <rect x="26" y="182" width="68" height="96" rx="3" fill="#F7F1E4" stroke="#B8964F" stroke-width="1"/>
-          <rect x="32" y="188" width="56" height="84" rx="2" fill="none" stroke="#B8964F" stroke-width=".6"/>
-          <text x="60" y="210" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#4A0F20" letter-spacing="1">CLOS DU VALLON</text>
-          <line x1="40" y1="216" x2="80" y2="216" stroke="#B8964F" stroke-width=".7"/>
-          <text x="60" y="240" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="13" fill="#281E17">Aube Claire</text>
-          <text x="60" y="268" text-anchor="middle" font-family="monospace" font-size="7" fill="#574a3d" letter-spacing="1.5">ŒIL-DE-PERDRIX · 2023</text>
-        </svg>
-        <span class="cuvee-type"><span class="dot" style="background:#c98b86"></span>Rosé</span>
+    </li>
+    <li class="vin" data-id="aube" data-nom="Aube Claire" data-prix="2100" data-de="2024" data-a="2027" data-plats="volaille perche" data-service="9">
+      <svg class="bouteille" viewBox="0 0 120 400" aria-hidden="true"><use href="#b-aube"/></svg>
+      <div>
         <h3>Aube Claire</h3>
-        <p class="cepage">Œil-de-Perdrix · Pinot Noir</p>
-        <p class="note">Pêche de vigne et groseille, bouche gourmande et vive. Le rosé des soirées d'été au bord du lac.</p>
-        <div class="cuvee-foot">
-          <span class="price">CHF&nbsp;21.–<small>75&nbsp;cl</small></span>
-          <span class="millesime">2023</span>
-        </div>
-      </article>
-
-      <!-- Cuvée 3 : Pinot Noir -->
-      <article class="cuvee reveal" style="--tint:rgba(110,28,49,.18)">
-        <svg class="cuvee-bottle" viewBox="0 0 120 320" role="img" aria-label="Bouteille de vin rouge, verre sombre, étiquette Le Vallon">
-          <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c1a14"/><stop offset=".45" stop-color="#4a2f22"/><stop offset=".55" stop-color="#573a2b"/><stop offset="1" stop-color="#241511"/></linearGradient></defs>
-          <path d="M45,24 h30 v18 q0,10 6,18 q10,12 10,34 v210 q0,12 -12,12 h-38 q-12,0 -12,-12 v-210 q0,-22 10,-34 q6,-8 6,-18 Z" fill="url(#g3)"/>
-          <rect x="45" y="18" width="30" height="10" rx="2" fill="#6E1C31"/>
-          <path d="M45,24 h30 v18 q0,10 6,18 q10,12 10,34 v210 q0,12 -12,12 h-38 q-12,0 -12,-12 v-210 q0,-22 10,-34 q6,-8 6,-18 Z" fill="none" stroke="#1b100c" stroke-width="1"/>
-          <rect x="26" y="182" width="68" height="96" rx="3" fill="#F7F1E4" stroke="#B8964F" stroke-width="1"/>
-          <rect x="32" y="188" width="56" height="84" rx="2" fill="none" stroke="#B8964F" stroke-width=".6"/>
-          <text x="60" y="210" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#4A0F20" letter-spacing="1">CLOS DU VALLON</text>
-          <line x1="40" y1="216" x2="80" y2="216" stroke="#B8964F" stroke-width=".7"/>
-          <text x="60" y="242" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#281E17">Le Vallon</text>
-          <text x="60" y="268" text-anchor="middle" font-family="monospace" font-size="7" fill="#574a3d" letter-spacing="2">PINOT NOIR · 2022</text>
-        </svg>
-        <span class="cuvee-type"><span class="dot" style="background:#6E1C31"></span>Rouge</span>
+        <p class="cepage">Pinot noir, œil-de-perdrix, 2023</p>
+        <p>Groseille et pêche de vigne, bouche vive. Pressé quelques heures après la cueillette. Servir à 9 °C.</p>
+        <p class="garde">À boire de 2024 à 2027</p>
+        <p class="prix">CHF 21.– <span>75 cl</span></p>
+      </div>
+    </li>
+    <li class="vin" data-id="vallon" data-nom="Le Vallon" data-prix="2800" data-de="2024" data-a="2032" data-plats="volaille gibier" data-service="15">
+      <svg class="bouteille" viewBox="0 0 120 400" aria-hidden="true"><use href="#b-vallon"/></svg>
+      <div>
         <h3>Le Vallon</h3>
-        <p class="cepage">Pinot Noir</p>
-        <p class="note">Cerise noire, sous-bois et épice fine. Douze mois de barrique pour un tanin de velours et une longueur soyeuse.</p>
-        <div class="cuvee-foot">
-          <span class="price">CHF&nbsp;28.–<small>75&nbsp;cl</small></span>
-          <span class="millesime">2022</span>
-        </div>
-      </article>
-
-      <!-- Cuvée 4 : Plant Robert -->
-      <article class="cuvee reveal" style="--tint:rgba(74,15,32,.2)">
-        <svg class="cuvee-bottle" viewBox="0 0 120 320" role="img" aria-label="Bouteille de vin rouge, étiquette Vieilles Vignes, Plant Robert">
-          <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#241511"/><stop offset=".45" stop-color="#40261c"/><stop offset=".55" stop-color="#4a2c20"/><stop offset="1" stop-color="#1c0f0b"/></linearGradient></defs>
-          <path d="M45,24 h30 v18 q0,10 6,18 q10,12 10,34 v210 q0,12 -12,12 h-38 q-12,0 -12,-12 v-210 q0,-22 10,-34 q6,-8 6,-18 Z" fill="url(#g4)"/>
-          <rect x="45" y="18" width="30" height="10" rx="2" fill="#4A0F20"/>
-          <path d="M45,24 h30 v18 q0,10 6,18 q10,12 10,34 v210 q0,12 -12,12 h-38 q-12,0 -12,-12 v-210 q0,-22 10,-34 q6,-8 6,-18 Z" fill="none" stroke="#160b08" stroke-width="1"/>
-          <rect x="26" y="180" width="68" height="100" rx="3" fill="#2F4429" stroke="#B8964F" stroke-width="1.2"/>
-          <rect x="32" y="186" width="56" height="88" rx="2" fill="none" stroke="#D8BE83" stroke-width=".6"/>
-          <text x="60" y="208" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#D8BE83" letter-spacing="1">CLOS DU VALLON</text>
-          <line x1="40" y1="214" x2="80" y2="214" stroke="#D8BE83" stroke-width=".7"/>
-          <text x="60" y="236" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#F7F1E4">Vieilles</text>
-          <text x="60" y="250" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#F7F1E4">Vignes</text>
-          <text x="60" y="268" text-anchor="middle" font-family="monospace" font-size="7" fill="#D8BE83" letter-spacing="1.5">PLANT ROBERT · 2021</text>
-        </svg>
-        <span class="cuvee-type"><span class="dot" style="background:#4A0F20"></span>Rouge · parcellaire</span>
+        <p class="cepage">Pinot noir, 2022</p>
+        <p>Cerise noire et sous-bois. Douze mois en barrique, tanins fondus. Servir à 15 °C.</p>
+        <p class="garde">À boire de 2024 à 2032</p>
+        <p class="prix">CHF 28.– <span>75 cl</span></p>
+      </div>
+    </li>
+    <li class="vin" data-id="vieilles" data-nom="Vieilles Vignes" data-prix="3400" data-de="2025" data-a="2035" data-plats="gibier" data-service="16">
+      <svg class="bouteille" viewBox="0 0 120 400" aria-hidden="true"><use href="#b-vieilles"/></svg>
+      <div>
         <h3>Vieilles Vignes</h3>
-        <p class="cepage">Plant Robert</p>
-        <p class="note">Le cépage historique de Lavaux, sur des ceps de plus de cinquante ans. Poivre, mûre et réglisse, structure profonde à garder.</p>
-        <div class="cuvee-foot">
-          <span class="price">CHF&nbsp;34.–<small>75&nbsp;cl</small></span>
-          <span class="millesime">2021</span>
-        </div>
-      </article>
-
-      <!-- Cuvée 5 : Vendange tardive -->
-      <article class="cuvee reveal" style="--tint:rgba(216,190,131,.24)">
-        <svg class="cuvee-bottle" viewBox="0 0 120 320" role="img" aria-label="Bouteille de vin doux, verre clair doré, étiquette Soleil d'Automne">
-          <defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a24e"/><stop offset=".45" stop-color="#ecd79a"/><stop offset=".55" stop-color="#f2e2ad"/><stop offset="1" stop-color="#c19846"/></linearGradient></defs>
-          <path d="M48,24 h24 v20 q0,12 4,22 q6,16 6,40 v186 q0,12 -12,12 h-26 q-12,0 -12,-12 v-186 q0,-24 6,-40 q4,-10 4,-22 Z" fill="url(#g5)"/>
-          <rect x="48" y="18" width="24" height="10" rx="2" fill="#B8964F"/>
-          <path d="M48,24 h24 v20 q0,12 4,22 q6,16 6,40 v186 q0,12 -12,12 h-26 q-12,0 -12,-12 v-186 q0,-24 6,-40 q4,-10 4,-22 Z" fill="none" stroke="#a9832f" stroke-width="1"/>
-          <rect x="28" y="190" width="64" height="86" rx="3" fill="#F7F1E4" stroke="#B8964F" stroke-width="1"/>
-          <rect x="34" y="196" width="52" height="74" rx="2" fill="none" stroke="#B8964F" stroke-width=".6"/>
-          <text x="60" y="216" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#4A0F20" letter-spacing="1">CLOS DU VALLON</text>
-          <line x1="42" y1="221" x2="78" y2="221" stroke="#B8964F" stroke-width=".7"/>
-          <text x="60" y="240" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#281E17">Soleil</text>
-          <text x="60" y="253" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#281E17">d'Automne</text>
-          <text x="60" y="266" text-anchor="middle" font-family="monospace" font-size="6.5" fill="#574a3d" letter-spacing="1">VENDANGE TARDIVE · 2022</text>
-        </svg>
-        <span class="cuvee-type"><span class="dot" style="background:#c9a24e"></span>Blanc doux</span>
-        <h3>Soleil d'Automne</h3>
-        <p class="cepage">Sauvignon flétri sur souche</p>
-        <p class="note">Abricot confit, miel de châtaignier et safran. Une gorgée d'arrière-saison, à servir bien frais sur un fromage affiné.</p>
-        <div class="cuvee-foot">
-          <span class="price">CHF&nbsp;38.–<small>37,5&nbsp;cl</small></span>
-          <span class="millesime">2022</span>
-        </div>
-      </article>
-
-    </div>
-    <p class="vins-note">Prix indicatifs au caveau, TVA comprise. Vitrine de démonstration&nbsp;: aucune vente en ligne. Disponibilités selon les millésimes.</p>
-  </div>
-</section>
-
-<!-- ==================== TERROIR ==================== -->
-<section class="section terroir" id="terroir">
-  <div class="wrap">
-    <div class="terroir-text reveal">
-      <p class="eyebrow">Le domaine &amp; le terroir</p>
-      <h2>Un amphithéâtre de pierre tourné vers le sud</h2>
-      <p class="lead">Nos parcelles s'étagent sur les terrasses de Lavaux, entre 375 et 420 mètres d'altitude. Les murs de calcaire, montés à la main au fil des générations, emmagasinent la chaleur du jour et la restituent à la vigne durant la nuit.</p>
-      <p>Sous une terre légère affleure la molasse et le calcaire actif&nbsp;: c'est lui qui donne à nos chasselas cette tension saline reconnaissable. La proximité du Léman tempère les gelées et prolonge les arrière-saisons. Ce sont les fameux «&nbsp;trois soleils&nbsp;» de Lavaux&nbsp;: le ciel, le lac et la pierre.</p>
-      <div class="terroir-stats">
-        <div class="tstat"><div class="n">9 ha</div><div class="l">dont 6&nbsp;ha de chasselas</div></div>
-        <div class="tstat"><div class="n">Sud</div><div class="l">exposition plein coteau</div></div>
-        <div class="tstat"><div class="n">Calcaire</div><div class="l">molasse &amp; marnes</div></div>
-        <div class="tstat"><div class="n">Manuelle</div><div class="l">vendange en caissettes</div></div>
+        <p class="cepage">Plant Robert, 2021</p>
+        <p>Poivre, mûre et réglisse, sur des ceps de plus de cinquante ans. Servir à 16 °C.</p>
+        <p class="garde">À boire de 2025 à 2035</p>
+        <p class="prix">CHF 34.– <span>75 cl</span></p>
       </div>
-    </div>
-
-    <figure class="terroir-figure reveal">
-      <svg viewBox="0 0 560 400" width="100%" role="img" aria-label="Coupe de terroir en courbes de niveau : le coteau descend du haut du plateau vers le lac, avec la parcelle du domaine repérée sur la pente.">
-        <defs>
-          <linearGradient id="terrsun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e6bf"/><stop offset="1" stop-color="#f7f1e4"/></linearGradient>
-        </defs>
-        <rect x="0" y="0" width="560" height="400" fill="url(#terrsun)"/>
-        <!-- soleil coin -->
-        <circle cx="500" cy="60" r="34" fill="#f4dd9e" opacity=".7"/>
-        <g stroke="#c9a24e" stroke-width="1" opacity=".6" stroke-linecap="round">
-          <line x1="500" y1="8" x2="500" y2="20"/><line x1="452" y1="60" x2="464" y2="60"/><line x1="466" y1="26" x2="474" y2="34"/>
-        </g>
-        <!-- courbes de niveau -->
-        <g fill="none" stroke="#B8964F" stroke-width="1.2">
-          <path d="M0,120 C120,110 240,150 360,140 C440,133 500,150 560,146" opacity=".85"/>
-          <path d="M0,168 C120,158 250,196 360,186 C445,179 505,196 560,192" opacity=".8"/>
-          <path d="M0,216 C120,206 255,244 360,234 C450,227 508,244 560,240" opacity=".72"/>
-          <path d="M0,264 C120,254 258,292 360,282 C452,275 510,292 560,288" opacity=".62"/>
-          <path d="M0,312 C120,302 260,340 360,330 C454,323 512,340 560,336" opacity=".5"/>
-        </g>
-        <!-- vert vigne entre courbes -->
-        <g stroke="#46603E" stroke-width="1" opacity=".4">
-          <path d="M0,144 C120,134 245,173 360,163 C448,156 506,172 560,168" fill="none"/>
-          <path d="M0,240 C120,230 256,268 360,258 C451,251 509,268 560,264" fill="none"/>
-        </g>
-        <!-- lac en bas -->
-        <path d="M0,352 C160,344 400,360 560,350 L560,400 L0,400 Z" fill="#cfd7cb"/>
-        <line x1="80" y1="372" x2="300" y2="370" stroke="#e9d9a6" stroke-width="1.6" opacity=".7" stroke-linecap="round"/>
-        <!-- repère parcelle domaine -->
-        <g>
-          <line x1="300" y1="150" x2="300" y2="234" stroke="#4A0F20" stroke-width="1.4" stroke-dasharray="3 4"/>
-          <circle cx="300" cy="234" r="7" fill="#4A0F20"/>
-          <circle cx="300" cy="234" r="12" fill="none" stroke="#4A0F20" stroke-width="1.2" opacity=".5"/>
-          <rect x="238" y="126" width="124" height="26" rx="4" fill="#4A0F20"/>
-          <text x="300" y="143" text-anchor="middle" font-family="monospace" font-size="10" fill="#F7F1E4" letter-spacing="1.5">CLOS DU VALLON</text>
-        </g>
-        <!-- altitudes -->
-        <g font-family="monospace" font-size="9" fill="#574a3d">
-          <text x="8" y="116">420 m</text>
-          <text x="8" y="260">390 m</text>
-          <text x="8" y="348">Léman · 372 m</text>
-        </g>
-      </svg>
-      <figcaption>Coupe schématique du coteau, du plateau au lac</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ==================== CAVE / VINIFICATION ==================== -->
-<section class="section cave" id="cave">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">La cave &amp; la vinification</p>
-      <h2>Sous la maison, le temps travaille</h2>
-      <p class="lead">Une cave voûtée creusée dans la molasse, à température constante, où pressoir pneumatique et vieux foudres de chêne cohabitent.</p>
-    </div>
-
-    <figure class="cave-figure reveal" aria-hidden="true">
-      <svg viewBox="0 0 640 260" width="100%" style="max-width:640px" role="img" aria-label="Illustration au trait : voûte de cave, foudres de chêne et cuve inox">
-        <defs>
-          <linearGradient id="barrel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4a2f"/><stop offset="1" stop-color="#3d2a19"/></linearGradient>
-          <linearGradient id="tank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a99a0"/><stop offset=".5" stop-color="#cdd7db"/><stop offset="1" stop-color="#7c8a90"/></linearGradient>
-        </defs>
-        <!-- voûte -->
-        <path d="M20,240 L20,120 Q320,-10 620,120 L620,240" fill="none" stroke="#D8BE83" stroke-width="1.4" opacity=".55"/>
-        <path d="M60,240 L60,140 Q320,40 580,140 L580,240" fill="none" stroke="#D8BE83" stroke-width=".8" opacity=".35"/>
-        <line x1="0" y1="240" x2="640" y2="240" stroke="#D8BE83" stroke-width="1.2" opacity=".5"/>
-        <!-- foudre 1 -->
-        <g transform="translate(70,150)">
-          <ellipse cx="0" cy="45" rx="26" ry="45" fill="url(#barrel)"/>
-          <ellipse cx="8" cy="45" rx="26" ry="45" fill="url(#barrel)"/>
-          <ellipse cx="8" cy="45" rx="26" ry="45" fill="none" stroke="#B8964F" stroke-width="1"/>
-          <rect x="-18" y="0" width="52" height="90" fill="url(#barrel)"/>
-          <ellipse cx="34" cy="45" rx="26" ry="45" fill="#7a552f"/>
-          <ellipse cx="34" cy="45" rx="26" ry="45" fill="none" stroke="#B8964F" stroke-width="1.2"/>
-          <g stroke="#B8964F" stroke-width="1.4" opacity=".8"><line x1="-16" y1="8" x2="32" y2="8"/><line x1="-16" y1="82" x2="32" y2="82"/></g>
-          <circle cx="34" cy="45" r="6" fill="#3d2a19" stroke="#B8964F" stroke-width="1"/>
-        </g>
-        <!-- foudre 2 -->
-        <g transform="translate(210,158)">
-          <ellipse cx="8" cy="40" rx="24" ry="40" fill="url(#barrel)"/>
-          <rect x="-18" y="0" width="52" height="80" fill="url(#barrel)"/>
-          <ellipse cx="34" cy="40" rx="24" ry="40" fill="#7a552f" stroke="#B8964F" stroke-width="1.2"/>
-          <g stroke="#B8964F" stroke-width="1.2" opacity=".8"><line x1="-16" y1="8" x2="32" y2="8"/><line x1="-16" y1="72" x2="32" y2="72"/></g>
-          <circle cx="34" cy="40" r="5" fill="#3d2a19" stroke="#B8964F" stroke-width="1"/>
-        </g>
-        <!-- cuve inox -->
-        <g transform="translate(430,96)">
-          <rect x="0" y="20" width="90" height="124" rx="8" fill="url(#tank)" stroke="#6b787e" stroke-width="1"/>
-          <ellipse cx="45" cy="20" rx="45" ry="12" fill="#dbe3e6" stroke="#6b787e" stroke-width="1"/>
-          <path d="M0,144 q45,26 90,0 v0" fill="#7c8a90"/>
-          <rect x="20" y="52" width="50" height="30" rx="4" fill="none" stroke="#6b787e" stroke-width="1"/>
-          <circle cx="45" cy="14" r="6" fill="#aeb9bd" stroke="#6b787e" stroke-width="1"/>
-          <line x1="45" y1="144" x2="45" y2="164" stroke="#6b787e" stroke-width="3"/>
-          <rect x="38" y="164" width="14" height="8" rx="2" fill="#6b787e"/>
-        </g>
-      </svg>
-    </figure>
-
-    <div class="steps">
-      <div class="step reveal"><div class="num">01 · Vendange</div><h3>À la caissette</h3><p>Cueillette manuelle parcelle par parcelle, tri sur pied, transport en petites caisses pour préserver le raisin intact.</p></div>
-      <div class="step reveal"><div class="num">02 · Pressurage</div><h3>Doux et fractionné</h3><p>Pressoir pneumatique, jus de goutte séparés. Le pressurage s'arrête avant les derniers jus, plus durs.</p></div>
-      <div class="step reveal"><div class="num">03 · Fermentation</div><h3>Levures indigènes</h3><p>Départ lent en cuve inox thermorégulée, sur les levures du domaine, pour respecter l'empreinte de chaque parcelle.</p></div>
-      <div class="step reveal"><div class="num">04 · Élevage</div><h3>Sur lies, en foudre</h3><p>Repos sur lies fines tout l'hiver&nbsp;; les rouges patientent en foudres de chêne avant une mise en bouteille au domaine.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== CÉPAGES ==================== -->
-<section class="section cepages">
-  <div class="wrap">
-    <div class="section-head reveal" style="max-width:none;text-align:center;margin-inline:auto">
-      <p class="eyebrow center">Encépagement</p>
-      <h2>Cinq cépages, un seul coteau</h2>
-    </div>
-    <div class="cepage-row">
-      <div class="cepage-card reveal">
-        <svg viewBox="0 0 64 64" role="img" aria-label="Grappe de raisin blanc"><g fill="#8ca878"><circle cx="32" cy="30" r="5"/><circle cx="24" cy="34" r="5"/><circle cx="40" cy="34" r="5"/><circle cx="28" cy="42" r="5"/><circle cx="36" cy="42" r="5"/><circle cx="32" cy="50" r="5"/></g><path d="M32 24 q8 -8 16 -4" fill="none" stroke="#46603E" stroke-width="2" stroke-linecap="round"/><path d="M48 18 q6 -1 7 5 q-6 1 -7 -5 Z" fill="#46603E"/></svg>
-        <div class="cn">Chasselas</div><div class="cc">Blanc · le pilier</div>
-      </div>
-      <div class="cepage-card reveal">
-        <svg viewBox="0 0 64 64" role="img" aria-label="Grappe de pinot noir"><g fill="#6E1C31"><circle cx="32" cy="30" r="5"/><circle cx="24" cy="34" r="5"/><circle cx="40" cy="34" r="5"/><circle cx="28" cy="42" r="5"/><circle cx="36" cy="42" r="5"/><circle cx="32" cy="50" r="5"/></g><path d="M32 24 q8 -8 16 -4" fill="none" stroke="#46603E" stroke-width="2" stroke-linecap="round"/><path d="M48 18 q6 -1 7 5 q-6 1 -7 -5 Z" fill="#46603E"/></svg>
-        <div class="cn">Pinot Noir</div><div class="cc">Rouge · élégance</div>
-      </div>
-      <div class="cepage-card reveal">
-        <svg viewBox="0 0 64 64" role="img" aria-label="Feuille de vigne, Plant Robert"><path d="M32 8 C40 20 54 18 54 30 C54 40 44 44 44 52 C44 44 34 46 32 56 C30 46 20 44 20 52 C20 44 10 40 10 30 C10 18 24 20 32 8 Z" fill="#4A0F20"/><line x1="32" y1="26" x2="32" y2="56" stroke="#D8BE83" stroke-width="1.4"/><line x1="32" y1="34" x2="22" y2="38" stroke="#D8BE83" stroke-width="1"/><line x1="32" y1="34" x2="42" y2="38" stroke="#D8BE83" stroke-width="1"/></svg>
-        <div class="cn">Plant Robert</div><div class="cc">Rouge · historique</div>
-      </div>
-      <div class="cepage-card reveal">
-        <svg viewBox="0 0 64 64" role="img" aria-label="Grappe de gamaret"><g fill="#8E2A3E"><circle cx="32" cy="30" r="5"/><circle cx="24" cy="34" r="5"/><circle cx="40" cy="34" r="5"/><circle cx="28" cy="42" r="5"/><circle cx="36" cy="42" r="5"/><circle cx="32" cy="50" r="5"/></g><path d="M32 24 q8 -8 16 -4" fill="none" stroke="#46603E" stroke-width="2" stroke-linecap="round"/><path d="M48 18 q6 -1 7 5 q-6 1 -7 -5 Z" fill="#46603E"/></svg>
-        <div class="cn">Gamaret</div><div class="cc">Rouge · charpente</div>
-      </div>
-      <div class="cepage-card reveal">
-        <svg viewBox="0 0 64 64" role="img" aria-label="Grappe de sauvignon blanc"><g fill="#c9a24e"><circle cx="32" cy="30" r="5"/><circle cx="24" cy="34" r="5"/><circle cx="40" cy="34" r="5"/><circle cx="28" cy="42" r="5"/><circle cx="36" cy="42" r="5"/><circle cx="32" cy="50" r="5"/></g><path d="M32 24 q8 -8 16 -4" fill="none" stroke="#46603E" stroke-width="2" stroke-linecap="round"/><path d="M48 18 q6 -1 7 5 q-6 1 -7 -5 Z" fill="#46603E"/></svg>
-        <div class="cn">Sauvignon</div><div class="cc">Blanc · aromatique</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== VISITES & DÉGUSTATION ==================== -->
-<section class="section visites" id="visites">
-  <div class="wrap" style="display:block">
-    <div class="section-head reveal" style="margin-bottom:2.6rem">
-      <p class="eyebrow">Visites &amp; dégustation</p>
-      <h2>Venez goûter le coteau</h2>
-      <p class="lead">Le caveau vous accueille sur réservation, du jeudi au samedi. Deux formules pour découvrir nos vins au fil des saisons, avec une planche de spécialités vaudoises.</p>
-    </div>
-
-    <div class="wrap" style="padding:0">
-      <div class="visite-card reveal">
-        <span class="visite-tag">Formule découverte</span>
-        <h3>Dégustation au caveau</h3>
-        <p class="price-line">CHF&nbsp;20.– <small>/ personne · 45&nbsp;min</small></p>
-        <ul class="visite-list">
-          <li><span class="tick" aria-hidden="true">✦</span> Cinq vins commentés par le vigneron</li>
-          <li><span class="tick" aria-hidden="true">✦</span> Planche de fromages et charcuterie du pays</li>
-          <li><span class="tick" aria-hidden="true">✦</span> Montant déduit dès 6 bouteilles emportées</li>
-        </ul>
-        <a class="btn" href="#contact">Réserver <span class="arw" aria-hidden="true">→</span></a>
-      </div>
-
-      <div class="visite-card feature reveal">
-        <span class="visite-tag">Formule signature</span>
-        <h3>Balade dans les vignes</h3>
-        <p class="price-line">CHF&nbsp;45.– <small>/ personne · 2&nbsp;h</small></p>
-        <ul class="visite-list">
-          <li><span class="tick" aria-hidden="true">✦</span> Promenade guidée sur les terrasses et le panorama du Léman</li>
-          <li><span class="tick" aria-hidden="true">✦</span> Visite de la cave voûtée et des foudres</li>
-          <li><span class="tick" aria-hidden="true">✦</span> Dégustation des cinq cuvées avec accords gourmands</li>
-          <li><span class="tick" aria-hidden="true">✦</span> Groupes de 4 à 12 personnes, sur rendez-vous</li>
-        </ul>
-        <a class="btn btn-light" href="#contact">Demander une date <span class="arw" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-
-    <p class="visites-hours reveal">Caveau ouvert <strong>jeudi et vendredi de 16&nbsp;h à 19&nbsp;h</strong>, <strong>samedi de 10&nbsp;h à 17&nbsp;h</strong>, uniquement sur réservation. Autres créneaux possibles pour les groupes.</p>
-  </div>
-</section>
-
-<!-- ==================== TÉMOIGNAGES ==================== -->
-<section class="section avis">
-  <div class="wrap">
-    <div class="section-head reveal" style="max-width:none;text-align:center;margin-inline:auto">
-      <p class="eyebrow center">Ils sont passés au domaine</p>
-      <h2>Impressions de visite</h2>
-    </div>
-    <div class="avis-grid">
-      <figure class="avis-card reveal">
-        <span class="quote-mark" aria-hidden="true">“</span>
-        <blockquote>Une dégustation d'une justesse rare. On repart avec le goût du lieu autant qu'avec les bouteilles.</blockquote>
-        <figcaption class="avis-author">
-          <span class="avis-avatar" aria-hidden="true">C</span>
-          <span><span class="an">Camille R.</span><br><span class="al">Cliente particulière</span></span>
-        </figcaption>
-      </figure>
-      <figure class="avis-card reveal">
-        <span class="quote-mark" aria-hidden="true">“</span>
-        <blockquote>La balade dans les terrasses au coucher du soleil restera un des plus beaux moments de notre séjour en Lavaux.</blockquote>
-        <figcaption class="avis-author">
-          <span class="avis-avatar" aria-hidden="true">M</span>
-          <span><span class="an">Marc &amp; Sophie L.</span><br><span class="al">En visite touristique</span></span>
-        </figcaption>
-      </figure>
-      <figure class="avis-card reveal">
-        <span class="quote-mark" aria-hidden="true">“</span>
-        <blockquote>Nous servons leur chasselas au restaurant depuis deux ans. Un blanc précis, salin, qui met tout le monde d'accord.</blockquote>
-        <figcaption class="avis-author">
-          <span class="avis-avatar" aria-hidden="true">T</span>
-          <span><span class="an">Thomas B.</span><br><span class="al">Restaurateur, partenaire</span></span>
-        </figcaption>
-      </figure>
-    </div>
-    <p class="vins-note" style="margin-top:2.4rem">Témoignages illustratifs présentés à titre d'exemple dans le cadre de cette démonstration.</p>
-  </div>
-</section>
-
-<!-- ==================== CONTACT ==================== -->
-<section class="section contact" id="contact">
-  <div class="wrap">
-    <div class="contact-info reveal">
-      <p class="eyebrow">Nous écrire</p>
-      <h2>Réserver, commander, nous rendre visite</h2>
-      <p>Une envie de dégustation, une commande de cartons, un événement au domaine&nbsp;? Écrivez-nous&nbsp;: nous répondons sous deux jours ouvrables.</p>
-
-      <ul class="contact-lines">
-        <li>
-          <svg class="ci" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <span><span class="ck">Adresse</span><br><span class="cv">Route des Terrasses 12<br>1099 Mont-sur-Vigne (VD), Suisse</span></span>
-        </li>
-        <li>
-          <svg class="ci" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L19 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-          <span><span class="ck">Téléphone</span><br><span class="cv">+41 21 555 18 40</span></span>
-        </li>
-        <li>
-          <svg class="ci" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <span><span class="ck">Courriel</span><br><a class="cv" href="mailto:caveau@clos-du-vallon.example">caveau@clos-du-vallon.example</a></span>
-        </li>
-        <li>
-          <svg class="ci" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <span><span class="ck">Caveau</span><br><span class="cv">Jeu &amp; ven 16&nbsp;h–19&nbsp;h · Sam 10&nbsp;h–17&nbsp;h · sur réservation</span></span>
-        </li>
-      </ul>
-
-      <figure class="plan-fig" aria-hidden="true">
-        <svg viewBox="0 0 400 220" width="100%" role="img" aria-label="Plan d'accès stylisé vers le domaine">
-          <rect x="0" y="0" width="400" height="220" fill="#3a1420"/>
-          <!-- lac -->
-          <path d="M0,168 C120,158 280,182 400,166 L400,220 L0,220 Z" fill="#33473a" opacity=".7"/>
-          <line x1="60" y1="192" x2="220" y2="188" stroke="#D8BE83" stroke-width="1.4" opacity=".5" stroke-linecap="round"/>
-          <!-- routes -->
-          <g stroke="#D8BE83" stroke-width="2.4" fill="none" opacity=".55">
-            <path d="M-10,60 C120,50 260,90 410,70"/>
-            <path d="M150,-10 C160,80 130,150 180,220"/>
-          </g>
-          <g stroke="#c98b86" stroke-width="1.4" fill="none" opacity=".5" stroke-dasharray="4 5">
-            <path d="M180,120 C230,110 260,130 300,120"/>
-          </g>
-          <text x="34" y="52" font-family="monospace" font-size="9" fill="#D8BE83" opacity=".8">A9 · sortie Chexbres</text>
-          <!-- marqueur domaine -->
-          <g transform="translate(300,120)">
-            <path d="M0,0 C-11,-16 11,-16 0,0 Z" fill="none"/>
-            <path d="M0,4 C-13,-14 13,-14 0,4 Z" fill="#F7F1E4" stroke="#B8964F" stroke-width="1"/>
-            <circle cx="0" cy="-8" r="4" fill="#4A0F20"/>
-            <text x="0" y="24" text-anchor="middle" font-family="monospace" font-size="9" fill="#F7F1E4">Clos du Vallon</text>
-          </g>
-        </svg>
-      </figure>
-    </div>
-
-    <div class="form-card reveal">
-      <h3>Formulaire de contact</h3>
-      <p class="fnote">Les champs marqués d'un astérisque (*) sont requis.</p>
-      <form id="contact-form" novalidate>
-        <div class="form-row">
-          <div class="field">
-            <label for="prenom">Prénom *</label>
-            <input type="text" id="prenom" name="prenom" autocomplete="given-name" required>
-          </div>
-          <div class="field">
-            <label for="nom">Nom *</label>
-            <input type="text" id="nom" name="nom" autocomplete="family-name" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="field">
-            <label for="email">Courriel *</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="tel">Téléphone</label>
-            <input type="tel" id="tel" name="tel" autocomplete="tel">
-          </div>
-        </div>
-        <div class="field">
-          <label for="objet">Objet de la demande *</label>
-          <select id="objet" name="objet" required>
-            <option value="">Choisir…</option>
-            <option>Réserver une dégustation au caveau</option>
-            <option>Réserver une balade dans les vignes</option>
-            <option>Commander des vins</option>
-            <option>Événement / groupe</option>
-            <option>Autre question</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="message">Votre message *</label>
-          <textarea id="message" name="message" placeholder="Dites-nous la date souhaitée, le nombre de personnes…" required></textarea>
-        </div>
-        <label class="form-consent">
-          <input type="checkbox" id="consent" name="consent" required>
-          <span>J'ai 18 ans révolus et j'accepte que mes données soient utilisées pour traiter ma demande. *</span>
-        </label>
-        <button class="btn" type="submit">Envoyer la demande <span class="arw" aria-hidden="true">→</span></button>
-        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== MENTIONS LÉGALES ==================== -->
-<section class="section legal" id="mentions" aria-label="Mentions légales">
-  <div class="wrap">
-    <p class="eyebrow">Informations légales</p>
-    <h2>Mentions légales</h2>
-
-    <div class="disclaimer" role="note">
-      <strong>Site de démonstration fictif réalisé par Wahl BI Consulting.</strong> Il ne correspond à aucune entreprise réelle. Le domaine «&nbsp;Clos du Vallon&nbsp;», ses coordonnées, ses vins, ses tarifs et ses témoignages sont entièrement imaginaires et servent uniquement à illustrer un savoir-faire web. Aucune vente n'est possible depuis ce site.
-    </div>
-
-    <div class="legal-grid">
+    </li>
+    <li class="vin" data-id="automne" data-nom="Soleil d’Automne" data-prix="3800" data-de="2024" data-a="2042" data-plats="bleu" data-service="8">
+      <svg class="bouteille" viewBox="0 0 120 400" aria-hidden="true"><use href="#b-automne" transform="translate(13.2 88) scale(.78)"/></svg>
       <div>
-        <h3>Éditeur (fictif)</h3>
-        <p>Clos du Vallon Sàrl<br>Domaine viticole (exemple)<br>Route des Terrasses 12<br>1099 Mont-sur-Vigne (VD), Suisse<br>IDE&nbsp;: CHE-000.000.000 (fictif)</p>
+        <h3>Soleil d’Automne</h3>
+        <p class="cepage">Sauvignon flétri sur souche, 2022</p>
+        <p>Abricot confit, miel de châtaignier et safran. Vendangé en novembre. Servir à 8 °C.</p>
+        <p class="garde">À boire de 2024 à 2042</p>
+        <p class="prix">CHF 38.– <span>37,5 cl</span></p>
       </div>
-      <div>
-        <h3>Contact (fictif)</h3>
-        <p>Téléphone&nbsp;: +41 21 555 18 40<br>Courriel&nbsp;: caveau@clos-du-vallon.example<br>Représentant&nbsp;: la direction du domaine</p>
-      </div>
-      <div>
-        <h3>Hébergement (fictif)</h3>
-        <p>Hébergeur web générique<br>Centre de données situé en Suisse<br>Coordonnées disponibles sur demande (exemple).</p>
-      </div>
-      <div>
-        <h3>Propriété &amp; données</h3>
-        <p>Tous les visuels de ce site sont dessinés en CSS/SVG&nbsp;: aucune photographie n'est utilisée. Le formulaire est une démonstration&nbsp;: aucune donnée saisie n'est transmise ni conservée.</p>
-      </div>
-    </div>
-  </div>
+    </li>
+  </ul>
+  <p class="note">Prix au caveau, TVA comprise. Vente réservée aux personnes de 18 ans et plus. L’abus d’alcool est dangereux pour la santé.</p>
 </section>
 
+<section class="carton" id="carton">
+  <div class="carton-tete">
+    <h2>Un carton de six à votre goût</h2>
+    <p>Prenez les bouteilles une à une ci-dessus, ou partez du carton découverte et changez ce qui vous plaît.</p>
+  </div>
+  <div class="caisse" id="caisse"></div>
+  <form class="commande" id="commande" novalidate>
+    <p class="etat" id="etat-carton" aria-live="polite">Le carton se compose en ligne avec JavaScript, ou par téléphone au +41 21 555 18 40.</p>
+    <div id="rapide" hidden><button type="button" class="bouton clair" id="decouverte">Remplir avec le carton découverte</button> <button type="button" class="lien" id="vider">Vider</button></div>
+    <div id="suite" hidden>
+      <fieldset><legend>Remise</legend>
+        <label class="choix"><input type="radio" name="remise" value="caveau" checked><span id="remise-caveau"></span></label>
+        <label class="choix"><input type="radio" name="remise" value="envoi"><span id="remise-envoi"></span></label>
+      </fieldset>
+      <p class="total" id="total"></p>
+      <label class="choix"><input type="checkbox" id="majeur"><span>Acheteur de 18 ans ou plus</span></label><p class="erreur" id="majeur-e"></p>
+      <button class="bouton" type="submit">Préparer la commande</button>
+    </div>
+    <div class="recap" id="recap-carton" tabindex="-1" hidden></div>
+  </form>
+</section>
+
+<section class="soleils" id="soleils">
+  <div>
+    <h2>Le deuxième soleil monte du lac</h2>
+    <p>Plus le soleil baisse, plus l’eau renvoie sa lumière sur les ceps. Les murs, eux, chauffent tout le jour et rendent leur chaleur la nuit. Déplacez l’heure pour le voir.</p>
+  </div>
+  <div class="coupe">
+    <svg id="coupe" viewBox="0 0 1200 520" role="img" aria-label="Coupe du coteau : à gauche le lac, à droite six terrasses retenues par des murs, avec les rayons directs et les rayons renvoyés par l’eau"></svg>
+    <div class="heure-coupe" id="reglage-2" hidden><label for="heure-2">Heure</label><input type="range" id="heure-2" class="curseur" step="5"><output for="heure-2" id="heure-2-dite"></output></div>
+  </div>
+  <dl class="mesures">
+    <div class="m-ciel"><dt>Le ciel</dt><dd id="m-ciel">Lumière directe sur une pente tournée au sud.</dd></div>
+    <div class="m-lac"><dt>Le lac</dt><dd id="m-lac">L’eau renvoie d’autant plus de lumière que le soleil est bas.</dd></div>
+    <div class="m-murs"><dt>Les murs</dt><dd id="m-murs">La pierre garde la chaleur du jour jusque dans la nuit.</dd></div>
+  </dl>
+  <p class="note">Position réelle du soleil à Lavaux aujourd’hui, calcul simplifié par ciel dégagé.</p>
+</section>
+
+<section class="annee" id="annee">
+  <h2 id="titre-annee">L’année au domaine</h2>
+  <ol class="mois" id="mois">
+    <li><h3>Janvier</h3><p>Taille à la main, cep par cep, tant que la sève dort.</p></li>
+    <li><h3>Février</h3><p>La taille se termine. Les murs abîmés par le gel se remontent pierre à pierre.</p></li>
+    <li><h3>Mars</h3><p>Les sarments se plient et s’attachent au fil avant le départ de la végétation.</p></li>
+    <li><h3>Avril</h3><p>Le chasselas passe en bouteille après un hiver sur lies. Les bourgeons s’ouvrent.</p></li>
+    <li><h3>Mai</h3><p>Seuls les rameaux utiles restent. Les nuits claires se surveillent à cause du gel.</p></li>
+    <li><h3>Juin</h3><p>La vigne fleurit une dizaine de jours. La vendange viendra environ cent jours plus tard.</p></li>
+    <li><h3>Juillet</h3><p>Effeuillage du côté du levant, pour aérer les grappes sans les brûler.</p></li>
+    <li><h3>Août</h3><p>Le pinot noir change de couleur. Les filets se posent contre les étourneaux.</p></li>
+    <li><h3>Septembre</h3><p>Le sucre se mesure chaque matin, puis partent les premières caissettes de chasselas.</p></li>
+    <li><h3>Octobre</h3><p>Fin de la vendange à la main. Le sauvignon reste sur souche pour le vin doux.</p></li>
+    <li><h3>Novembre</h3><p>Le sauvignon flétri se cueille enfin. Les dernières cuves terminent leur fermentation.</p></li>
+    <li><h3>Décembre</h3><p>Les blancs reposent sur leurs lies, les rouges en foudre, dans la cave creusée dans la molasse.</p></li>
+  </ol>
+</section>
+
+<section class="visites" id="visites">
+  <div>
+    <h2>Goûter au caveau, ou marcher dans les vignes</h2>
+    <p>La dégustation dure 45 minutes : cinq vins et une planche du pays. La balade dure deux heures et finit au caveau ; elle part toujours assez tôt pour rentrer de jour.</p>
+    <p>Dès six bouteilles emportées, le prix de la dégustation est déduit.</p>
+  </div>
+  <form id="visite" novalidate hidden>
+    <fieldset class="formules"><legend>Formule</legend>
+      <label><input type="radio" name="formule" value="degustation" checked><span><b>Dégustation</b> CHF 20.– par personne</span></label>
+      <label><input type="radio" name="formule" value="balade"><span><b>Balade et dégustation</b> CHF 45.– par personne, dès 4 personnes</span></label>
+    </fieldset>
+    <fieldset class="jours"><legend>Jour</legend><div id="jours"></div></fieldset>
+    <fieldset class="heures"><legend>Heure</legend><div id="heures"></div></fieldset>
+    <p class="etat" id="etat-visite" aria-live="polite"></p>
+    <div class="deux"><div><label for="personnes">Personnes</label><select id="personnes"></select></div>
+    <div><label for="nom">Nom</label><input id="nom" autocomplete="name" aria-describedby="nom-e"><p class="erreur" id="nom-e"></p></div></div>
+    <p class="total" id="prix-visite"></p>
+    <button class="bouton" type="submit">Préparer la réservation</button>
+    <div class="recap" id="recap-visite" tabindex="-1" hidden></div>
+  </form>
+  <noscript><p>Réservation par téléphone : +41 21 555 18 40.</p></noscript>
+</section>
+
+<section class="venir" id="venir">
+  <h2>Le caveau</h2>
+  <address>Route des Terrasses 12<br>1099 Mont-sur-Vigne<br>+41 21 555 18 40<br><a href="mailto:caveau@clos-du-vallon.example">caveau@clos-du-vallon.example</a></address>
+  <p>Jeudi et vendredi de 16 h à 19 h<br>Samedi de 10 h à 17 h<br>Fermé du 24 au 26 décembre et les 1<sup>er</sup> et 2 janvier</p>
+  <p>Troisième génération sur le même coteau depuis 1934 : neuf hectares entre 375 et 420 mètres, dont six de chasselas.</p>
+</section>
 </main>
-
-<!-- ==================== FOOTER ==================== -->
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Emblème Clos du Vallon">
-          <circle cx="32" cy="32" r="30" fill="none" stroke="#D8BE83" stroke-width="1.4"/>
-          <circle cx="32" cy="32" r="25" fill="none" stroke="#D8BE83" stroke-width=".7" opacity=".6"/>
-          <path d="M32 14 v-6 M43 17 l4 -4 M21 17 l-4 -4" stroke="#D8BE83" stroke-width="1.2" stroke-linecap="round"/>
-          <g fill="#D8BE83"><circle cx="32" cy="30" r="3.4"/><circle cx="26" cy="33" r="3.4"/><circle cx="38" cy="33" r="3.4"/><circle cx="29" cy="38" r="3.4"/><circle cx="35" cy="38" r="3.4"/><circle cx="32" cy="43" r="3.4"/></g>
-          <path d="M32 26 q6 -6 12 -4" fill="none" stroke="#D8BE83" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-        <p class="fname">Clos du Vallon</p>
-        <p>Domaine viticole en terrasses à Lavaux (Vaud, Suisse). Vitrine de démonstration.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Le domaine</h4>
-        <ul>
-          <li><a href="#vins">Nos vins</a></li>
-          <li><a href="#terroir">Le terroir</a></li>
-          <li><a href="#cave">La cave</a></li>
-          <li><a href="#visites">Dégustations</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Informations</h4>
-        <ul>
-          <li><a href="#contact">Contact &amp; accès</a></li>
-          <li><a href="#visites">Horaires du caveau</a></li>
-          <li><a href="#mentions">Mentions légales</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p class="credit">Démonstration réalisée par <a href="https://wahl-bi-consulting.ch" target="_blank" rel="noopener noreferrer">Wahl BI Consulting</a>, conseil en informatique décisionnelle et sites web.</p>
-      <p class="abus">L'abus d'alcool est dangereux pour la santé. À consommer avec modération.</p>
-    </div>
-  </div>
+<a class="barre" id="barre" href="#carton" hidden></a>
+<!--pied-->
+<footer class="pied">
+  <p class="nom">Clos du Vallon</p>
+  <p>Domaine fictif : ce site de démonstration est réalisé par <a href="https://wahl-bi-consulting.ch">Wahl BI Consulting</a> et ne correspond à aucune entreprise existante.</p>
+  <p><a href="mentions-legales.html">Mentions légales</a></p>
 </footer>
-
-<script>
-  (function(){
-    document.documentElement.classList.add('js');
-
-    /* --- menu mobile --- */
-    var toggle = document.querySelector('.nav-toggle');
-    var menu = document.getElementById('nav-menu');
-    if(toggle && menu){
-      toggle.addEventListener('click', function(){
-        var open = menu.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-      });
-      menu.querySelectorAll('a').forEach(function(a){
-        a.addEventListener('click', function(){
-          menu.classList.remove('open');
-          toggle.setAttribute('aria-expanded','false');
-          toggle.setAttribute('aria-label','Ouvrir le menu');
-        });
-      });
-    }
-
-    /* --- reveal on scroll --- */
-    var els = document.querySelectorAll('.reveal');
-    if('IntersectionObserver' in window){
-      var io = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-          if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { threshold:.12, rootMargin:'0px 0px -8% 0px' });
-      els.forEach(function(el){ io.observe(el); });
-    } else {
-      els.forEach(function(el){ el.classList.add('in'); });
-    }
-
-    /* --- formulaire non fonctionnel (démonstration) --- */
-    var form = document.getElementById('contact-form');
-    var status = document.getElementById('form-status');
-    if(form){
-      form.addEventListener('submit', function(ev){
-        ev.preventDefault();
-        if(!form.checkValidity()){
-          status.style.color = '#8E2A3E';
-          status.textContent = 'Merci de compléter les champs requis.';
-          form.reportValidity();
-          return;
-        }
-        status.style.color = '#46603E';
-        status.textContent = 'Démonstration : ce formulaire n\'envoie aucune donnée. Merci de votre visite !';
-        form.reset();
-      });
-    }
-  })();
-</script>
+<!--/pied-->
 </body>
 </html>
