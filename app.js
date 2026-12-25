@@ -157,7 +157,7 @@ $("#decouverte").addEventListener("click", () => { carton.splice(0, 6, "echo", "
 $("#vider").addEventListener("click", () => { carton.length = 0; majCarton(); $("#decouverte").focus(); });
 $("#commande").addEventListener("change", (e) => { if (e.target.id === "majeur") { $("#majeur-e").textContent = ""; e.target.removeAttribute("aria-invalid"); $("#recap-carton").hidden = true; } else majCarton(); });
 $("#commande").addEventListener("submit", (e) => {
-  e.preventDefault(); if (carton.length < 6) return; const m = $("#majeur"); if (!m.checked) { $("#majeur-e").textContent = `Le domaine vend du vin dès 18${nb}ans : cochez cette case pour continuer.`; m.setAttribute("aria-invalid", "true"); m.focus(); return; }
+  e.preventDefault(); if (carton.length < 6) return; const m = $("#majeur"); if (!m.checked) { $("#majeur-e").textContent = `La vente est réservée aux personnes de 18${nb}ans et plus. Cochez la case pour confirmer votre âge.`; m.setAttribute("aria-invalid", "true"); m.focus(); return; }
   const r = $("#recap-carton"), total = majCarton(), b = +nombre.value; r.replaceChildren(el("h3", { textContent: "Commande prête" }), el("p", { textContent: `${b > 1 ? `${b} cartons identiques : ` : ""}${resume()}.` }), el("p", { textContent: `${envoi() ? `Envoi, chez vous ${LONG.format(livraison)}` : `Retrait au caveau dès ${LONG.format(prochain)}`}. Total : ${franc(total)}.` }), el("p", { textContent: "Démonstration : rien n’est envoyé." })); r.hidden = false; r.focus();
 });
 
