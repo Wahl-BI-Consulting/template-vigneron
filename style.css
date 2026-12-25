@@ -64,6 +64,7 @@ h1{font-size:clamp(2.7rem,min(6.2vw,11.4vh),6.6rem);max-width:17ch;letter-spacin
 .vin.avec .bouteille{transform:translateY(-14px)}
 .vin>div{border-top:44px solid;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='44'%3E%3Crect width='320' height='44' fill='%23838a80'/%3E%3Cg fill='%23b9beb2'%3E%3Cpath d='M1 1h54v13H1zM58 1h38v12H58zM99 1h66v14H99zM168 1h44v12h-44zM215 1h58v13h-58zM276 1h43v12h-43z'/%3E%3Cpath d='M1 17h30v12H1zM34 16h62v13H34zM99 18h40v11H99zM142 16h58v13h-58zM203 17h36v12h-36zM242 17h77v12h-77z' fill='%23a5aba0'/%3E%3Cpath d='M1 32h64v11H1zM68 32h44v11H68zM115 32h56v11h-56zM174 32h34v11h-34zM211 32h62v11h-62zM276 32h43v11h-43z' fill='%23c6cabf'/%3E%3C/g%3E%3C/svg%3E") 44 0 0 0 repeat;padding:20px clamp(10px,1.3vw,22px) 0;flex:1;display:flex;flex-direction:column}
 .vin h3{font-size:1.45rem;font-weight:500;line-height:1.1;letter-spacing:-.012em}
+.vin .an{font-weight:400;white-space:nowrap}
 .cepage{color:var(--doux);margin:4px 0 10px}
 .garde{margin-top:12px;font-size:15px}
 .garde svg{display:block;width:100%;height:16px;margin-top:4px;overflow:visible}
@@ -77,7 +78,6 @@ h1{font-size:clamp(2.7rem,min(6.2vw,11.4vh),6.6rem);max-width:17ch;letter-spacin
 .carton-tete{grid-column:1/-1;display:grid;grid-template-columns:inherit;column-gap:inherit;align-items:end}
 .caisse svg{display:block;width:100%;height:auto}
 .etat{font-size:1.35rem;line-height:1.3}
-#rapide{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
 .commande fieldset,.visites fieldset{border:0;padding:0;margin:22px 0 0}
 legend{font-weight:600;padding:0 0 8px}
 .choix{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}
@@ -85,6 +85,20 @@ legend{font-weight:600;padding:0 0 8px}
 .total{font-size:1.9rem;font-weight:500;margin:16px 0 8px;font-variant-numeric:tabular-nums}
 .total small{display:block;font:400 15px/1.4 "Work Sans",sans-serif;color:var(--doux)}
 .commande .bouton[type=submit],.visites .bouton{width:100%;min-height:54px;font-size:1.08rem;margin-top:8px}
+.lignes{list-style:none;padding:0;margin-top:14px}
+.lignes li{display:grid;grid-template-columns:1fr 44px 2em 44px;align-items:center;border-top:1px solid #aeb6ac;padding:4px 0}
+.lignes b{text-align:center;font-variant-numeric:tabular-nums}
+.lignes button{height:44px;background:none;border:1.5px solid var(--encre);border-radius:2px;font-size:1.3rem;line-height:1;padding:0}
+.lignes button:hover:not(:disabled){background:var(--encre);color:#fff}
+.lignes button:disabled{border-color:#8b958d;color:#5c665f;cursor:default}
+.gestes{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.cartons{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;font-weight:600}
+.cartons select{min-height:48px;min-width:88px;padding:0 12px;border:1.5px solid var(--encre);border-radius:2px;background:#fff;font-size:17px}
+.emporter{margin-top:28px;border-top:1px solid #aeb6ac;padding-top:18px}
+.lien-dit:not(:empty){margin-top:10px}
+.lien-dit input{width:100%;min-height:48px;margin-top:6px;padding:0 12px;border:1.5px solid var(--encre);border-radius:2px;background:#fff;font-size:16px}
+.fichier{display:inline-flex!important;align-items:center;justify-content:center;text-decoration:none;margin-top:16px}
+.fiche{display:none}
 .erreur{color:#9c1420;font-weight:600;font-size:15px}
 .erreur:empty{display:none}
 .recap{border-top:3px solid var(--lie);padding:18px 0 0;margin-top:22px}
@@ -154,6 +168,7 @@ address{font-style:normal;overflow-wrap:anywhere}
 .pied{background:var(--encre);color:#fff;padding:44px var(--bord) 56px;display:grid;grid-template-columns:auto 1fr auto;gap:14px 48px;align-items:baseline}
 .pied :focus-visible,.demo :focus-visible{outline-color:var(--or)}
 .barre{position:fixed;inset:auto 0 0;z-index:15;background:var(--lie);color:#fff;display:none;justify-content:space-between;align-items:center;min-height:58px;padding:0 var(--marge);font-weight:600;text-decoration:none}
+.barre.ici{visibility:hidden}
 .barre span+span{text-decoration:underline;text-underline-offset:.2em}
 .texte{max-width:46rem;margin:0 auto;padding:clamp(48px,9vh,100px) var(--marge)}
 .texte h1{font-size:clamp(2.3rem,6vw,4rem);margin-bottom:26px;max-width:none}
@@ -188,7 +203,35 @@ address{font-style:normal;overflow-wrap:anywhere}
   .vivante .mois li{gap:12px}.vivante .mois{min-height:15em}
   .jours div{grid-template-columns:repeat(3,1fr)}
   .deux{grid-template-columns:1fr}
-  .coupe{overflow:hidden}.coupe>svg{width:150%;margin-left:-32%}
+  .coupe{overflow:hidden}.coupe>svg{width:128%;margin-left:-8%}
   .heure-coupe{grid-template-columns:auto 1fr auto;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Fiche de cave : une feuille A4, sans l'habillage du site */
+@page{size:A4;margin:12mm 14mm}
+@media print{
+  .imprime body{background:#fff;font-size:9pt;line-height:1.3;color:#17201B}
+  .imprime body>:not(.fiche):not(.reserve){display:none!important}
+  .imprime .fiche{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .fiche p,.fiche li{margin:0}
+  .f-tete{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.6mm solid #17201B;padding-bottom:3mm}
+  .f-tete .nom{font-size:15pt}.f-tete p+p{text-align:right;font-size:8.5pt}
+  .fiche .f-titre{font:400 28pt/1 "Source Serif",serif;letter-spacing:-.02em;margin-top:6mm}
+  .fiche .f-sous{font-size:11pt;margin:1.5mm 0 5mm}
+  .f-haut{display:grid;grid-template-columns:88mm 1fr;gap:9mm;align-items:start}
+  .f-haut svg{display:block;width:100%}
+  .fiche .f-inter{font:600 12.5pt/1.2 "Source Serif",serif;margin-bottom:2mm}
+  .f-haut ol{padding-left:5mm;margin-bottom:3mm}.f-haut li{padding:.6mm 0}
+  .fiche table{width:100%;border-collapse:collapse;margin:5mm 0}
+  .fiche :is(th,td){text-align:left;vertical-align:top;padding:1.6mm 4mm 1.6mm 0;border-bottom:.2mm solid #9aa39b}
+  .fiche th{font-size:8.5pt;font-weight:600;border-bottom:.4mm solid #17201B}
+  .fiche td b{display:block}
+  .fiche th:first-child{width:58mm}.f-garde{width:42mm;padding-right:0!important}
+  .f-garde svg{display:block;width:100%;height:4mm;margin-bottom:.6mm}
+  .f-axe{display:block;position:relative;height:3.6mm;font-weight:400;font-size:7pt}
+  .f-axe i{position:absolute;font-style:normal;transform:translateX(-50%)}
+  .fiche .f-notes td{height:7.6mm;vertical-align:middle;padding-block:0;white-space:nowrap}.fiche .f-notes th:first-child{width:50mm}.f-notes th:nth-child(2){width:24mm}.f-notes th:nth-child(3){width:42mm}
+  .fiche .f-notes{margin:0 0 5mm}
+  .f-pied{font-size:8pt}
+}

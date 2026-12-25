@@ -59,15 +59,31 @@ const face = (s, pente) => Math.max(0, Math.sin(s.haut * RAD) * Math.cos(pente *
 const eau = (haut) => { if (haut <= 0) return 0; const i = (90 - haut) * RAD, t = Math.asin(Math.sin(i) / 1.333), s = (Math.sin(i - t) / Math.sin(i + t)) ** 2, p = (Math.tan(i - t) / Math.tan(i + t)) ** 2; return (s + p) / 2; };
 const MURS = []; { let t = 0; for (let tour = 0; tour < 3; tour++) for (let m = 0; m < 1440; m += 10) { const s = soleil(ZERO + m * 6e4); t += (10 / 300) * (0.03 * direct(s) * face(s, 90) - t); MURS[m / 10] = t; } }
 {
-  const svg = $("#coupe"), marches = Array.from({ length: 7 }, (_, i) => ({ x: 440 + i * 112, y: 436 - i * 52 })), couleur = `rgb(${SAISON.feuille.join()})`, HM = 40;
-  let sol = `M0 520V436H440`; for (const { x, y } of marches) sol += `V${y - HM}L${x + 112} ${y - 52}`; sol += "V520z";
-  const ceps = marches.map(({ x, y }) => [34, 62, 90].map((d) => { const bx = x + d, by = y - HM - (d / 112) * 12; return `<path d="M${bx} ${by}v-24" stroke="#3a2a1e" stroke-width="4"/>${SAISON.dens > 0.2 ? `<ellipse cx="${bx}" cy="${by - 26}" rx="${6 + 8 * SAISON.dens}" ry="${8 + 10 * SAISON.dens}" fill="${couleur}"/>` : `<path d="M${bx} ${by - 22}l-9-9M${bx} ${by - 22}l10-7" stroke="#3a2a1e" stroke-width="3"/>`}`; }).join("")).join("");
-  const rayon = (x1, y1, x2, y2, c, o, l) => `<path d="M${x1.toFixed(0)} ${y1.toFixed(0)}L${x2.toFixed(0)} ${y2.toFixed(0)}" stroke="${c}" stroke-width="${l}" opacity="${o.toFixed(2)}" stroke-linecap="round"/>`;
+  const svg = $("#coupe"), marches = Array.from({ length: 7 }, (_, i) => ({ x: 440 + i * 112, y: 436 - i * 52 })), HM = 40, nu = SAISON.dens < 0.1, vert = `rgb(${SAISON.feuille.join()})`, herbe = `rgb(${SAISON.herbe.join()})`;
+  const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join()})`, bruitDe = (n) => { const v = Math.sin(n * 91.7) * 4373.13; return v - Math.floor(v); };
+  let sol = "M-9 529V498C150 494 300 470 439 445"; for (const { x, y } of marches) sol += `V${y - HM}L${x + 112} ${y - 52}`; sol += "V529z";
+  // Un cep : tronc noueux, puis sarments nus l'hiver ou feuillage à la densité du mois
+  const cep = (x, y, g) => `<path d="M${x} ${y + 2}q${g * 3}-8 0-15" stroke-width="4.5"/>${nu ? [-9, -4, 1, 6, 10].map((d) => `<path d="M${x} ${y - 13}q${d * 0.6}-7 ${d}-${SAISON.longs ? 20 : 9}" stroke-width="1.6"/>`).join("") : `<g stroke="none" fill="${vert}">${Array.from({ length: 9 }, (_, q) => `<circle cx="${(x + (bruitDe(x + q) - 0.5) * 20 * (0.5 + SAISON.dens / 2)).toFixed(1)}" cy="${(y - 20 - (bruitDe(x * 2 + q) - 0.5) * 22 * SAISON.dens).toFixed(1)}" r="${(3 + 4.5 * SAISON.dens).toFixed(1)}" opacity="${(0.7 + 0.3 * bruitDe(q)).toFixed(2)}"/>`).join("")}</g>`}`;
+  const ceps = `<g fill="none" stroke="#3a2a1e" stroke-linecap="round">${marches.map(({ x, y }) => [40, 67, 94].map((d, k) => cep(x + d, y - HM - (d / 112) * 12, k - 1)).join("")).join("")}</g>`;
+  const herbes = marches.map(({ x, y }) => `M${x + 15} ${y - HM - 1.5}L${x + 111} ${y - 52}`).join(""), eboulis = marches.map(({ x, y }) => Array.from({ length: 16 }, (_, q) => `<circle cx="${(x + 21 + bruitDe(x + q * 3) * 13).toFixed(1)}" cy="${(y - HM + 9 + q * 2.4).toFixed(1)}" r="${(2 + bruitDe(q + y) * 2.4).toFixed(1)}"/>`).join("")).join("");
+  const strates = Array.from({ length: 13 }, (_, k) => `M300 ${575 - k * 46}q300-34 480-18t460-30`).join("");
+  const mur = ({ x, y }, chaud, jour) => Array.from({ length: 5 }, (_, r) => { const c = x + 5 + bruitDe(x + r) * 8, h = y - HM - 4 + r * 9.6; return [[x - 1, c], [c + 1, x + 18]].map(([a, b], q) => { const k = 0.82 + bruitDe(x + r * 7 + q) * 0.3; return `<path d="M${a.toFixed(1)} ${h.toFixed(1)}H${b.toFixed(1)}v8.600H${a.toFixed(1)}z" fill="${mix([158 * k * jour, 152 * k * jour, 134 * k * jour], [226 * k, 112 * k, 50 * k], chaud)}"/>`; }).join(""); }).join("");
+  const rayon = (x1, y1, x2, y2, c, o, l) => `<path d="M${x1.toFixed(0)} ${y1.toFixed(0)}L${x2.toFixed(0)} ${y2.toFixed(0)}" stroke="${c}" stroke-width="${l.toFixed(1)}" opacity="${o.toFixed(2)}" stroke-linecap="round"/>`;
   abonnes.push(({ minute, soleil: s }) => {
-    const cote = Math.cos((s.azimut - 180) * RAD), profil = s.haut > 0 && cote > 0.02 ? Math.atan2(Math.sin(s.haut * RAD), Math.cos(s.haut * RAD) * cote) : 0, r = eau(s.haut), chaud = MURS[Math.min(143, Math.round(minute / 10))], j = borne((s.haut + 7) / 14, 0, 1), or = Math.exp(-(((s.haut - 1.5) / 7) ** 2)); let rayons = "";
-    if (profil) for (const [k, { x, y }] of marches.entries()) { const cx = x + 62, cy = y - HM - 20, L = 1500; if (k % 2 === 0) rayons += rayon(cx - L * Math.cos(profil), cy - L * Math.sin(profil), cx, cy, "#E9A21A", 0.35 + 0.65 * borne(direct(s) / 800, 0, 1), 4); const my = y - 18, x0 = x - (436 - my) / Math.tan(profil); if (x0 < 436) rayons += rayon(x0, 436, x, my, "#2F7EA6", 0.18 + 0.82 * borne(r / 0.45, 0, 1), 1.5 + 5 * r) + rayon(x0 - L * Math.cos(profil), 436 - L * Math.sin(profil), x0, 436, "#E9A21A", 0.22, 2); }
-    const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join()})`, ciel = mix([26, 36, 58], or > 0.3 ? [247, 226, 200] : [214, 228, 234], j), pierre = mix([150, 154, 144], [214, 96, 38], borne(chaud / 13, 0, 1));
-    svg.innerHTML = `<defs><radialGradient id="lueur" cx="1" cy=".5" r="1"><stop offset="0" stop-color="#E0662A" stop-opacity="${(0.75 * borne(chaud / 11, 0, 1)).toFixed(2)}"/><stop offset="1" stop-color="#E0662A" stop-opacity="0"/></radialGradient><clipPath id="cadre"><path d="M0 0H1200V520H0z"/></clipPath></defs><g clip-path="url(#cadre)"><path d="M0 0H1200V520H0z" fill="${ciel}"/>${rayons}<path d="M0 436H442V520H0z" fill="${mix([22, 42, 58], [96, 146, 170], j)}"/><path d="M0 437H440" stroke="#fff" stroke-width="3" opacity="${(0.15 + r).toFixed(2)}"/><path d="${sol}" fill="${mix([38, 38, 34], [128, 116, 88], 0.25 + 0.75 * j)}" transform="translate(0 0)"/><path d="M0 438H439V520H0z" fill="${mix([22, 42, 58], [96, 146, 170], j)}"/>${marches.map(({ x, y }) => `<path d="M${x - 52} ${y - HM - 14}h54v${HM + 14}h-54z" fill="url(#lueur)"/><path d="M${x} ${y - HM}h15v${HM + 3}h-15z" fill="${pierre}"/><path d="M${x} ${y - 27}h15M${x} ${y - 13}h15" stroke="#0004" stroke-width="2"/>`).join("")}${ceps}</g>`;
+    const cote = Math.cos((s.azimut - 180) * RAD), profil = s.haut > 0 && cote > 0.02 ? Math.atan2(Math.sin(s.haut * RAD), Math.cos(s.haut * RAD) * cote) : 0, r = eau(s.haut), chaud = MURS[Math.min(143, Math.round(minute / 10))], j = borne((s.haut + 7) / 14, 0, 1), or = Math.exp(-(((s.haut - 1.5) / 9) ** 2)), feu = borne(chaud / 15, 0, 1); let rayons = "", astre = "";
+    if (profil) {
+      const c = Math.cos(profil), h = Math.sin(profil), t = Math.min(330 / Math.max(c, 0.01), 250 / h); astre = `<circle cx="${(390 - t * c).toFixed(0)}" cy="${(300 - t * h).toFixed(0)}" r="60" fill="url(#halo)"/><circle cx="${(390 - t * c).toFixed(0)}" cy="${(300 - t * h).toFixed(0)}" r="21" fill="#fff6d8"/>`;
+      for (const [k, { x, y }] of marches.entries()) { const cx = x + 67, cy = y - HM - 24, L = 1500; if (k % 2 === 0) rayons += rayon(cx - L * c, cy - L * h, cx, cy, "#E9A21A", 0.35 + 0.6 * borne(direct(s) / 800, 0, 1), 3.5); const my = y - 18, x0 = x - (436 - my) / Math.tan(profil); if (x0 < 436) rayons += rayon(x0, 436, x - 2, my, "#2F7EA6", 0.2 + 0.8 * borne(r / 0.45, 0, 1), 1.5 + 5 * r) + rayon(x0 - L * c, 436 - L * h, x0, 436, "#E9A21A", 0.25, 1.6); }
+    }
+    svg.innerHTML = `<defs><linearGradient id="c-ciel" x2="0" y2="1"><stop offset="0" stop-color="${mix([17, 25, 46], or > 0.4 ? [178, 199, 222] : [152, 194, 224], j)}"/><stop offset=".84" stop-color="${mix([44, 54, 82], or > 0.4 ? [250, 222, 188] : [229, 238, 238], j)}"/></linearGradient><linearGradient id="c-eau" x2="0" y2="1"><stop offset="0" stop-color="${mix([34, 58, 78], [112, 160, 182], j)}"/><stop offset="1" stop-color="${mix([12, 26, 40], [28, 72, 98], j)}"/></linearGradient><radialGradient id="halo"><stop offset=".2" stop-color="#ffe9ad" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9ad" stop-opacity="0"/></radialGradient><radialGradient id="lueur" cx="1" cy=".5" r="1"><stop offset="0" stop-color="#E0662A" stop-opacity="${(0.55 * feu).toFixed(2)}"/><stop offset="1" stop-color="#E0662A" stop-opacity="0"/></radialGradient><clipPath id="c-sol"><path d="${sol}"/></clipPath></defs>
+      <path d="M0 0H1200V520H0z" fill="url(#c-ciel)"/>${astre}<path d="M0 436V372l34-16 26 10 40-48 22 20 30-34 34 44 30-14 38 34 44-22 40 30 48 6 54 24V436z" fill="${mix([30, 40, 62], [146, 168, 186], j)}"/>${SAISON.neige < 0.8 ? `<path d="M78 344l22-26 22 20 30-34 27 35-17-6-13 10-14-15-12 14-16-7-12 12zM196 340l18-9 20 17-16-3-9 6zM280 350l16-8 22 16-20-4z" fill="${mix([88, 100, 128], [246, 249, 251], j)}"/>` : ""}
+      <path d="M0 436H450V520H0z" fill="url(#c-eau)"/><path d="M0 437H440" stroke="#fff" stroke-width="3" opacity="${(0.18 + r).toFixed(2)}"/>${rayons}
+      <path d="${sol}" fill="${mix([44, 42, 38], [150, 137, 108], 0.2 + 0.8 * j)}"/><g clip-path="url(#c-sol)" fill="none"><path d="${strates}" stroke="#000" stroke-width="15" opacity=".07"/><path d="${strates}" stroke="#fff" stroke-width="1.5" opacity=".16"/><path d="${sol}" stroke="${mix([36, 28, 22], [116, 84, 54], 0.2 + 0.8 * j)}" stroke-width="34"/><g fill="${mix([62, 60, 56], [176, 168, 146], 0.2 + 0.8 * j)}">${eboulis}</g></g><path d="${herbes}" stroke="${herbe}" stroke-width="4" opacity="${(0.4 + 0.6 * j).toFixed(2)}"/>
+      ${marches.map((m) => `<path d="M${m.x - 58} ${m.y - HM - 22}h60v${HM + 22}h-60z" fill="url(#lueur)"/>${mur(m, feu * 0.8, 0.45 + 0.55 * j)}`).join("")}${ceps}
+      <g font-family="Work Sans,sans-serif" font-weight="600" font-size="19" fill="#fff"><text x="118" y="484">Léman, 372 m</text><text x="820" y="486">Molasse</text></g>`;
+  });
+  abonnes.push(({ minute, soleil: s }) => {
+    const r = eau(s.haut), chaud = MURS[Math.min(143, Math.round(minute / 10))];
     const w = Math.round((direct(s) * face(s, 25)) / 10) * 10;
     $("#m-ciel").textContent = w ? `${w} watts par mètre carré de coteau, soleil à ${Math.round(s.haut)}° de hauteur.` : s.haut > 0 ? "Le soleil est levé, mais encore derrière le coteau." : "Le soleil est couché.";
     $("#m-lac").textContent = r ? `L’eau renvoie ${Math.round(r * 100)} % de la lumière reçue${r > 0.2 ? " vers les terrasses." : ", surtout vers le bas du coteau."}` : "L’eau ne renvoie plus que le ciel.";
@@ -88,44 +104,86 @@ const MURS = []; { let t = 0; for (let tour = 0; tour < 3; tour++) for (let m = 
   regler(depart);
 }
 
-/* ---------- Les vins : garde, conseil et carton ---------- */
-const vins = new Map($$(".vin").map((li) => [li.dataset.id, { ...li.dataset, prix: +li.dataset.prix, li }])), carton = [], ANNEE = new Date(MAINTENANT).getFullYear();
-const franc = (c) => `CHF ${Math.floor(c / 100)}.${c % 100 ? String(c % 100).padStart(2, "0") : "–"}`;
+/* ---------- Le calendrier : jours fériés vaudois, ouverture du caveau, tournée du facteur ---------- */
+const LONG = new Intl.DateTimeFormat("fr-CH", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }), COURT = new Intl.DateTimeFormat("fr-CH", { weekday: "short", timeZone: "UTC" }), MC = new Intl.DateTimeFormat("fr-CH", { month: "short", timeZone: "UTC" }), DATE = new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const aujourdhui = new Date(ZERO + decalage(MAINTENANT)), plus = (n) => new Date(aujourdhui.getTime() + n * JOUR), cle = (d) => d.toISOString().slice(5, 10);
+function feries(an) {
+  const a = an % 19, b = Math.floor(an / 100), c = an % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30, l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+  const paques = Date.UTC(an, Math.floor(n / 31) - 1, (n % 31) + 1), jeune = Date.UTC(an, 8, 1 + ((7 - new Date(Date.UTC(an, 8, 1)).getUTCDay()) % 7) + 14) + JOUR;
+  return ["01-01", "01-02", "08-01", "12-24", "12-25", "12-26", ...[-2, 1, 39, 50].map((k) => cle(new Date(paques + k * JOUR))), cle(new Date(jeune))];
+}
+const ferme = (d) => feries(d.getUTCFullYear()).includes(cle(d)), ouvert = (d) => [4, 5, 6].includes(d.getUTCDay()) && !ferme(d);
+const prochain = (() => { let i = 1; while (!ouvert(plus(i))) i++; return plus(i); })(), livraison = (() => { let i = 0, n = 0; while (n < 3) { i++; const d = plus(i); if (d.getUTCDay() % 6 && !ferme(d)) n++; } return plus(i); })();
+
+/* ---------- Les vins : millésimes, garde et conseil ---------- */
+// Une mise en bouteille au printemps : dès mai, le tarif passe au millésime suivant
+const ANNEE = aujourdhui.getUTCFullYear(), TARIF = ANNEE - (MOIS < 4 ? 1 : 0), nb = "\u00a0", carton = [], pluriel = (n, mot) => `${n}${nb}${mot}${n > 1 ? "s" : ""}`;
+const vins = new Map($$(".vin").map((li) => { const d = li.dataset, an = TARIF - d.recul, [de, a] = d.garde.split(" ").map((x) => an + +x); return [d.id, { ...d, prix: +d.prix, an, de, a, li, format: d.id === "automne" ? `37,5${nb}cl` : `75${nb}cl`, cepage: $(".cepage", li).textContent }]; }));
+const franc = (c) => `CHF${nb}${String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+$)/g, "’")}.${c % 100 ? String(c % 100).padStart(2, "0") : "–"}`;
+const AXE = [TARIF - 3, TARIF + 15], surAxe = (a) => borne(((a - AXE[0]) / (AXE[1] - AXE[0])) * 100, 0, 100), frise = (v) => `<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8H100" stroke="#aab2aa" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M${surAxe(v.de)} 8H${surAxe(v.a + 1)}" stroke="#6B1233" stroke-width="7" vector-effect="non-scaling-stroke"/><path d="M${surAxe(ANNEE + (MOIS + 0.5) / 12)} 0V16" stroke="#17201B" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`;
 for (const v of vins.values()) {
-  const x = (a) => ((a - 2023) / 20) * 100; $(".garde", v.li).insertAdjacentHTML("beforeend", `<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8H100" stroke="#aab2aa" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M${x(+v.de)} 8H${x(+v.a)}" stroke="#6B1233" stroke-width="7" vector-effect="non-scaling-stroke"/><path d="M${x(ANNEE + 0.5)} 0V16" stroke="#17201B" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`);
-  v.bouton = el("button", { type: "button", className: "bouton", textContent: "Mettre au carton" }); v.bouton.setAttribute("aria-label", `Mettre au carton : ${v.nom}`); v.bouton.addEventListener("click", () => { if (carton.length < 6) { carton.push(v.id); fermer(); majCarton(); } }); $("div", v.li).append(v.bouton);
+  $(".an", v.li).textContent = v.an; $(`#b-${v.id} .an`).textContent = v.an; $(".garde", v.li).textContent = `À boire de ${v.de} à ${v.a}`; $(".garde", v.li).insertAdjacentHTML("beforeend", frise(v));
+  v.bouton = el("button", { type: "button", className: "bouton" }); v.bouton.addEventListener("click", () => ajouter(v.id)); $("div", v.li).append(v.bouton);
 }
 $("#plats").hidden = false;
 $("#plats").addEventListener("change", () => {
   const p = $("[name=plat]:checked"), ok = [...vins.values()].filter((v) => v.plats.split(" ").includes(p.value)); for (const v of vins.values()) { v.li.classList.toggle("hors", !!p.value && !ok.includes(v)); v.li.classList.toggle("avec", ok.includes(v)); }
-  $("#conseil").textContent = p.value ? `${p.nextElementSibling.textContent} : ${ok.map((v) => `${v.nom} à ${v.service} °C`).join(", ou ")}.` : "";
+  $("#conseil").textContent = p.value ? `${p.nextElementSibling.textContent}${nb}: ${ok.map((v) => `${v.nom} à ${v.service}${nb}°C`).join(", ou ")}.` : "";
 });
-function dessinerCaisse() {
+
+/* ---------- Le carton de six ---------- */
+const combien = (id) => carton.filter((c) => c === id).length, resume = () => [...vins.values()].filter((v) => combien(v.id)).map((v) => `${combien(v.id)}${nb}${v.nom}`).join(", ");
+const nombre = $("#cartons"), envoi = () => $("[name=remise]:checked").value === "envoi"; for (let i = 1; i <= 10; i++) nombre.append(new Option(i, i));
+function dessinCaisse() {
   let b = ""; for (let i = 0; i < 6; i++) { const x = 38 + i * 139, id = carton[i]; b += `<path d="M${x} 38h124v424H${x}z" fill="#6f4b26"/><path d="M${x} 38h124v30H${x}z" fill="#0004"/><path d="M${x} 38h14v424H${x}z" fill="#0002"/>${id ? "" : `<g transform="translate(${x + 62} 250)${i % 2 ? " rotate(180)" : ""}"><path d="M-14 -186h28v72c0 40 27 50 27 100v178a14 14 0 0 1-14 14H-27a14 14 0 0 1-14-14V-14c0-50 27-60 27-100z" fill="none" stroke="#c99a5f" stroke-width="2.5" stroke-dasharray="7 8"/></g>`}`; if (id) { const s = id === "automne" ? 0.78 : 1; b += `<g transform="translate(${x + 62} 250)${i % 2 ? " rotate(180)" : ""} scale(${s})"><use href="#b-${id}" x="-61" y="-204" width="122" height="408"/></g>`; } }
-  $("#caisse").innerHTML = `<svg viewBox="0 0 900 500" role="img" aria-label="${carton.length ? `Caisse en bois vue de dessus : ${resume()}` : "Caisse en bois vide, vue de dessus"}"><path d="M4 4h892v492H4z" fill="#c1935b"/><path d="M4 4h892v26H4zM4 470h892v26H4z" fill="#d3a76f"/><path d="M4 4h26v492H4zM870 4h26v492h-26z" fill="#b28248"/><path d="M4 30h892M4 470h892" stroke="#7d5628" stroke-width="2"/><g fill="#5a3b1a"><circle cx="17" cy="17" r="3.4"/><circle cx="883" cy="17" r="3.4"/><circle cx="17" cy="483" r="3.4"/><circle cx="883" cy="483" r="3.4"/></g>${b}<text x="450" y="489" text-anchor="middle" font-family="Source Serif,serif" font-weight="600" font-size="17" fill="#4a2f12">Clos du Vallon</text></svg>`;
+  return `<svg viewBox="0 0 900 500" role="img" aria-label="${carton.length ? `Caisse en bois vue de dessus : ${resume()}` : "Caisse en bois vide, vue de dessus"}"><path d="M4 4h892v492H4z" fill="#c1935b"/><path d="M4 4h892v26H4zM4 470h892v26H4z" fill="#d3a76f"/><path d="M4 4h26v492H4zM870 4h26v492h-26z" fill="#b28248"/><path d="M4 30h892M4 470h892" stroke="#7d5628" stroke-width="2"/><g fill="#5a3b1a"><circle cx="17" cy="17" r="3.4"/><circle cx="883" cy="17" r="3.4"/><circle cx="17" cy="483" r="3.4"/><circle cx="883" cy="483" r="3.4"/></g>${b}<text x="450" y="489" text-anchor="middle" font-family="Source Serif,serif" font-weight="600" font-size="17" fill="#4a2f12">Clos du Vallon</text></svg>`;
 }
-const resume = () => [...vins.values()].map((v) => [carton.filter((c) => c === v.id).length, v.nom]).filter(([n]) => n).map(([n, t]) => `${n} ${t}`).join(", ");
-const LONG = new Intl.DateTimeFormat("fr-CH", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }), COURT = new Intl.DateTimeFormat("fr-CH", { weekday: "short", timeZone: "UTC" }), MC = new Intl.DateTimeFormat("fr-CH", { month: "short", timeZone: "UTC" });
-const aujourdhui = new Date(ZERO + decalage(MAINTENANT)), plus = (n) => new Date(aujourdhui.getTime() + n * JOUR), cle = (d) => d.toISOString().slice(5, 10), FERMES = ["12-24", "12-25", "12-26", "01-01", "01-02"];
-const ouvert = (d) => [4, 5, 6].includes(d.getUTCDay()) && !FERMES.includes(cle(d));
-const prochain = (() => { let i = 1; while (!ouvert(plus(i))) i++; return plus(i); })(), livraison = (() => { let i = 0, n = 0; while (n < 3) { i++; const d = plus(i); if (d.getUTCDay() % 6 && !FERMES.includes(cle(d))) n++; } return plus(i); })();
-$("#remise-caveau").textContent = `Retrait au caveau dès ${LONG.format(prochain)}, gratuit`; $("#remise-envoi").textContent = `Envoi en Suisse, chez vous ${LONG.format(livraison)}, CHF 12.–`;
-const fermer = () => { $("#recap-carton").hidden = true; };
+// Une ligne par vin choisi, avec de quoi en retirer ou en rajouter
+const lignes = new Map([...vins.values()].map((v) => { const n = el("b"), moins = el("button", { type: "button", textContent: "−", ariaLabel: `Retirer une bouteille : ${v.nom}` }), encore = el("button", { type: "button", textContent: "+", ariaLabel: `Ajouter une bouteille : ${v.nom}` }), li = el("li", { hidden: true }, el("span", { textContent: `${v.nom} ${v.an}` }), moins, n, encore); moins.addEventListener("click", () => { carton.splice(carton.lastIndexOf(v.id), 1); majCarton(); if (li.hidden) ($("#lignes li:not([hidden]) button") || $("#decouverte")).focus(); }); encore.addEventListener("click", () => ajouter(v.id)); $("#lignes").append(li); return [v.id, { li, n, encore }]; }));
+function ajouter(id) { if (carton.length < 6) { carton.push(id); majCarton(); } }
 function majCarton() {
-  const n = carton.length, plein = n === 6, somme = carton.reduce((s, c) => s + vins.get(c).prix, 0), envoi = $("[name=remise]:checked").value === "envoi", total = somme + (envoi ? 1200 : 0); dessinerCaisse();
-  $("#etat-carton").textContent = n ? `${resume()}.${plein ? " Le carton est plein." : ` Encore ${6 - n} ${6 - n > 1 ? "bouteilles" : "bouteille"} pour le fermer.`}` : "Le carton attend ses six bouteilles.";
-  $("#rapide").hidden = false; $("#vider").hidden = !n; $("#decouverte").hidden = plein; $("#suite").hidden = !plein; for (const v of vins.values()) { v.bouton.disabled = plein; const q = carton.filter((c) => c === v.id).length; v.bouton.textContent = plein ? (q ? `Carton plein, ${q} ici` : "Carton plein") : q ? `Encore une (${q} au carton)` : "Mettre au carton"; v.bouton.setAttribute("aria-label", `${v.bouton.textContent} : ${v.nom}`); }
+  const n = carton.length, plein = n === 6, boites = +nombre.value, total = boites * (carton.reduce((s, c) => s + vins.get(c).prix, 0) + (envoi() ? 1200 : 0)); $("#caisse").innerHTML = dessinCaisse(); $("#recap-carton").hidden = true; $("#lien-dit").textContent = "";
+  $("#etat-carton").textContent = !n ? "Le carton attend ses six bouteilles." : plein ? "Le carton est plein." : `Encore ${pluriel(6 - n, "bouteille")} pour fermer le carton.`;
+  for (const [id, l] of lignes) { const q = combien(id); l.li.hidden = !q; l.n.textContent = q; l.encore.disabled = plein; }
+  $("#rapide").hidden = false; $("#vider").hidden = !n; $("#decouverte").hidden = plein; $("#suite").hidden = !plein; $("#emporter").hidden = !n;
+  for (const v of vins.values()) { v.bouton.disabled = plein; const q = combien(v.id); v.bouton.textContent = plein ? (q ? `Carton plein, ${q} ici` : "Carton plein") : q ? `Encore une (${q} au carton)` : "Mettre au carton"; v.bouton.setAttribute("aria-label", `${v.bouton.textContent} : ${v.nom}`); }
   $("#barre").hidden = !n; $("#barre").replaceChildren(el("span", { textContent: `${n} sur 6 dans le carton` }), el("span", { textContent: "Voir le carton" }));
-  $("#total").replaceChildren(franc(total), el("small", { textContent: `TVA de 8,1 % comprise, soit CHF ${((total * 8.1) / 108.1 / 100).toFixed(2)}` })); return total;
+  $("#remise-caveau").textContent = `Retrait au caveau dès ${LONG.format(prochain)}, gratuit`; $("#remise-envoi").textContent = `Envoi en Suisse, chez vous ${LONG.format(livraison)}, CHF${nb}12.– par carton`;
+  $("#total").replaceChildren(franc(total), el("small", { textContent: `${boites > 1 ? `${boites} cartons, ${boites * 6} bouteilles. ` : ""}TVA de 8,1${nb}% comprise, soit ${franc(Math.round((total * 8.1) / 108.1))}` })); return total;
 }
-$("#decouverte").addEventListener("click", () => { carton.splice(0, 6, "echo", "echo", "aube", "vallon", "vieilles", "automne"); fermer(); majCarton(); });
-$("#vider").addEventListener("click", () => { carton.length = 0; fermer(); majCarton(); $("#decouverte").focus(); });
-$("#commande").addEventListener("change", majCarton); $("#majeur").addEventListener("change", () => { $("#majeur-e").textContent = ""; });
+$("#decouverte").addEventListener("click", () => { carton.splice(0, 6, "echo", "echo", "aube", "vallon", "vieilles", "automne"); majCarton(); });
+$("#vider").addEventListener("click", () => { carton.length = 0; majCarton(); $("#decouverte").focus(); });
+$("#commande").addEventListener("change", (e) => { if (e.target.id === "majeur") { $("#majeur-e").textContent = ""; e.target.removeAttribute("aria-invalid"); $("#recap-carton").hidden = true; } else majCarton(); });
 $("#commande").addEventListener("submit", (e) => {
-  e.preventDefault(); if (carton.length < 6) return; if (!$("#majeur").checked) { $("#majeur-e").textContent = "La vente est réservée aux personnes de 18 ans et plus."; $("#majeur").focus(); return; }
-  const r = $("#recap-carton"), envoi = $("[name=remise]:checked").value === "envoi"; r.replaceChildren(el("h3", { textContent: "Commande prête" }), el("p", { textContent: `${resume()}.` }), el("p", { textContent: `${envoi ? `Envoi, chez vous ${LONG.format(livraison)}` : `Retrait au caveau dès ${LONG.format(prochain)}`}. Total : ${franc(majCarton())}.` }), el("p", { textContent: "Démonstration : rien n’est envoyé." })); r.hidden = false; r.focus();
+  e.preventDefault(); if (carton.length < 6) return; const m = $("#majeur"); if (!m.checked) { $("#majeur-e").textContent = `Le domaine vend du vin dès 18${nb}ans : cochez cette case pour continuer.`; m.setAttribute("aria-invalid", "true"); m.focus(); return; }
+  const r = $("#recap-carton"), total = majCarton(), b = +nombre.value; r.replaceChildren(el("h3", { textContent: "Commande prête" }), el("p", { textContent: `${b > 1 ? `${b} cartons identiques : ` : ""}${resume()}.` }), el("p", { textContent: `${envoi() ? `Envoi, chez vous ${LONG.format(livraison)}` : `Retrait au caveau dès ${LONG.format(prochain)}`}. Total : ${franc(total)}.` }), el("p", { textContent: "Démonstration : rien n’est envoyé." })); r.hidden = false; r.focus();
 });
-majCarton();
+
+/* ---------- Le carton emporté : lien et fiche de cave ---------- */
+// Le lien ne porte que des chiffres : un par bouteille (1 à 5, l'ordre des vins), puis le nombre de cartons
+const RANG = [...vins.keys()], adresse = () => `${location.href.split("#")[0]}#carton=${carton.map((c) => RANG.indexOf(c) + 1).join("")}x${nombre.value}`;
+function lireLien() {
+  const m = /^#carton=([1-5]{1,6})x([1-9]|10)$/.exec(location.hash); if (!m) { if (location.hash.startsWith("#carton=")) { $("#carton").scrollIntoView(); $("#etat-carton").textContent = "Ce lien ne correspond à aucun carton. En voici un vide, à composer."; } return; }
+  carton.splice(0, 6, ...[...m[1]].map((c) => RANG[c - 1])); nombre.value = m[2]; majCarton(); $("#etat-carton").textContent = `Carton retrouvé grâce au lien. ${$("#etat-carton").textContent}`; $("#carton").scrollIntoView();
+}
+$("#lier").addEventListener("click", async () => {
+  const dit = $("#lien-dit"), a = adresse(); try { await navigator.clipboard.writeText(a); dit.textContent = "Lien copié. Il rouvre cette page avec le même carton."; }
+  catch { const c = el("input", { value: a, readOnly: true, ariaLabel: "Lien du carton" }); dit.replaceChildren("Copiez ce lien : ", c); c.focus(); c.select(); }
+});
+function dresserFiche() {
+  const choisis = [...vins.values()].filter((v) => combien(v.id)), ordre = [...choisis].sort((a, b) => a.a - b.a), annees = []; for (let a = Math.ceil(AXE[0] / 3) * 3; a < AXE[1] - 1; a += 3) annees.push(a); const n = carton.length, b = +nombre.value;
+  $("#fiche").innerHTML = `<div class="f-tete"><p class="nom">Clos du Vallon</p><p>Route des Terrasses 12, 1099 Mont-sur-Vigne<br>+41 21 000 00 00</p></div>
+    <p class="f-titre">Fiche de cave</p><p class="f-sous">${pluriel(n, "bouteille")}${n < 6 ? " choisies sur six" : ""}, ${DATE.format(aujourdhui)}</p>
+    <div class="f-haut"><div class="f-caisse">${dessinCaisse()}</div><div><p class="f-inter">Dans quel ordre les ouvrir</p><ol>${ordre.map((v) => `<li><b>${v.nom}</b> avant fin ${v.a}</li>`).join("")}</ol><p>Bouteilles couchées, à l’abri de la lumière, dans une cave fraîche, autour de 12${nb}°C.</p></div></div>
+    <table><thead><tr><th>Vin</th><th>Service</th><th>À table</th><th class="f-garde">Garde<span class="f-axe">${annees.map((a) => `<i style="left:${surAxe(a)}%">${a}</i>`).join("")}</span></th></tr></thead><tbody>${choisis.map((v) => `<tr><td><b>${combien(v.id)} × ${v.nom} ${v.an}</b>${v.cepage}, ${v.format}</td><td><b>${v.service}${nb}°C</b>${v.avant}</td><td>${v.table}</td><td class="f-garde">${frise(v)}De ${v.de} à ${v.a}</td></tr>`).join("")}</tbody></table>
+    <p class="f-inter">À noter au moment d’ouvrir</p><table class="f-notes"><thead><tr><th>Vin</th><th>Ouvert le</th><th>Avec</th><th>Goût, à racheter ou non</th></tr></thead><tbody>${carton.map((c) => vins.get(c)).sort((x, y) => x.a - y.a).map((v) => `<tr><td>${v.nom} ${v.an}</td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>
+    <p class="f-pied">${b > 1 ? `Fiche valable pour les ${b} cartons identiques. ` : ""}Le trait noir marque aujourd’hui. Vin réservé aux personnes de 18${nb}ans et plus. L’abus d’alcool est dangereux pour la santé.<br>Site de démonstration, domaine fictif, réalisé par Wahl BI Consulting.</p>`;
+}
+$("#imprimer").addEventListener("click", () => { dresserFiche(); document.documentElement.classList.add("imprime"); print(); });
+// La fiche reste prête jusqu'au geste suivant : certains téléphones annoncent la fin de l'impression trop tôt
+for (const g of ["pointerdown", "keydown"]) addEventListener(g, () => document.documentElement.classList.remove("imprime"), true);
+new IntersectionObserver(([e]) => $("#barre").classList.toggle("ici", e.isIntersecting)).observe($("#carton"));
+majCarton(); lireLien(); addEventListener("hashchange", lireLien);
 
 /* ---------- L'année : une tranche du coteau par mois, et le travail du mois choisi ---------- */
 {
@@ -161,6 +219,12 @@ majCarton();
     $(".heures").hidden = !h.length; $("#etat-visite").textContent = balade ? (h.length ? `Le soleil se couche à ${hm(coucher)} : dernier départ à ${h.at(-1)} h.` : `Le soleil se couche à ${hm(coucher)}, trop tôt pour une balade ce jour-là. Le samedi convient mieux.`) : reste ? `${reste} ${reste > 1 ? "créneaux libres" : "créneau libre"} ce jour-là.` : "Ce jour est complet.";
     $("button[type=submit]", f).disabled = !reste;
   };
+  // Fichier d'agenda fabriqué dans la page, heures données en temps universel
+  const agenda = (balade, d, h) => {
+    const debut = minuit(d.getTime() + 12 * 36e5) + h * 36e5, z = (t) => `${new Date(t).toISOString().replace(/[-:]|\.\d+/g, "")}`, propre = (t) => t.replace(/[\\,;]/g, "\\$&"), titre = balade ? "Balade et dégustation au Clos du Vallon" : "Dégustation au Clos du Vallon", n = +pers.value;
+    const lignes = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Clos du Vallon//Visites//FR", "BEGIN:VEVENT", `UID:${z(debut)}-${n}@clos-du-vallon.example`, `DTSTAMP:${z(Date.now())}`, `DTSTART:${z(debut)}`, `DTEND:${z(debut + (balade ? 120 : 45) * 6e4)}`, `SUMMARY:${propre(titre)}`, `LOCATION:${propre("Route des Terrasses 12, 1099 Mont-sur-Vigne")}`, `DESCRIPTION:${propre(`${pluriel(n, "personne")}, ${franc(majPrix())} à régler au caveau. ${balade ? "Chaussures de marche conseillées. " : ""}Site de démonstration : aucune place n’est réservée.`)}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${propre(titre)}`, "TRIGGER:-PT3H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"];
+    const plier = (l) => l.replace(/.{60}(?=.)/gu, "$&\r\n "), lien = el("a", { className: "bouton clair fichier", textContent: "Ajouter à l’agenda", download: `clos-du-vallon-${d.toISOString().slice(0, 10)}.ics`, href: URL.createObjectURL(new Blob([lignes.map(plier).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" })) }); return lien;
+  };
   const majPersonnes = () => { const { balade } = choix(), avant = +pers.value || 2; pers.replaceChildren(); for (let i = balade ? 4 : 1; i <= 12; i++) pers.append(new Option(`${i} ${i > 1 ? "personnes" : "personne"}`, i)); pers.value = Math.max(balade ? 4 : 1, avant); majPrix(); };
   const majPrix = () => { const { balade } = choix(), n = +pers.value, t = n * (balade ? 4500 : 2000); $("#prix-visite").textContent = `${franc(t)} pour ${n} ${n > 1 ? "personnes" : "personne"}`; return t; };
   const premierJourLibre = () => { for (const i of $$("[name=jour]")) { i.checked = true; majHeures(); if (!$("button[type=submit]", f).disabled) return; } };
@@ -168,7 +232,7 @@ majCarton();
   const nom = $("#nom"), refuser = (t) => { $("#nom-e").textContent = t; if (t) nom.setAttribute("aria-invalid", "true"); else nom.removeAttribute("aria-invalid"); }; nom.addEventListener("input", () => nom.value.trim().length > 1 && refuser(""));
   f.addEventListener("submit", (e) => {
     e.preventDefault(); if (nom.value.trim().length < 2) { refuser("Indiquez le nom de la réservation."); nom.focus(); return; } const { balade, d } = choix(), r = $("#recap-visite");
-    r.replaceChildren(el("h3", { textContent: "Réservation prête" }), el("p", { textContent: `${balade ? "Balade et dégustation" : "Dégustation"}, ${LONG.format(d)} à ${$("[name=heure]:checked").value} h, ${pers.value} ${+pers.value > 1 ? "personnes" : "personne"}. À régler au caveau : ${franc(majPrix())}.` }), el("p", { textContent: `Nom : ${nom.value.trim()}` }), el("p", { textContent: "Démonstration : rien n’est envoyé." })); r.hidden = false; r.focus();
+    r.replaceChildren(el("h3", { textContent: "Réservation prête" }), el("p", { textContent: `${balade ? "Balade et dégustation" : "Dégustation"}, ${LONG.format(d)} à ${$("[name=heure]:checked").value} h, ${pers.value} ${+pers.value > 1 ? "personnes" : "personne"}. À régler au caveau : ${franc(majPrix())}.` }), el("p", { textContent: `Nom : ${nom.value.trim()}` }), el("p", { textContent: "Démonstration : rien n’est envoyé." }), agenda(balade, d, +$("[name=heure]:checked").value)); r.hidden = false; r.focus();
   });
   majPersonnes(); premierJourLibre();
 }
