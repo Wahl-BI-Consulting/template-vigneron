@@ -179,7 +179,7 @@ function dresserFiche() {
     <div class="f-haut"><div class="f-caisse">${dessinCaisse()}</div><div><p class="f-inter">Dans quel ordre les ouvrir</p><ol>${ordre.map((v) => `<li><b>${v.nom}</b> avant fin ${v.a}</li>`).join("")}</ol><p>Bouteilles couchées, à l’abri de la lumière, dans une cave fraîche, autour de 12${nb}°C.</p></div></div>
     <table><thead><tr><th>Vin</th><th>Service</th><th>À table</th><th class="f-garde">Garde<span class="f-axe">${annees.map((a) => `<i style="left:${surAxe(a)}%">${a}</i>`).join("")}</span></th></tr></thead><tbody>${choisis.map((v) => `<tr><td><b>${combien(v.id)} × ${v.nom} ${v.an}</b>${v.cepage}, ${v.format}</td><td><b>${v.service}${nb}°C</b>${v.avant}</td><td>${v.table}</td><td class="f-garde">${frise(v)}De ${v.de} à ${v.a}</td></tr>`).join("")}</tbody></table>
     <p class="f-inter">À noter au moment d’ouvrir</p><table class="f-notes"><thead><tr><th>Vin</th><th>Ouvert le</th><th>Avec</th><th>Goût, à racheter ou non</th></tr></thead><tbody>${carton.map((c) => vins.get(c)).sort((x, y) => x.a - y.a).map((v) => `<tr><td>${v.nom} ${v.an}</td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>
-    <p class="f-pied">${b > 1 ? `Fiche valable pour les ${b} cartons identiques. ` : ""}Le trait noir marque aujourd’hui. Vin réservé aux personnes de 18${nb}ans et plus. L’abus d’alcool est dangereux pour la santé.<br>Site de démonstration, domaine fictif, réalisé par Wahl BI Consulting.</p>`;
+    <p class="f-pied">${b > 1 ? `Fiche valable pour les ${b} cartons identiques. ` : ""}Le trait noir marque la date d’impression. Vin réservé aux personnes de 18${nb}ans et plus. L’abus d’alcool est dangereux pour la santé.<br>Site de démonstration, domaine fictif, réalisé par Wahl BI Consulting.</p>`;
 }
 $("#imprimer").addEventListener("click", () => { dresserFiche(); document.documentElement.classList.add("imprime"); print(); });
 // La fiche reste prête jusqu'au geste suivant : certains téléphones annoncent la fin de l'impression trop tôt
@@ -196,7 +196,7 @@ majCarton(); lireLien(); addEventListener("hashchange", lireLien);
     const HEURE = 14.5 * 60, etroit = innerWidth < 700, rangs = etroit ? 2 : 1, toile = $("#saisons"), x = toile.getContext("2d");
     lignes.forEach((li, m) => {
       const { lever, coucher } = leverCoucher(minuit(jourDe(m) + 12 * 36e5)), midi = Math.round(soleil(minuit(jourDe(m) + 12 * 36e5) + ((lever + coucher) / 2) * 6e4).haut), nom = $("h3", li).textContent;
-      $("p", li).after(el("p", { className: "lumiere", textContent: `Au milieu du mois, le soleil se lève vers ${hm(lever)}, monte à ${midi}° et se couche vers ${hm(coucher)}.` }));
+      $("p", li).after(el("p", { className: "lumiere", textContent: `Au milieu du mois, le soleil se lève vers ${hm(lever)}, monte jusqu’à ${midi}° au-dessus de l’horizon et se couche vers ${hm(coucher)}.` }));
       const b = el("input", { type: "radio", name: "mois", value: m, checked: m === MOIS }); b.setAttribute("aria-label", nom); choix.append(el("label", {}, b, el("span", { textContent: ["Janv.", "Févr.", "Mars", "Avril", "Mai", "Juin", "Juill.", "Août", "Sept.", "Oct.", "Nov.", "Déc."][m], ariaHidden: "true" })));
     });
     choix.addEventListener("change", (e) => montrer(+e.target.value)); $("#frise").hidden = false; section.classList.add("vivante"); montrer(MOIS);
