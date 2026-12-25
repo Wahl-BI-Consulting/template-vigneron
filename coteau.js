@@ -159,7 +159,7 @@ float mont(vec2 g){float q=g.x*2.4-1.2,z=7.5+g.y*8.5;vec2 p=vec2(q*z,z)*.40+vec2
   float e=.62+.85*exp(-pow((q+.36)/.20,2.))+.62*exp(-pow((q+.86)/.22,2.))+.30*exp(-pow((q-.12)/.16,2.))-.30*smoothstep(.1,1.,q);
   return smoothstep(0.,.55,g.y)*(1.-.35*smoothstep(.7,1.,g.y))*e*(.16+1.22*s)+.05*smoothstep(0.,.05,g.y);}
 void main(){vec2 g=gl_FragCoord.xy/G,e=vec2(1./G.x,1./G.y);float z=7.5+g.y*8.5,h=mont(g),dx=(mont(g+vec2(e.x,0))-h)/(2.4*z*e.x),dz=(mont(g+vec2(0,e.y))-h)/(8.5*e.y);vec3 n=normalize(vec3(-dx,1.,-dz));float a=clamp(h/2.6,0.,.9999)*255.;o=vec4(n.xz*.5+.5,floor(a)/255.,fract(a));}`;
-const MONT_S = TETE + `uniform sampler2D relief;out vec2 g;out float al;void main(){ivec2 i=ivec2(gl_VertexID%512,gl_VertexID/512);g=(vec2(i)+.5)/vec2(512.,96.);vec4 t=texelFetch(relief,ivec2(g*vec2(1536.,384.)),0);al=(floor(t.z*255.+.5)+t.w)/255.*2.6;float z=7.5+g.y*8.5;gl_Position=projeter(vec3((g.x*2.4-1.2)*z,al,z)*30.,1.);}`;
+const MONT_S = TETE + `uniform sampler2D relief;uniform float alpes;out vec2 g;out float al;void main(){ivec2 i=ivec2(gl_VertexID%512,gl_VertexID/512);g=(vec2(i)+.5)/vec2(512.,96.);vec4 t=texelFetch(relief,ivec2(g*vec2(1536.,384.)),0);al=(floor(t.z*255.+.5)+t.w)/255.*2.6;float z=7.5+g.y*8.5;gl_Position=projeter(vec3((g.x*2.4-1.2)*z,al*alpes,z)*30.,1.);}`;
 const MONT_F = TETE + `uniform sampler2D relief;uniform float N;in vec2 g;in float al;out vec4 o;void main(){lumiere();vec2 t=texture(relief,g).xy*2.-1.;vec3 n=vec3(t.x,sqrt(max(0.,1.-dot(t,t))),t.y);
   vec3 l=normalize(vec3(L.x-.45,max(L.y,.05)*.9+.12,L.z*.35-.25));float gr=fbm(g*vec2(190.,60.)),d=max(dot(n,l),0.);
   vec3 roc=mix(vec3(.30,.32,.35),vec3(.44,.42,.40),gr),bois=mix(vec3(.10,.17,.16),vec3(.17,.24,.17),gr);
@@ -230,7 +230,7 @@ export function creerCoteau(toile) {
     mat = { mur: image(peindreMur(), true), relief: relief.t }; P = neufs; return true;
   }
 
-  const lumiere = ({ haut, azimut }, mois, vue, disque, l, h) => { const d = (-95 + (azimut - 125) * 0.45) * RAD, a = Math.max(haut, 0.5) * RAD; return { R: [l, h], S: [0.1 + (azimut - 125) * 0.0032, vue.hz + (haut > 0 ? 0.56 * (1 - Math.exp(-haut / 24)) : haut / 43)], A: haut, L: [Math.sin(d) * Math.cos(a), Math.sin(a), Math.cos(d) * Math.cos(a)], K: [vue.focale, vue.cx, vue.hz], O: vue.oeil, Q: disque, N: SAISONS[mois].neige, feuillu: SAISONS[mois].dens }; };
+  const lumiere = ({ haut, azimut }, mois, vue, disque, l, h) => { const d = (-95 + (azimut - 125) * 0.45) * RAD, a = Math.max(haut, 0.5) * RAD; return { R: [l, h], S: [0.1 + (azimut - 125) * 0.0032, vue.hz + (haut > 0 ? 0.56 * (1 - Math.exp(-haut / 24)) : haut / 43)], A: haut, L: [Math.sin(d) * Math.cos(a), Math.sin(a), Math.cos(d) * Math.cos(a)], K: [vue.focale, vue.cx, vue.hz], O: vue.oeil, alpes: vue.alpes || 1, Q: disque, N: SAISONS[mois].neige, feuillu: SAISONS[mois].dens }; };
   const poser = ({ p, u }, vals) => { gl.useProgram(p); let unite = 0; for (const [k, v] of Object.entries(vals)) { if (!u[k]) continue; if (v instanceof WebGLTexture) { gl.activeTexture(gl.TEXTURE0 + unite); gl.bindTexture(gl.TEXTURE_2D, v); gl.uniform1i(u[k], unite++); } else if (Array.isArray(v)) gl[`uniform${v.length}f`](u[k], ...v); else gl.uniform1f(u[k], v); } };
   const aplatir = (c, vers) => { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, c.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, vers.f); gl.blitFramebuffer(0, 0, c.l, c.h, 0, 0, c.l, c.h, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.bindFramebuffer(gl.FRAMEBUFFER, c.f); };
 
@@ -245,8 +245,9 @@ export function creerCoteau(toile) {
     gl.disable(gl.BLEND); gl.depthMask(true); aplatir(c, c.devant); gl.disable(gl.DEPTH_TEST);
   }
   const finir = (c, u, T, vers) => { gl.bindFramebuffer(gl.FRAMEBUFFER, vers); gl.viewport(0, 0, c.l, c.h); poser(P.eau, { ...u, T, fond: c.fond.t, devant: c.devant.t, miroir: c.miroir.t }); gl.bindVertexArray(tampons.vide); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-  // Sur un écran étroit, la focale raccourcit et le point de fuite glisse à droite pour garder le lac et les terrasses
-  const cadrer = (a) => { const e = lisse(0.55, 1.6, a); return { focale: 0.92 + 0.33 * e, cx: 0.15 * (1 - e), hz: 0.42, oeil: 27 }; };
+  // Sur un écran étroit, la focale raccourcit et le point de fuite glisse à droite pour garder le lac et les terrasses.
+  // Sur un écran large, l'horizon et les Alpes descendent pour laisser le texte d'accueil sur le ciel
+  const cadrer = (a) => { const e = lisse(0.55, 1.6, a); return { focale: 0.92 + 0.33 * e, cx: 0.15 * (1 - e), hz: 0.42 - 0.04 * e, oeil: 27, alpes: 1 - 0.18 * e }; };
 
   // Balise posée derrière un dessin : tant que la carte graphique ne l'a pas atteinte, rien de neuf n'est demandé
   const baliser = () => { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); return f; }, atteinte = (f) => { if (gl.isContextLost()) return true; const e = gl.clientWaitSync(f, 0, 0); if (e === gl.TIMEOUT_EXPIRED) return false; gl.deleteSync(f); return true; };
