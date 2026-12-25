@@ -1,18 +1,12 @@
 // Clos du Vallon : soleil réel sur le coteau, conseil d'après le plat, carton de six, visites.
 // Rien n'est envoyé ni enregistré.
+import "./menu.js";
 import { creerCoteau, SAISONS } from "./coteau.js";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-document.documentElement.classList.add("js");
 // Au retour arrière, le navigateur ne remet pas d'anciens réglages sous un calcul remis à neuf
 for (const c of document.querySelectorAll("form, input:not([autocomplete])")) c.autocomplete = "off";
 const el = (nom, attributs = {}, ...enfants) => { const n = Object.assign(document.createElement(nom), attributs); n.append(...enfants); return n; };
 const borne = (x, a, b) => Math.min(b, Math.max(a, x)), CALME = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const boutonMenu = $(".menu"), nav = $("#navigation");
-const basculer = (o) => { nav.classList.toggle("ouvert", o); boutonMenu.setAttribute("aria-expanded", o); };
-boutonMenu.addEventListener("click", () => basculer(!nav.classList.contains("ouvert")));
-nav.addEventListener("click", (e) => e.target.closest("a") && basculer(false));
-addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("ouvert")) { basculer(false); boutonMenu.focus(); } });
 
 /* ---------- Le soleil à Lavaux ---------- */
 const LAT = 46.49, LON = 6.73, RAD = Math.PI / 180, JOUR = 864e5;
