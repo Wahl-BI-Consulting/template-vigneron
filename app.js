@@ -166,7 +166,7 @@ $("#commande").addEventListener("submit", (e) => {
 // Le lien ne porte que des chiffres : un par bouteille (1 à 5, l'ordre des vins), puis le nombre de cartons
 const RANG = [...vins.keys()], adresse = () => `${location.href.split("#")[0]}#carton=${carton.map((c) => RANG.indexOf(c) + 1).join("")}x${nombre.value}`;
 function lireLien() {
-  const m = /^#carton=([1-5]{1,6})x([1-9]|10)$/.exec(location.hash); if (!m) { if (location.hash.startsWith("#carton=")) { $("#carton").scrollIntoView(); $("#etat-carton").textContent = "Ce lien ne correspond à aucun carton. En voici un vide, à composer."; } return; }
+  const m = /^#carton=([1-5]{1,6})x([1-9]|10)$/.exec(location.hash); if (!m) { if (location.hash.startsWith("#carton=")) { $("#carton").scrollIntoView(); majCarton(); $("#etat-carton").textContent = `Ce lien ne correspond à aucun carton. ${carton.length ? $("#etat-carton").textContent : "En voici un vide, à composer."}`; } return; }
   carton.splice(0, 6, ...[...m[1]].map((c) => RANG[c - 1])); nombre.value = m[2]; majCarton(); $("#etat-carton").textContent = `Carton retrouvé grâce au lien. ${$("#etat-carton").textContent}`; $("#carton").scrollIntoView();
 }
 $("#lier").addEventListener("click", async () => {
