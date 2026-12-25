@@ -33,24 +33,26 @@ const abonnes = [];
 function regler(minute) { etat.minute = minute; etat.soleil = soleil(ZERO + minute * 6e4); for (const f of abonnes) f(etat); }
 
 /* ---------- Le coteau en volume ---------- */
-let coteau = null;
+let coteau = null, coteauPret = Promise.resolve(false), finesse = 1;
 {
-  const toile = $("#coteau"), scene = $("#haut"), bouton = $("#figer"); let visible = true, fige = CALME, attente = 0, dernier = 0, t = 0, finesse = 1, lentes = 0, nouveau = true, perdu = false;
-  try { coteau = creerCoteau(toile); } catch (e) { console.warn("Coteau sans relief :", e.message); }
-  const taille = () => { const k = Math.min(devicePixelRatio || 1, innerWidth < 600 ? 1.75 : 1.25) * finesse, l = Math.round(toile.clientWidth * k), h = Math.round(toile.clientHeight * k); if (toile.width !== l || toile.height !== h) { toile.width = l; toile.height = h; nouveau = true; } };
+  const toile = $("#coteau"), scene = $("#haut"), bouton = $("#figer"); let visible = true, fige = CALME, attente = 0, dernier = 0, t = 0, lentes = 0, nouveau = true, lourd = true, perdu = false;
+  coteau = creerCoteau(toile);
+  const repli = () => { toile.remove(); bouton.remove(); scene.classList.add("sans-relief"); };
+  const preparer = () => coteau.preparer().catch((e) => { console.warn("Coteau sans relief :", e.message); repli(); perdu = true; return false; }), taille = () => { const k = Math.min(devicePixelRatio || 1, innerWidth < 600 ? 1.75 : 1.25) * finesse, l = Math.round(toile.clientWidth * k), h = Math.round(toile.clientHeight * k); if (toile.width !== l || toile.height !== h) { toile.width = l; toile.height = h; nouveau = true; } };
   // Une machine lente reçoit une image moins fine, puis une eau immobile
   const tourner = (ms) => {
     attente = 0; if (perdu) return; const pas = ms - dernier;
-    if (pas > 32 || nouveau) { if (pas > 75 && pas < 900 && !nouveau) lentes++; else if (lentes) lentes--; if (lentes > 5) { lentes = 0; if (finesse > 0.5) finesse *= 0.7; else { fige = true; dire(); } } t += Math.min(0.1, pas / 1000); dernier = ms; taille(); coteau.peindre({ soleil: etat.soleil, mois: MOIS }, t, nouveau); nouveau = false; }
-    if (visible && !fige && !document.hidden) attente = requestAnimationFrame(tourner);
+    if ((pas > 32 || nouveau) && !coteau.occupe()) { if (pas > 75 && pas < 900 && !nouveau && !lourd) lentes++; else if (lentes) lentes--; if (lentes > 8) { lentes = 0; if (finesse > 0.5) finesse *= 0.7; else { fige = true; dire(); } } t += Math.min(0.1, pas / 1000); dernier = ms; taille(); coteau.peindre({ soleil: etat.soleil, mois: MOIS }, t, nouveau); lourd = nouveau; nouveau = false; }
+    if (visible && (!fige || nouveau) && !document.hidden) attente = requestAnimationFrame(tourner);
   };
   const lancer = () => { if (!attente) attente = requestAnimationFrame(tourner); }, dire = () => { bouton.textContent = fige ? "Animer l’eau" : "Figer l’eau"; };
   if (coteau) {
+    perdu = true; coteauPret = preparer(); coteauPret.then((ok) => { if (ok) { perdu = false; toile.classList.add("pret"); lancer(); } });
     abonnes.push(() => { nouveau = true; lancer(); }); new ResizeObserver(() => { nouveau = true; lancer(); }).observe(toile); new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) lancer(); }).observe(toile); document.addEventListener("visibilitychange", lancer);
-    toile.addEventListener("webglcontextlost", (e) => { e.preventDefault(); perdu = true; scene.classList.add("sans-relief"); }); toile.addEventListener("webglcontextrestored", () => { coteau.preparer(); perdu = false; nouveau = true; scene.classList.remove("sans-relief"); lancer(); });
+    toile.addEventListener("webglcontextlost", (e) => { e.preventDefault(); perdu = true; scene.classList.add("sans-relief"); }); toile.addEventListener("webglcontextrestored", () => { preparer().then((ok) => { if (ok) { perdu = false; nouveau = true; scene.classList.remove("sans-relief"); lancer(); } }); });
     dire(); bouton.addEventListener("click", () => { fige = !fige; dire(); lancer(); });
-    abonnes.push(({ soleil: s }) => { scene.dataset.ciel = s.haut > -2.4 ? "clair" : "sombre"; });
-  } else { toile.remove(); bouton.remove(); scene.classList.add("sans-relief"); }
+    abonnes.push(({ soleil: s }) => { scene.dataset.ciel = s.haut > 1 ? "clair" : s.haut > -3.5 ? "crepuscule" : "sombre"; });
+  } else repli();
 }
 
 /* ---------- Trois soleils : lumière directe, réflexion de l'eau, chaleur des murs ---------- */
@@ -199,10 +201,11 @@ majCarton(); lireLien(); addEventListener("hashchange", lireLien);
     });
     choix.addEventListener("change", (e) => montrer(+e.target.value)); $("#frise").hidden = false; section.classList.add("vivante"); montrer(MOIS);
     // Les tranches se dessinent une à une quand la section approche, sans figer la page
-    const veille = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return; veille.disconnect(); const k = Math.min(devicePixelRatio || 1, 1.5), pas = Math.round((toile.clientWidth * k * rangs) / 12), h = Math.round((toile.clientHeight * k) / rangs); toile.width = (pas * 12) / rangs; toile.height = h * rangs;
-      const vue = coteau.ouvrirTranches(pas * 12, h); let n = 0; const suite = () => { const m = (MOIS + n) % 12, im = vue.tranche(soleil(jourDe(m) + HEURE * 6e4), m, m * pas, (m + 1) * pas); if (im) x.putImageData(im, (m % (12 / rangs)) * pas, Math.floor((m * rangs) / 12) * h); if (++n < 12) setTimeout(suite, 30); else vue.fermer(); }; suite();
-    }, { rootMargin: "700px" }); veille.observe(toile);
+    const veille = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return; veille.disconnect(); const k = Math.min(devicePixelRatio || 1, 1.5) * finesse, pas = Math.round((toile.clientWidth * k * rangs) / 12), h = Math.round((toile.clientHeight * k) / rangs); toile.width = (pas * 12) / rangs; toile.height = h * rangs;
+      const vue = coteau.ouvrirTranches(pas * 12, h); for (let n = 0; n < 12; n++) { const m = (MOIS + n) % 12, im = await vue.tranche(soleil(jourDe(m) + HEURE * 6e4), m, m * pas, (m + 1) * pas); if (im) x.putImageData(im, (m % (12 / rangs)) * pas, Math.floor((m * rangs) / 12) * h); }
+      vue.fermer();
+    }, { rootMargin: "700px" }); coteauPret.then((ok) => { if (ok) veille.observe(toile); else { $("#frise").hidden = true; section.classList.remove("vivante"); } });
   }
 }
 

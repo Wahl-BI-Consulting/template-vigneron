@@ -135,14 +135,14 @@ float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n2(p);p=p*2.03+7.1;a
 float jour,ors;vec3 sun,amb,brume;
 void lumiere(){jour=smoothstep(-9.,2.5,A);float q=A-1.5;ors=exp(-q*q/(q>0.?130.:42.));
   sun=mix(vec3(1.,.96,.88),vec3(1.,.64,.34),ors)*smoothstep(-2.5,7.,A);
-  amb=mix(vec3(.075,.105,.20),mix(vec3(.56,.65,.76),vec3(.56,.56,.66),ors),jour);
-  brume=mix(vec3(.10,.13,.22),mix(vec3(.76,.84,.89),vec3(.97,.80,.66),ors*.85),jour);}
+  amb=mix(vec3(.15,.19,.31),mix(vec3(.56,.65,.76),vec3(.56,.56,.66),ors),jour);
+  brume=mix(vec3(.14,.18,.29),mix(vec3(.76,.84,.89),vec3(.97,.80,.66),ors*.85),jour);}
 vec4 projeter(vec3 p,float ech){return vec4(2.*(K.y*p.z+K.x*p.x)*R.y/R.x,2.*(K.z*p.z+K.x*p.y)-p.z,p.z*ech*1.00669-4.0134,p.z);}
 `;
 const PLEIN = TETE + "void main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);}";
 const CIEL = TETE + `out vec4 o;void main(){lumiere();float a=R.x/R.y;vec2 u=gl_FragCoord.xy/R,p=vec2((u.x-.5)*a,u.y),so=vec2((S.x-.5)*a,S.y);
   float y=clamp((p.y-K.z)/(1.-K.z),0.,1.),d=distance(p,so);
-  vec3 haut=mix(vec3(.022,.04,.095),vec3(.40,.62,.82),jour),bas=mix(vec3(.07,.10,.19),vec3(.86,.92,.93),jour);
+  vec3 haut=mix(vec3(.05,.08,.17),vec3(.40,.62,.82),jour),bas=mix(vec3(.15,.19,.31),vec3(.86,.92,.93),jour);
   bas=mix(bas,vec3(1.,.78,.52),ors*(.35+.65*exp(-d*1.8)));haut=mix(haut,vec3(.62,.68,.80),ors*.45*jour);
   vec3 c=mix(bas,haut,pow(y,.6));
   vec2 v=vec2(p.x*1.1+3.,p.y*6.)+.35*vec2(fbm(p*3.),fbm(p*3.+9.));float nu=smoothstep(.50,.80,fbm(v))*smoothstep(.02,.3,y),om=smoothstep(.5,.9,fbm(v+vec2(.12,-.22)));
@@ -206,8 +206,10 @@ const EAU = TETE + `uniform sampler2D fond,devant,miroir;out vec4 o;void main(){
 /* ---------- Le moteur ---------- */
 export function creerCoteau(toile) {
   const gl = toile.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power" }); if (!gl) return null;
-  let P, tampons, mat, principale, saison = -1;
-  const programme = (s, f) => { const p = gl.createProgram(); for (const [t, c] of [[gl.VERTEX_SHADER, s], [gl.FRAGMENT_SHADER, f]]) { const n = gl.createShader(t); gl.shaderSource(n, c); gl.compileShader(n); if (!gl.getShaderParameter(n, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(n)); gl.attachShader(p, n); } gl.linkProgram(p); const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const { name } = gl.getActiveUniform(p, i); u[name] = gl.getUniformLocation(p, name); } return { p, u }; };
+  let P = null, tampons, mat, principale = null, courant = null, balise = null, saison = -1;
+  // Les nuanceurs se compilent en parallèle quand le navigateur le permet : la page reste vive pendant ce temps
+  const programme = (s, f) => { const p = gl.createProgram(), n = [[gl.VERTEX_SHADER, s], [gl.FRAGMENT_SHADER, f]].map(([t, c]) => { const n = gl.createShader(t); gl.shaderSource(n, c); gl.compileShader(n); gl.attachShader(p, n); return n; }); gl.linkProgram(p); return { p, n, u: {} }; };
+  const verifier = ({ p, n, u }) => { if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(n.map((x) => gl.getShaderInfoLog(x)).join(" ") || "liaison refusée"); for (let i = 0, k = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < k; i++) { const { name } = gl.getActiveUniform(p, i); u[name] = gl.getUniformLocation(p, name); } };
   const image = (source, repete, bords = gl.LINEAR_MIPMAP_LINEAR) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, bords); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repete ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); const e = gl.getExtension("EXT_texture_filter_anisotropic"); if (e) gl.texParameterf(gl.TEXTURE_2D, e.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; };
   const vide = (l, h) => { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, l, h); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f }; };
   const jeter = (c) => { for (const { t, f } of [c.fond, c.devant, c.miroir, c.sortie].filter(Boolean)) { gl.deleteTexture(t); gl.deleteFramebuffer(f); } gl.deleteFramebuffer(c.f); c.r.forEach((r) => gl.deleteRenderbuffer(r)); };
@@ -215,15 +217,17 @@ export function creerCoteau(toile) {
   const atelier = (l, h, sortie) => { const c = { l, h, fond: vide(l, h), devant: vide(l, h), miroir: vide(l, h), sortie: sortie && vide(l, h), f: gl.createFramebuffer(), r: [gl.RGBA8, gl.DEPTH_COMPONENT24].map((format) => { const r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, Math.min(4, gl.getParameter(gl.MAX_SAMPLES)), format, l, h); return r; }) }; gl.bindFramebuffer(gl.FRAMEBUFFER, c.f); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, c.r[0]); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, c.r[1]); return c; };
 
   const matieres = (mois) => ({ terre: image(peindreTerre(SAISONS[mois]), true), cartes: image(peindreCartes(SAISONS[mois]), false) });
-  function preparer() {
-    P = { ciel: programme(PLEIN, CIEL), mont: programme(MONT_S, MONT_F), sol: programme(SOL_S, SOL_F), carte: programme(CARTE_S, CARTE_F), eau: programme(PLEIN, EAU) };
+  async function preparer() {
+    P = principale = courant = balise = null; saison = -1; const parallele = gl.getExtension("KHR_parallel_shader_compile"), bake = programme(PLEIN, RELIEF), neufs = { ciel: programme(PLEIN, CIEL), mont: programme(MONT_S, MONT_F), sol: programme(SOL_S, SOL_F), carte: programme(CARTE_S, CARTE_F), eau: programme(PLEIN, EAU) }, tous = [bake, ...Object.values(neufs)];
+    if (parallele) while (!gl.isContextLost() && !tous.every((x) => gl.getProgramParameter(x.p, parallele.COMPLETION_STATUS_KHR))) await new Promise((r) => setTimeout(r, 16));
+    if (gl.isContextLost()) return false; tous.forEach(verifier);
     const tampon = (d, type = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(type, b); gl.bufferData(type, d, gl.STATIC_DRAW); return b; }, attribut = (i, n, pas, dec, div) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, pas * 4, dec * 4); if (div) gl.vertexAttribDivisor(i, 1); };
     const t = terrain(), c = cartes(), va = () => { const v = gl.createVertexArray(); gl.bindVertexArray(v); return v; }; tampons = { nSol: t.length / 10, nCartes: c.length / 7, vide: va() };
     tampons.sol = va(); tampon(t); attribut(0, 3, 10, 0); attribut(1, 3, 10, 3); attribut(2, 4, 10, 6);
     tampons.cartes = va(); tampon(c); attribut(0, 4, 7, 0, 1); attribut(1, 3, 7, 4, 1);
     const ix = new Uint32Array(511 * 95 * 6); let n = 0; for (let j = 0; j < 95; j++) for (let i = 0; i < 511; i++) { const a = j * 512 + i; ix.set([a, a + 1, a + 512, a + 1, a + 513, a + 512], n); n += 6; } tampons.mont = va(); tampon(ix, gl.ELEMENT_ARRAY_BUFFER); tampons.nMont = n;
-    const relief = vide(1536, 384), bake = programme(PLEIN, RELIEF); gl.viewport(0, 0, 1536, 384); gl.useProgram(bake.p); gl.bindVertexArray(tampons.vide); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.deleteFramebuffer(relief.f); gl.deleteProgram(bake.p);
-    mat = { mur: image(peindreMur(), true), relief: relief.t }; saison = -1; principale = null; return true;
+    const relief = vide(1536, 384); gl.viewport(0, 0, 1536, 384); gl.useProgram(bake.p); gl.bindVertexArray(tampons.vide); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.deleteFramebuffer(relief.f); gl.deleteProgram(bake.p);
+    mat = { mur: image(peindreMur(), true), relief: relief.t }; P = neufs; return true;
   }
 
   const lumiere = ({ haut, azimut }, mois, vue, disque, l, h) => { const d = (-95 + (azimut - 125) * 0.45) * RAD, a = Math.max(haut, 0.5) * RAD; return { R: [l, h], S: [0.1 + (azimut - 125) * 0.0032, vue.hz + (haut > 0 ? 0.56 * (1 - Math.exp(-haut / 24)) : haut / 43)], A: haut, L: [Math.sin(d) * Math.cos(a), Math.sin(a), Math.cos(d) * Math.cos(a)], K: [vue.focale, vue.cx, vue.hz], O: vue.oeil, Q: disque, N: SAISONS[mois].neige, feuillu: SAISONS[mois].dens }; };
@@ -244,21 +248,32 @@ export function creerCoteau(toile) {
   // Sur un écran étroit, la focale raccourcit et le point de fuite glisse à droite pour garder le lac et les terrasses
   const cadrer = (a) => { const e = lisse(0.55, 1.6, a); return { focale: 0.92 + 0.33 * e, cx: 0.15 * (1 - e), hz: 0.42, oeil: 27 }; };
 
-  preparer(); let courant = null;
+  // Balise posée derrière un dessin : tant que la carte graphique ne l'a pas atteinte, rien de neuf n'est demandé
+  const baliser = () => { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); return f; }, atteinte = (f) => { if (gl.isContextLost()) return true; const e = gl.clientWaitSync(f, 0, 0); if (e === gl.TIMEOUT_EXPIRED) return false; gl.deleteSync(f); return true; };
   return {
-    toile, preparer,
+    preparer,
+    occupe() { if (balise && atteinte(balise)) balise = null; return !!balise; },
     // nouveau : la lumière, la saison ou la taille ont changé
     peindre(etat, T, nouveau) {
-      const { width: l, height: h } = toile; if (!l || !h || gl.isContextLost()) return;
+      const { width: l, height: h } = toile; if (!P || !l || !h || gl.isContextLost()) return;
       if (!principale || principale.l !== l || principale.h !== h) { if (principale) jeter(principale); principale = atelier(l, h); nouveau = true; }
       if (saison !== etat.mois) { if (saison >= 0) { gl.deleteTexture(mat.terre); gl.deleteTexture(mat.cartes); } Object.assign(mat, matieres(etat.mois)); saison = etat.mois; nouveau = true; }
       if (nouveau || !courant) { courant = lumiere(etat.soleil, etat.mois, cadrer(l / h), 1, l, h); decor(principale, courant, {}); }
-      finir(principale, courant, T, null);
+      finir(principale, courant, T, null); balise = baliser();
     },
     // Une tranche verticale du coteau à un autre mois, rendue hors écran
     ouvrirTranches(l, h) {
       const c = atelier(l, h, true), vue = { focale: 1.3, cx: (-0.36 * l) / h, hz: 0.68, oeil: 37 };
-      return { tranche(soleil, mois, x0, x1) { if (gl.isContextLost()) return null; const m = matieres(mois), u = lumiere(soleil, mois, vue, 0, l, h), n = x1 - x0, brut = new Uint8Array(n * h * 4), im = new ImageData(n, h); gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, 0, n, h); decor(c, u, m); gl.disable(gl.SCISSOR_TEST); finir(c, u, 7, c.sortie.f); gl.readPixels(x0, 0, n, h, gl.RGBA, gl.UNSIGNED_BYTE, brut); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteTexture(m.terre); gl.deleteTexture(m.cartes); for (let y = 0; y < h; y++) im.data.set(brut.subarray((h - 1 - y) * n * 4, (h - y) * n * 4), y * n * 4); return im; }, fermer() { jeter(c); } };
+      return {
+        async tranche(soleil, mois, x0, x1) {
+          if (gl.isContextLost()) return null; const m = matieres(mois), u = lumiere(soleil, mois, vue, 0, l, h), n = x1 - x0, brut = new Uint8Array(n * h * 4), im = new ImageData(n, h), relais = gl.createBuffer(), P = gl.PIXEL_PACK_BUFFER;
+          gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, 0, n, h); decor(c, u, m); gl.disable(gl.SCISSOR_TEST); finir(c, u, 7, c.sortie.f); gl.deleteTexture(m.terre); gl.deleteTexture(m.cartes);
+          gl.bindBuffer(P, relais); gl.bufferData(P, brut.length, gl.STREAM_READ); gl.readPixels(x0, 0, n, h, gl.RGBA, gl.UNSIGNED_BYTE, 0); gl.bindBuffer(P, null); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          const f = baliser(); while (!atteinte(f)) await new Promise((r) => setTimeout(r, 16)); if (gl.isContextLost()) return null;
+          gl.bindBuffer(P, relais); gl.getBufferSubData(P, 0, brut); gl.bindBuffer(P, null); gl.deleteBuffer(relais); for (let y = 0; y < h; y++) im.data.set(brut.subarray((h - 1 - y) * n * 4, (h - y) * n * 4), y * n * 4); return im;
+        },
+        fermer() { jeter(c); },
+      };
     },
   };
 }
