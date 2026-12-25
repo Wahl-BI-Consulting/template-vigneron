@@ -108,6 +108,7 @@ const MURS = []; { let t = 0; for (let tour = 0; tour < 3; tour++) for (let m = 
 
 /* ---------- Le calendrier : jours fériés vaudois, ouverture du caveau, tournée du facteur ---------- */
 const LONG = new Intl.DateTimeFormat("fr-CH", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }), COURT = new Intl.DateTimeFormat("fr-CH", { weekday: "short", timeZone: "UTC" }), MC = new Intl.DateTimeFormat("fr-CH", { month: "short", timeZone: "UTC" }), DATE = new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dater = (f, d) => f.format(d).replace(/(^| )1 (?=\p{L})/u, "$11er ");
 const aujourdhui = new Date(ZERO + decalage(MAINTENANT)), plus = (n) => new Date(aujourdhui.getTime() + n * JOUR), cle = (d) => d.toISOString().slice(5, 10);
 function feries(an) {
   const a = an % 19, b = Math.floor(an / 100), c = an % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30, l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
@@ -150,7 +151,7 @@ function majCarton() {
   $("#rapide").hidden = false; $("#vider").hidden = !n; $("#decouverte").hidden = plein; $("#suite").hidden = !plein; $("#emporter").hidden = !n;
   for (const v of vins.values()) { v.bouton.disabled = plein; const q = combien(v.id); v.bouton.textContent = plein ? (q ? `Carton plein, ${q} ici` : "Carton plein") : q ? `Encore une (${q} au carton)` : "Mettre au carton"; v.bouton.setAttribute("aria-label", `${v.bouton.textContent} : ${v.nom}`); }
   $("#barre").hidden = !n; $("#barre").replaceChildren(el("span", { textContent: `${n} sur 6 dans le carton` }), el("span", { textContent: "Voir le carton" }));
-  $("#remise-caveau").textContent = `Retrait au caveau dès ${LONG.format(prochain)}, gratuit`; $("#remise-envoi").textContent = `Envoi en Suisse, chez vous ${LONG.format(livraison)}, CHF${nb}12.– par carton`;
+  $("#remise-caveau").textContent = `Retrait au caveau dès ${dater(LONG, prochain)}, gratuit`; $("#remise-envoi").textContent = `Envoi en Suisse, chez vous ${dater(LONG, livraison)}, CHF${nb}12.– par carton`;
   $("#total").replaceChildren(franc(total), el("small", { textContent: `${boites > 1 ? `${boites} cartons, ${boites * 6} bouteilles. ` : ""}TVA de 8,1${nb}% comprise, soit ${franc(Math.round((total * 8.1) / 108.1))}` })); return total;
 }
 $("#decouverte").addEventListener("click", () => { carton.splice(0, 6, "echo", "echo", "aube", "vallon", "vieilles", "automne"); majCarton(); });
@@ -158,7 +159,7 @@ $("#vider").addEventListener("click", () => { carton.length = 0; majCarton(); $(
 $("#commande").addEventListener("change", (e) => { if (e.target.id === "majeur") { $("#majeur-e").textContent = ""; e.target.removeAttribute("aria-invalid"); $("#recap-carton").hidden = true; } else majCarton(); });
 $("#commande").addEventListener("submit", (e) => {
   e.preventDefault(); if (carton.length < 6) return; const m = $("#majeur"); if (!m.checked) { $("#majeur-e").textContent = `La vente est réservée aux personnes de 18${nb}ans et plus. Cochez la case pour confirmer votre âge.`; m.setAttribute("aria-invalid", "true"); m.focus(); return; }
-  const r = $("#recap-carton"), total = majCarton(), b = +nombre.value; r.replaceChildren(el("h3", { textContent: "Commande prête" }), el("p", { textContent: `${b > 1 ? `${b} cartons identiques : ` : ""}${resume()}.` }), el("p", { textContent: `${envoi() ? `Envoi, chez vous ${LONG.format(livraison)}` : `Retrait au caveau dès ${LONG.format(prochain)}`}. Total : ${franc(total)}.` }), el("p", { textContent: "Démonstration : rien n’est envoyé." })); r.hidden = false; r.focus();
+  const r = $("#recap-carton"), total = majCarton(), b = +nombre.value; r.replaceChildren(el("h3", { textContent: "Commande prête" }), el("p", { textContent: `${b > 1 ? `${b} cartons identiques : ` : ""}${resume()}.` }), el("p", { textContent: `${envoi() ? `Envoi, chez vous ${dater(LONG, livraison)}` : `Retrait au caveau dès ${dater(LONG, prochain)}`}. Total : ${franc(total)}.` }), el("p", { textContent: "Démonstration : rien n’est envoyé." })); r.hidden = false; r.focus();
 });
 
 /* ---------- Le carton emporté : lien et fiche de cave ---------- */
@@ -175,7 +176,7 @@ $("#lier").addEventListener("click", async () => {
 function dresserFiche() {
   const choisis = [...vins.values()].filter((v) => combien(v.id)), ordre = [...choisis].sort((a, b) => a.a - b.a), annees = []; for (let a = Math.ceil(AXE[0] / 3) * 3; a < AXE[1] - 1; a += 3) annees.push(a); const n = carton.length, b = +nombre.value;
   $("#fiche").innerHTML = `<div class="f-tete"><p class="nom">Clos du Vallon</p><p>Route des Terrasses 12, 1099 Mont-sur-Vigne<br>+41 21 000 00 00</p></div>
-    <p class="f-titre">Fiche de cave</p><p class="f-sous">${pluriel(n, "bouteille")}${n < 6 ? " choisies sur six" : ""}, ${DATE.format(aujourdhui)}</p>
+    <p class="f-titre">Fiche de cave</p><p class="f-sous">${pluriel(n, "bouteille")}${n < 6 ? " choisies sur six" : ""}, ${dater(DATE, aujourdhui)}</p>
     <div class="f-haut"><div class="f-caisse">${dessinCaisse()}</div><div><p class="f-inter">Dans quel ordre les ouvrir</p><ol>${ordre.map((v) => `<li><b>${v.nom}</b> avant fin ${v.a}</li>`).join("")}</ol><p>Bouteilles couchées, à l’abri de la lumière, dans une cave fraîche, autour de 12${nb}°C.</p></div></div>
     <table><thead><tr><th>Vin</th><th>Service</th><th>À table</th><th class="f-garde">Garde<span class="f-axe">${annees.map((a) => `<i style="left:${surAxe(a)}%">${a}</i>`).join("")}</span></th></tr></thead><tbody>${choisis.map((v) => `<tr><td><b>${combien(v.id)} × ${v.nom} ${v.an}</b>${v.cepage}, ${v.format}</td><td><b>${v.service}${nb}°C</b>${v.avant}</td><td>${v.table}</td><td class="f-garde">${frise(v)}De ${v.de} à ${v.a}</td></tr>`).join("")}</tbody></table>
     <p class="f-inter">À noter au moment d’ouvrir</p><table class="f-notes"><thead><tr><th>Vin</th><th>Ouvert le</th><th>Avec</th><th>Goût, à racheter ou non</th></tr></thead><tbody>${carton.map((c) => vins.get(c)).sort((x, y) => x.a - y.a).map((v) => `<tr><td>${v.nom} ${v.an}</td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>
@@ -212,7 +213,7 @@ majCarton(); lireLien(); addEventListener("hashchange", lireLien);
 /* ---------- Les visites : heures d'ouverture, et retour de balade avant le coucher du soleil ---------- */
 {
   const f = $("#visite"), dates = []; f.hidden = false; for (let i = 1; dates.length < 6; i++) if (ouvert(plus(i))) dates.push(plus(i));
-  $("#jours").innerHTML = dates.map((d, i) => `<label><input type="radio" name="jour" value="${i}" ${i ? "" : "checked"} aria-label="${LONG.format(d)}"><span aria-hidden="true">${COURT.format(d)}<b>${d.getUTCDate()}</b>${MC.format(d)}</span></label>`).join("");
+  $("#jours").innerHTML = dates.map((d, i) => `<label><input type="radio" name="jour" value="${i}" ${i ? "" : "checked"} aria-label="${dater(LONG, d)}"><span aria-hidden="true">${COURT.format(d)}<b>${d.getUTCDate()}</b>${MC.format(d)}</span></label>`).join("");
   const choix = () => ({ balade: $("[name=formule]:checked").value === "balade", d: dates[+$("[name=jour]:checked").value] }), pers = $("#personnes");
   const complet = (d, h) => ((d.getUTCDate() * 7 + h * 5 + d.getUTCMonth()) % 5) === 0;
   const majHeures = () => {
@@ -235,7 +236,7 @@ majCarton(); lireLien(); addEventListener("hashchange", lireLien);
   const nom = $("#nom"), refuser = (t) => { $("#nom-e").textContent = t; if (t) nom.setAttribute("aria-invalid", "true"); else nom.removeAttribute("aria-invalid"); }; nom.addEventListener("input", () => nom.value.trim().length > 1 && refuser(""));
   f.addEventListener("submit", (e) => {
     e.preventDefault(); if (nom.value.trim().length < 2) { refuser("Indiquez le nom de la réservation."); nom.focus(); return; } const { balade, d } = choix(), r = $("#recap-visite");
-    r.replaceChildren(el("h3", { textContent: "Réservation prête" }), el("p", { textContent: `${balade ? "Balade et dégustation" : "Dégustation"}, ${LONG.format(d)} à ${$("[name=heure]:checked").value} h, ${pers.value} ${+pers.value > 1 ? "personnes" : "personne"}. À régler au caveau : ${franc(majPrix())}.` }), el("p", { textContent: `Nom : ${nom.value.trim()}` }), el("p", { textContent: "Démonstration : rien n’est envoyé." }), agenda(balade, d, +$("[name=heure]:checked").value)); r.hidden = false; r.focus();
+    r.replaceChildren(el("h3", { textContent: "Réservation prête" }), el("p", { textContent: `${balade ? "Balade et dégustation" : "Dégustation"}, ${dater(LONG, d)} à ${$("[name=heure]:checked").value} h, ${pers.value} ${+pers.value > 1 ? "personnes" : "personne"}. À régler au caveau : ${franc(majPrix())}.` }), el("p", { textContent: `Nom : ${nom.value.trim()}` }), el("p", { textContent: "Démonstration : rien n’est envoyé." }), agenda(balade, d, +$("[name=heure]:checked").value)); r.hidden = false; r.focus();
   });
   majPersonnes(); premierJourLibre();
 }
