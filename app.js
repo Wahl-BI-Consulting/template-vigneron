@@ -3,6 +3,8 @@
 import { creerCoteau, SAISONS } from "./coteau.js";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 document.documentElement.classList.add("js");
+// Au retour arrière, le navigateur ne remet pas d'anciens réglages sous un calcul remis à neuf
+for (const c of document.querySelectorAll("form, input:not([autocomplete])")) c.autocomplete = "off";
 const el = (nom, attributs = {}, ...enfants) => { const n = Object.assign(document.createElement(nom), attributs); n.append(...enfants); return n; };
 const borne = (x, a, b) => Math.min(b, Math.max(a, x)), CALME = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
