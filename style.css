@@ -35,6 +35,8 @@ sup{font-size:.7em;line-height:0}
 .accueil[data-ciel=sombre]:not(.sans-relief){color:#fff}
 /* Sans WebGL ou sans JavaScript : une vue fixe du même coteau */
 html:not(.js) .accueil,.accueil.sans-relief{background:url(coteau.webp) 42% 100%/cover}
+@media(min-width:901px){html:not(.js) .accueil,.accueil.sans-relief{background-position:42% 0}}
+@media(max-width:360px),(min-width:901px) and (max-width:1200px) and (max-aspect-ratio:3/2){html:not(.js) .accueil,.accueil.sans-relief{background-position:42% 0;background-size:auto 125%}}
 .js .accueil canvas{opacity:0;transition:opacity .7s}.js .accueil canvas.pret{opacity:1}
 .sans-relief canvas{display:none}
 .accueil canvas{position:absolute;inset:0;width:100%;height:100%}
