@@ -220,7 +220,7 @@ majCarton(); lireLien(); addEventListener("hashchange", lireLien);
     const { balade, d } = choix(), [de, a] = d.getUTCDay() === 6 ? [10, 17] : [16, 19], coucher = leverCoucher(minuit(d.getTime() + 12 * 36e5)).coucher; let premier = true, reste = 0;
     const h = Array.from({ length: a - de }, (_, k) => de + k).filter((x) => !balade || (x + 2 <= a && (x + 2) * 60 <= coucher));
     $("#heures").innerHTML = h.map((x) => { const c = complet(d, x), on = !c && premier; if (on) premier = false; if (!c) reste++; return `<label><input type="radio" name="heure" value="${x}" ${c ? "disabled" : ""} ${on ? "checked" : ""} aria-label="${x} h${c ? ", complet" : ""}"><span aria-hidden="true">${x} h</span></label>`; }).join("");
-    $(".heures").hidden = !h.length; $("#etat-visite").textContent = balade ? (h.length ? `Le soleil se couche à ${hm(coucher)} : dernier départ à ${h.at(-1)} h.` : `Le soleil se couche à ${hm(coucher)}, trop tôt pour une balade ce jour-là. Le samedi convient mieux.`) : reste ? `${reste} ${reste > 1 ? "créneaux libres" : "créneau libre"} ce jour-là.` : "Ce jour est complet.";
+    $(".heures").hidden = !h.length; $("#etat-visite").textContent = h.length && !reste ? "Ce jour est complet." : balade ? (h.length ? `Le soleil se couche à ${hm(coucher)} : dernier départ à ${h.at(-1)} h.` : `Le soleil se couche à ${hm(coucher)}, trop tôt pour une balade ce jour-là. Le samedi convient mieux.`) : `${reste} ${reste > 1 ? "créneaux libres" : "créneau libre"} ce jour-là.`;
     $("button[type=submit]", f).disabled = !reste;
   };
   // Fichier d'agenda fabriqué dans la page, heures données en temps universel
