@@ -18,6 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236B1233'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23E9B83A'/%3E%3Cpath d='M0 20h32v3H0zM0 26h32v3H0z' fill='%23F1F3EE'/%3E%3C/svg%3E">
 <link rel="preload" href="polices/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="coteau.js">
 <script src="app.js" type="module"></script>
 </head>
 <body>
@@ -159,17 +160,21 @@
 </section>
 
 <section class="annee" id="annee">
-  <h2 id="titre-annee">L’année au domaine</h2>
-  <ol class="mois" id="mois">
+  <h2>Douze mois sur le même coteau</h2>
+  <div class="frise" id="frise" hidden>
+    <canvas id="saisons" aria-hidden="true"></canvas>
+    <fieldset id="choix-mois"><legend class="sr">Mois de l’année</legend></fieldset>
+  </div>
+  <ol class="mois" id="mois" aria-live="polite">
     <li><h3>Janvier</h3><p>Taille à la main, cep par cep, tant que la sève dort.</p></li>
     <li><h3>Février</h3><p>La taille se termine. Les murs abîmés par le gel se remontent pierre à pierre.</p></li>
     <li><h3>Mars</h3><p>Les sarments se plient et s’attachent au fil avant le départ de la végétation.</p></li>
     <li><h3>Avril</h3><p>Le chasselas passe en bouteille après un hiver sur lies. Les bourgeons s’ouvrent.</p></li>
-    <li><h3>Mai</h3><p>Seuls les rameaux utiles restent. Les nuits claires se surveillent à cause du gel.</p></li>
+    <li><h3>Mai</h3><p>Le temps des effeuilles commence : seuls les rameaux utiles restent. Les nuits claires se surveillent à cause du gel.</p></li>
     <li><h3>Juin</h3><p>La vigne fleurit une dizaine de jours. La vendange viendra environ cent jours plus tard.</p></li>
     <li><h3>Juillet</h3><p>Effeuillage du côté du levant, pour aérer les grappes sans les brûler.</p></li>
     <li><h3>Août</h3><p>Le pinot noir change de couleur. Les filets se posent contre les étourneaux.</p></li>
-    <li><h3>Septembre</h3><p>Le sucre se mesure chaque matin, puis partent les premières caissettes de chasselas.</p></li>
+    <li><h3>Septembre</h3><p>Le sucre se mesure en degrés Œchsle, parcelle après parcelle. Puis partent les premières caissettes de chasselas.</p></li>
     <li><h3>Octobre</h3><p>Fin de la vendange à la main. Le sauvignon reste sur souche pour le vin doux.</p></li>
     <li><h3>Novembre</h3><p>Le sauvignon flétri se cueille enfin. Les dernières cuves terminent leur fermentation.</p></li>
     <li><h3>Décembre</h3><p>Les blancs reposent sur leurs lies, les rouges en foudre ou en barrique, dans la cave creusée dans la molasse.</p></li>
