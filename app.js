@@ -189,7 +189,7 @@ majCarton(); lireLien(); addEventListener("hashchange", lireLien);
 
 /* ---------- L'année : une tranche du coteau par mois, et le travail du mois choisi ---------- */
 {
-  const section = $("#annee"), lignes = $$("#mois li"), choix = $("#choix-mois"), jourDe = (m) => ZERO + Math.round((m - MOIS) * 30.44) * JOUR;
+  const section = $("#annee"), lignes = $$("#mois li"), choix = $("#choix-mois"), jourDe = (m) => minuit(Date.UTC(new Date(ZERO + 12 * 36e5).getUTCFullYear(), m, 15, 12)); // le 15 de chaque mois
   const montrer = (m) => lignes.forEach((li, i) => li.classList.toggle("choisi", i === m));
   lignes[MOIS].setAttribute("aria-current", "date");
   if (coteau) {
