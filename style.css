@@ -18,7 +18,7 @@ sup{font-size:.7em;line-height:0}
 .evitement:focus{top:12px}
 .reserve{position:absolute}
 .demo{background:var(--encre);color:#fff;font-size:14px;text-align:center;padding:7px var(--marge)}
-.entete{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px;padding:0 var(--bord);background:var(--pierre)}
+.entete{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 24px;min-height:64px;padding:0 var(--bord);background:var(--pierre)}
 .nom{font-size:1.45rem;font-weight:600;letter-spacing:-.015em;text-decoration:none;white-space:nowrap}
 .entete nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,36px)}
 .entete nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}
