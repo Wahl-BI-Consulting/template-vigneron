@@ -24,7 +24,8 @@ const decalage = (ms) => { const p = Object.fromEntries(new Intl.DateTimeFormat(
 const minuit = (ms) => { const d = decalage(ms); return Math.floor((ms + d) / JOUR) * JOUR - d; };
 function leverCoucher(debut) { let lever = 0, coucher = 0; for (let m = 0; m < 1440; m++) { const h = soleil(debut + m * 6e4).haut > -0.833; if (h && !lever) lever = m; if (h) coucher = m; } return { lever, coucher }; }
 const hm = (m) => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, "0")}`;
-const MAINTENANT = Date.now(), ZERO = minuit(MAINTENANT), CIEL = leverCoucher(ZERO), minuteReelle = Math.round((MAINTENANT - ZERO) / 6e4);
+// Le jour est compté depuis midi moins douze heures : les nuits de changement d'heure, le soleil garde ainsi l'heure de la montre
+const MAINTENANT = Date.now(), ZERO = minuit(minuit(MAINTENANT) + 12 * 36e5), CIEL = leverCoucher(ZERO), minuteReelle = Math.round((MAINTENANT - ZERO) / 6e4);
 const MOIS = new Date(MAINTENANT + decalage(MAINTENANT)).getUTCMonth();
 const SAISON = SAISONS[MOIS];
 
@@ -109,7 +110,7 @@ const MURS = []; { let t = 0; for (let tour = 0; tour < 3; tour++) for (let m = 
 /* ---------- Le calendrier : jours fériés vaudois, ouverture du caveau, tournée du facteur ---------- */
 const LONG = new Intl.DateTimeFormat("fr-CH", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }), COURT = new Intl.DateTimeFormat("fr-CH", { weekday: "short", timeZone: "UTC" }), MC = new Intl.DateTimeFormat("fr-CH", { month: "short", timeZone: "UTC" }), DATE = new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const dater = (f, d) => f.format(d).replace(/(^| )1 (?=\p{L})/u, "$11er ");
-const aujourdhui = new Date(ZERO + decalage(MAINTENANT)), plus = (n) => new Date(aujourdhui.getTime() + n * JOUR), cle = (d) => d.toISOString().slice(5, 10);
+const jourSuisse = (ms) => Math.floor((ms + decalage(ms)) / JOUR) * JOUR, aujourdhui = new Date(jourSuisse(MAINTENANT)), plus = (n) => new Date(aujourdhui.getTime() + n * JOUR), cle = (d) => d.toISOString().slice(5, 10);
 function feries(an) {
   const a = an % 19, b = Math.floor(an / 100), c = an % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30, l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
   const paques = Date.UTC(an, Math.floor(n / 31) - 1, (n % 31) + 1), jeune = Date.UTC(an, 8, 1 + ((7 - new Date(Date.UTC(an, 8, 1)).getUTCDay()) % 7) + 14) + JOUR;
