@@ -105,6 +105,8 @@ const MURS = []; { let t = 0; for (let tour = 0; tour < 3; tour++) for (let m = 
   });
   for (const c of [a, b]) c.addEventListener("input", () => { premier = false; regler(+c.value); });
   regler(depart);
+  // Page laissée ouverte : l'heure avance tant que le visiteur n'a pas touché au curseur
+  if (auSoleil) setInterval(() => { const m = Math.min(max, Math.round((Date.now() - ZERO) / 3e5) * 5); if (!premier || m === etat.minute) return; if (m === max) premier = false; regler(m); }, 30000);
 }
 
 /* ---------- Le calendrier : jours fériés vaudois, ouverture du caveau, tournée du facteur ---------- */
@@ -188,6 +190,8 @@ $("#imprimer").addEventListener("click", () => { dresserFiche(); document.docume
 for (const g of ["pointerdown", "keydown"]) addEventListener(g, () => document.documentElement.classList.remove("imprime"), true);
 new IntersectionObserver(([e]) => $("#barre").classList.toggle("ici", e.isIntersecting)).observe($("#carton"));
 majCarton(); lireLien(); addEventListener("hashchange", lireLien);
+// Page retrouvée un autre jour : elle se recharge pour donner les bonnes dates, et le lien garde le carton
+document.addEventListener("visibilitychange", () => { if (document.hidden || jourSuisse(Date.now()) === aujourdhui.getTime()) return; if (carton.length) history.replaceState(null, "", adresse()); location.reload(); });
 
 /* ---------- L'année : une tranche du coteau par mois, et le travail du mois choisi ---------- */
 {
